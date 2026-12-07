@@ -40,5 +40,26 @@
         "UpdateSourceData": "/bin/bash",
         "UpdateSourceArgs": "-c \"cd uptime-kuma && rm -rf srv >/dev/null 2>&1; ReleaseVersion=\\\"{{ReleaseVersion}}\\\" && [[ -z \\\"$ReleaseVersion\\\" ]] && ReleaseVersion=$(wget -qO- https://api.github.com/repos/louislam/uptime-kuma/releases/latest | jq -r .tag_name); if [[ ! \\\"$ReleaseVersion\\\" =~ ^2\\.[0-9]+\\.[0-9]+(-beta\\.[0-9]+)?$ ]]; then echo \\\"Invalid Uptime Kuma 2 release version format specified\\\" && exit 1; fi; [[ ! -d server/.git ]] && { echo \\\"Installing Uptime Kuma 2\\\" && git clone https://github.com/louislam/uptime-kuma.git srv >/dev/null && \\cp -r srv/. server/ >/dev/null 2>&1 && rm -rf srv >/dev/null 2>&1 && cd server && git fetch -q --force --tags origin >/dev/null && git checkout $ReleaseVersion --force >/dev/null && export \\\"PATH={{$FullRootDir}}node/bin:$PATH\\\" && npm run setup >/dev/null && echo \\\"Uptime Kuma v${ReleaseVersion} installed\\\"; } || { echo \\\"Updating Uptime Kuma 2\\\" && cd server && git remote set-url origin https://github.com/louislam/uptime-kuma.git >/dev/null && git fetch -q --force --tags origin >/dev/null && git checkout $ReleaseVersion --force >/dev/null && export PATH=\\\"{{$FullRootDir}}node/bin:$PATH\\\" && npm install --production >/dev/null && npm run download-dist >/dev/null && echo \\\"Uptime Kuma 2 updated to v${ReleaseVersion}\\\"; }\"",
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Chrome Headless Shell Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd uptime-kuma && V=$(wget -qO- https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | jq -r .channels.Stable.version); if [[ ! \\\"$V\\\" =~ ^[0-9]+(\\.[0-9]+){3}$ ]]; then echo \\\"Could not get the latest Chrome version\\\" && exit 1; elif [[ -x chrome/chrome-headless-shell-linux64/chrome-headless-shell && \\\"$(cat chrome/VERSION 2>/dev/null)\\\" == \\\"$V\\\" ]]; then echo \\\"Chrome headless shell $V already installed. Skipping\\\" && exit 0; fi; rm -f chrome-headless-shell.zip; wget -qO chrome-headless-shell.zip \\\"https://storage.googleapis.com/chrome-for-testing-public/$V/linux64/chrome-headless-shell-linux64.zip\\\" || { echo \\\"Chrome headless shell download failed. Aborting\\\"; rm -f chrome-headless-shell.zip; exit 1; }; rm -rf chrome && mkdir chrome && unzip -q chrome-headless-shell.zip -d chrome && rm -f chrome-headless-shell.zip && chmod +x chrome/chrome-headless-shell-linux64/chrome-headless-shell && echo \\\"$V\\\" > chrome/VERSION && echo \\\"Chrome headless shell $V downloaded\\\"\"",
+        "UpdateSourceConditionSetting": "InstallChromeHeadlessShell",
+        "UpdateSourceConditionValue": "true",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Chrome Headless Shell Removal",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd uptime-kuma && if [[ -d chrome ]]; then rm -rf chrome && echo \\\"Chrome headless shell removed\\\"; fi\"",
+        "UpdateSourceConditionSetting": "InstallChromeHeadlessShell",
+        "UpdateSourceConditionValue": "false",
+        "SkipOnFailure": true
     }
 ]
