@@ -11,14 +11,14 @@ Meta.ConfigManifest=uptime-kuma2config.json
 Meta.MetaConfigManifest=uptime-kuma2metaconfig.json
 Meta.ConfigRoot=uptime-kuma2.kvp
 Meta.MinAMPVersion=2.6.0.0
-Meta.SpecificDockerImage=cubecoders/ampbase:uptime-kuma-2
+Meta.SpecificDockerImage=cubecoders/ampbase:debian
 Meta.DockerRequired=False
 Meta.DockerBaseReadOnly=False
 Meta.ContainerPolicy=SupportedOnWindows, RecommendedOnLinux
 Meta.ContainerPolicyReason=The server requires various packages for full functionality. Using a container avoids the need for you to install these dependencies on the host.
 Meta.ExtraSetupStepsURI=
 Meta.Prerequisites=[]
-Meta.ExtraContainerPackages=[]
+Meta.ExtraContainerPackages=["apprise","python3-paho-mqtt","libnss3","libatk1.0-0t64","libatk-bridge2.0-0t64","libatspi2.0-0t64","libxcomposite1","libxdamage1","fonts-indic","fonts-noto","fonts-noto-cjk"]
 Meta.ConfigReleaseState=NotSpecified
 Meta.NoCommercialUsage=False
 Meta.ConfigVersion=2
@@ -39,7 +39,7 @@ App.WindowsCommandLineArgs=
 App.CommandLineArgs={{$PlatformArgs}} server/server.js --port={{$ServerPort}} --host={{$ApplicationIPBinding}} --data-dir=./data/ {{$FormattedArgs}}
 App.UseLinuxIOREDIR=False
 App.AppSettings={}
-App.EnvironmentVariables={"UPTIME_KUMA_PORT":"{{$ServerPort}}","UPTIME_KUMA_HOST":"{{$ApplicationIPBinding}}","DATA_DIR":"./data/","UPTIME_KUMA_WS_ORIGIN_CHECK":"{{UPTIME_KUMA_WS_ORIGIN_CHECK}}","NODE_EXTRA_CA_CERTS":"{{NODE_EXTRA_CA_CERTS}}","NODE_TLS_REJECT_UNAUTHORIZED":"{{NODE_TLS_REJECT_UNAUTHORIZED}}","NODE_OPTIONS":"{{NODE_OPTIONS}}","UPTIME_KUMA_ENABLE_EMBEDDED_MARIADB":"0"}
+App.EnvironmentVariables={"UPTIME_KUMA_PORT":"{{$ServerPort}}","UPTIME_KUMA_HOST":"{{$ApplicationIPBinding}}","DATA_DIR":"./data/","UPTIME_KUMA_WS_ORIGIN_CHECK":"{{UPTIME_KUMA_WS_ORIGIN_CHECK}}","NODE_EXTRA_CA_CERTS":"{{NODE_EXTRA_CA_CERTS}}","NODE_TLS_REJECT_UNAUTHORIZED":"{{NODE_TLS_REJECT_UNAUTHORIZED}}","NODE_OPTIONS":"{{NODE_OPTIONS}}","UPTIME_KUMA_ENABLE_EMBEDDED_MARIADB":"0","PATH":"{{$FullRootDir}}bin{{Linux::}}{{Windows:;}}%PATH%"}
 App.CommandLineParameterFormat=--{0}={1}
 App.CommandLineParameterDelimiter= 
 App.ExitMethod=OS_CLOSE

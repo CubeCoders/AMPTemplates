@@ -42,6 +42,24 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "cloudflared Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd uptime-kuma && V=$(wget -qO- https://api.github.com/repos/cloudflare/cloudflared/releases/latest | jq -r .tag_name); if [[ ! \\\"$V\\\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then echo \\\"Could not get the latest cloudflared version\\\" && exit 1; elif [[ -x bin/cloudflared && \\\"$(bin/cloudflared --version 2>/dev/null)\\\" == \\\"cloudflared version $V \\\"* ]]; then echo \\\"cloudflared $V already installed. Skipping\\\" && exit 0; fi; mkdir -p bin && wget -qO bin/cloudflared.new \\\"https://github.com/cloudflare/cloudflared/releases/download/$V/cloudflared-linux-amd64\\\" || { echo \\\"cloudflared download failed. Aborting\\\"; rm -f bin/cloudflared.new; exit 1; }; chmod +x bin/cloudflared.new && mv -f bin/cloudflared.new bin/cloudflared && echo \\\"cloudflared $V downloaded\\\"\"",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "cloudflared Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd uptime-kuma && V=$(wget -qO- https://api.github.com/repos/cloudflare/cloudflared/releases/latest | jq -r .tag_name); if [[ ! \\\"$V\\\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then echo \\\"Could not get the latest cloudflared version\\\" && exit 1; elif [[ -x bin/cloudflared && \\\"$(bin/cloudflared --version 2>/dev/null)\\\" == \\\"cloudflared version $V \\\"* ]]; then echo \\\"cloudflared $V already installed. Skipping\\\" && exit 0; fi; mkdir -p bin && wget -qO bin/cloudflared.new \\\"https://github.com/cloudflare/cloudflared/releases/download/$V/cloudflared-linux-arm64\\\" || { echo \\\"cloudflared download failed. Aborting\\\"; rm -f bin/cloudflared.new; exit 1; }; chmod +x bin/cloudflared.new && mv -f bin/cloudflared.new bin/cloudflared && echo \\\"cloudflared $V downloaded\\\"\"",
+        "SkipOnFailure": true
+    },
+    {
         "UpdateStageName": "Chrome Headless Shell Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSourceArch": "x86_64",
