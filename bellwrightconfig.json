@@ -48,11 +48,11 @@
         "FieldName": "PlatformMode",
         "InputType": "enum",
         "ParamFieldName": "PlatformMode",
-        "IncludeInCommandLine": true,
-        "DefaultValue": "Steam",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "-PlatformMode=Steam -SteamServer=1 -SteamGSGameDir=Bellwright -SteamGSProductName=Bellwright -SteamGSGameDesc=Bellwright",
         "EnumValues": {
-            "Steam": "Steam",
-            "Crossplay": "Crossplay"
+            "-PlatformMode=Steam -SteamServer=1 -SteamGSGameDir=Bellwright -SteamGSProductName=Bellwright -SteamGSGameDesc=Bellwright": "Steam",
+            "-PlatformMode=Crossplay": "Crossplay"
         }
     },
     {
@@ -63,11 +63,11 @@
         "Keywords": "fps,tick,ServerFpsCap",
         "FieldName": "ServerFpsCap",
         "InputType": "number",
-        "MinValue": "10",
-        "MaxValue": "120",
+        "MinValue": "1",
+        "MaxValue": "1000",
         "ParamFieldName": "ServerFpsCap",
         "IncludeInCommandLine": true,
-        "DefaultValue": "30",
+        "DefaultValue": "60",
         "Suffix": "FPS",
         "EnumValues": {}
     },
@@ -75,16 +75,47 @@
         "DisplayName": "Public IPv6 Address",
         "Category": "Bellwright:castle",
         "Subcategory": "Server:dns:1",
-        "Description": "IPv6 address to list the server at in Crossplay mode, or 'auto' to follow the current address. Ignored in Steam mode. Leave empty to list the IPv4 address",
-        "Keywords": "ipv6,PublicIPv6",
+        "Description": "Crossplay mode only: IPv6 address to list the server at, or 'auto' to follow the current address. Also binds the server to IPv6. Leave empty in Steam mode, or to list the IPv4 address",
+        "Keywords": "ipv6,PublicIPv6,multihome",
         "FieldName": "PublicIPv6",
         "InputType": "text",
-        "ParamFieldName": "PublicIPv6",
+        "ParamFieldName": "multihome=:: -PublicIPv6",
         "IncludeInCommandLine": true,
         "SkipIfEmpty": true,
         "DefaultValue": "",
         "Placeholder": "auto",
         "EnumValues": {}
+    },
+    {
+        "DisplayName": "Network Revision Override",
+        "Category": "Bellwright:castle",
+        "Subcategory": "Server:dns:1",
+        "Description": "Forces the network protocol revision the server reports. Leave empty unless clients on a different build need to connect",
+        "Keywords": "network,revision,NetRevision",
+        "FieldName": "NetRevision",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "NetRevision",
+        "IncludeInCommandLine": true,
+        "SkipIfEmpty": true,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Branch",
+        "Category": "Updates",
+        "Subcategory": "Steam Downloads:download",
+        "Description": "Sets the server branch to install. Update the server after switching branches",
+        "Keywords": "server,branch,depot,preview",
+        "FieldName": "ServerBranch",
+        "InputType": "enum",
+        "ParamFieldName": "ServerBranch",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "public",
+        "EnumValues": {
+            "public": "Public (default)",
+            "preview": "Preview"
+        }
     },
     {
         "DisplayName": "Additional Command Line Args",
