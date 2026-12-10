@@ -3,13 +3,11 @@
 #
 # start-gateway.sh BASE_DIR
 #
-# Launches the Gateway python service.  This is the FLS bridge — it tells
-# FLS about server up/down events, declares character-deletion intents,
-# and crucially advertises the public RMQ endpoint clients should connect
-# to.  Internal HTTP on 8080.
+# FLS Gateway (python). Reports server up/down and character deletions to
+# FLS and advertises the game RMQ endpoint clients connect to.
 #
-# Critical: --RMQGameHostname here is what gets PUBLISHED to FLS as the
-# AMQPS address.  Must be the externally-reachable IP, not 127.0.0.1.
+# --RMQGameHostname is published to FLS as the AMQPS address, so it must be
+# the externally reachable IP, not 127.0.0.1.
 
 export SOURCE="gateway"
 source "$(dirname "$(readlink -f "$0")")/lib.sh" "$@"
@@ -20,8 +18,7 @@ GW=$(rootfs gateway)
 WORK="$GW/Tools/Battlegroups/GatewayService"
 [ -d "$WORK" ] || die "Gateway workdir missing"
 
-# Gateway creates a 'logs/' subdir in CWD — ensure it's writable.
-# (We can't chown the read-only-ish extracted tree to mutate; mkdir is fine.)
+# Gateway writes to logs/ under its working directory.
 mkdir -p "$WORK/logs" 2>/dev/null || true
 
 cd "$WORK"
@@ -60,8 +57,7 @@ launch_bg gateway "$LOGS/gateway.log" -- env \
     --RMQAdminHostname=127.0.0.1 \
     --RMQAdminPort="$DUNE_MQ_ADMIN_PORT"
 
-# Gateway doesn't bind a listenable TCP socket we can poll cleanly; instead
-# wait for it to log the boot-complete line.
+# No port to poll; wait for the boot-complete log line.
 log "Waiting for FLS Gateway boot. This may take a minute without visible activity."
 for i in $(seq 1 30); do
   if grep -q "Monitoring for servers going up or down" "$LOGS/gateway.log" 2>/dev/null; then

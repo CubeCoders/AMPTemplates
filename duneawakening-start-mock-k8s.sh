@@ -3,14 +3,12 @@
 #
 # start-mock-k8s.sh BASE_DIR
 #
-# Launches the minimal Kubernetes API mock that intercepts director's
-# on-demand ServerSetScale CR ops and turns them into start-ue5.sh
-# invocations against a pre-allocated port pool.
+# Minimal Kubernetes API mock. Turns the director's ServerSetScale requests
+# into start-ue5.sh launches on a fixed port pool, and syncs world_partition
+# from world-template.yaml at startup.
 
 BASE="${1:-${DUNE_BASE_DIR:-}}"
-# AMP supplies the startup-auth token via $AMPToken substitution,
-# only in command-line contexts (not env). We receive it as $2 and
-# export it so the env-block below can hand it to mock-k8s-go.
+# AMP only substitutes $AMPToken on the command line, so it arrives as $2.
 AMP_TOKEN="${2:-}"
 export AMP_TOKEN
 export SOURCE="mock-k8s"
@@ -34,11 +32,10 @@ launch_bg mock-k8s "$LOGS/mock-k8s.log" -- \
       DUNE_BASE_DIR="$BASE" \
   "$SCRIPTS/mock-k8s-go" "$BASE"
 
-# Wait for THIS run's "ready" line (logged only after the listener is bound)
-# rather than for the port to answer: a foreign listener (e.g. a host k3s
-# on 6443) used to satisfy the port check while mock-k8s had died on
-# "address already in use", and director then talked to the wrong API.
-# Startup includes the world_partition sync, so allow a minute.
+# Wait for this run's "ready" log line, not the port: another listener on
+# the port (e.g. a host k3s on 6443) would pass a port check while mock-k8s
+# died on "address already in use". The world_partition sync runs before
+# ready, so allow a minute.
 _ok=0
 for _i in $(seq 1 60); do
   _new=$(tail -c +$((_logsz + 1)) "$LOGS/mock-k8s.log" 2>/dev/null)
@@ -49,7 +46,7 @@ for _i in $(seq 1 60); do
   sleep 1
 done
 if [ "$_ok" = 1 ]; then
-  # Surface this run's world_partition sync result on the AMP console.
+  # Show the world_partition sync result on the AMP console.
   printf '%s\n' "$_new" | grep -E 'partition sync|world_partition|world-template' | \
     sed 's/^\[[^]]*\] \[[^]]*\] //' | while IFS= read -r _l; do log "  $_l"; done || true
   log "Mock Kubernetes API ready: success on 127.0.0.1:$K8S_MOCK_PORT (pid $(read_pid mock-k8s))"

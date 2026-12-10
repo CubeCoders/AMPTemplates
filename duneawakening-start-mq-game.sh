@@ -3,9 +3,8 @@
 #
 # start-mq-game.sh BASE_DIR
 #
-# Launches the "game" RabbitMQ broker — TLS-only (AMQPS).  This is what
-# external clients hit for game messaging.  Binds to $DUNE_BIND_IP (the
-# container's externally-routable interface).
+# Game RabbitMQ broker, TLS only (AMQPS). Game clients connect to it, so it
+# binds $DUNE_BIND_IP rather than loopback.
 
 export SOURCE="mq-game"
 source "$(dirname "$(readlink -f "$0")")/lib.sh" "$@"

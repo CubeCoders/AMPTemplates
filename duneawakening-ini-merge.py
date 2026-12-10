@@ -4,20 +4,19 @@
 # ini-merge.py SHIPPED ADMIN PRISTINE
 # ini-merge.py --overlay TARGET OVERLAY   (set OVERLAY's keys in TARGET)
 #
-# Carry an admin-edited copy of a Funcom INI (director_config.ini) forward
-# onto a newer shipped version. Funcom adds maps/keys between releases; an
-# admin copy seeded once from an old release silently lacks them (1.5:
-# director rejected the five new maps as "unrecognized").
+# Merges an admin-edited Funcom INI (director_config.ini) onto a newer
+# shipped version, so maps and keys Funcom adds reach the admin copy
+# (otherwise the director rejects new maps as "unrecognized").
 #
 #   * PRISTINE (the shipped file ADMIN was last merged from) present:
-#     3-way - keys the admin changed/added vs PRISTINE win; everything else
-#     comes from SHIPPED, so Funcom's default changes also flow through.
-#   * PRISTINE missing (installs older than v19): 2-way - ADMIN values win
-#     wherever they differ from SHIPPED; SHIPPED-only sections/keys are added.
+#     3-way. Keys the admin changed or added vs PRISTINE win; the rest
+#     comes from SHIPPED, including Funcom's default changes.
+#   * PRISTINE missing (installs without a pristine copy): 2-way. ADMIN
+#     values win where they differ from SHIPPED; SHIPPED-only keys are added.
 #
-# Writes the merged result over ADMIN and copies SHIPPED to PRISTINE.
-# Line-based and order-preserving (SHIPPED's layout, comments and CRLF kept);
-# keys are matched per section, case-sensitively, trimmed of whitespace.
+# Writes the result over ADMIN and copies SHIPPED to PRISTINE. Keeps
+# SHIPPED's layout, comments and line endings; keys match per section,
+# case-sensitive, whitespace-trimmed.
 import os, re, shutil, sys
 
 SEC = re.compile(r'^\s*\[\s*(.*?)\s*\]\s*$')
@@ -103,8 +102,7 @@ def main():
 
 
 def overlay():
-    # --overlay TARGET OVERLAY: set every OVERLAY key in TARGET in place
-    # (Funcom's director.ini overlay semantics: the overlay wins).
+    # Set every OVERLAY key in TARGET in place; the overlay wins, as with Funcom's director.ini.
     target, ov = sys.argv[2:4]
     with open(target, encoding='utf-8-sig', newline='') as f:
         lines = f.read().splitlines(keepends=True)

@@ -3,23 +3,20 @@
 #
 # world-template-maps.py UPDATE_MAPS_SH WORLD_TEMPLATE [EXISTING_IDS]
 #
-# Funcom ships new maps for existing worlds through a migration script
-# (scripts/setup/update_maps.sh) that patches the live BattleGroup with
-# kubectl, instead of adding them to world-template.yaml. We have no k8s,
-# and mock-k8s syncs world_partition from world-template.yaml on every
-# start (dropping rows for maps it doesn't list), so those maps never got
-# a partition or a server set: travel to them hung (Blood and Ice: Polar
-# Sink / PolarCap_1, CB_Dungeon_TheFacility, CB_Halloween_Event_Shipwreck_01).
+# Funcom adds maps to existing worlds with scripts/setup/update_maps.sh,
+# which patches the live BattleGroup through kubectl rather than editing
+# world-template.yaml. mock-k8s syncs world_partition from
+# world-template.yaml (dropping maps it doesn't list), so without this those
+# maps get no partition or server set and travel to them hangs (e.g. Blood
+# and Ice: PolarCap_1, CB_Dungeon_TheFacility, CB_Halloween_Event_Shipwreck_01).
 #
-# This applies the same migration to world-template.yaml in place:
-#   * every map in update_maps.sh's map_dict missing from worldPartitions
-#     gets a 1x1 partition (dimension 0). Its id is the one already in the
-#     database for that map (EXISTING_IDS, "map|id" lines) if any, else the
-#     next free id, so ids stay stable across starts and updates.
-#   * every such map missing from serverGroup sets gets a set copied from
-#     the last shipped set, with its map and memory limit from map_dict.
-# Maps the template already lists are left untouched, so once Funcom ships
-# them in world-template.yaml this becomes a no-op. Idempotent.
+# Applies the same change to world-template.yaml in place:
+#   * each map_dict map missing from worldPartitions gets a 1x1 partition
+#     (dimension 0), reusing its id from the database (EXISTING_IDS,
+#     "map|id" lines) or else the next free id, so ids stay stable.
+#   * each such map missing from serverGroup sets gets a copy of the last
+#     set, with its map and memory limit from map_dict.
+# Maps the template already lists are left alone. Idempotent.
 import os, re, sys
 
 ENTRY = re.compile(r'^\s*\[\s*"?([^"\]]+?)"?\s*\]\s*=\s*"?([^"\s)]+)"?')

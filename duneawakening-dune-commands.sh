@@ -1,13 +1,13 @@
 #!/bin/bash
 # © 2026 CubeCoders Limited. All Rights Reserved.
 #
-# dune-commands.sh — console command handlers for the Dune Awakening module.
-# console.sh re-sources this on every console line, then calls dune_dispatch.
+# dune-commands.sh: console command handlers. console.sh sources this for
+# every console line, then calls dune_dispatch.
 #
-# Add a command: write dune_cmd_<name> and a dune_dispatch case.
-# Requires lib.sh already sourced (rootfs, ldlib_mq, RUNTIME, DUNE_*).
+# To add a command, write dune_cmd_<name> and add a dune_dispatch case.
+# Needs lib.sh sourced first (rootfs, ldlib_mq, RUNTIME, DUNE_*).
 
-# rabbitmqctl against the game broker (erlang-cookie auth — no AMQP creds).
+# rabbitmqctl against the game broker (erlang cookie auth, no AMQP creds).
 _dune_rmqctl() {
   local mq erts
   mq=$(rootfs mq)
@@ -21,8 +21,8 @@ _dune_rmqctl() {
     "$mq/opt/rabbitmq/sbin/rabbitmqctl" -n rabbit-game@localhost "$@"
 }
 
-# announce <title> | <message> [| <seconds>] — ServiceBroadcast title-card
-# popup shown to every connected player. Default visible duration 30s.
+# announce <title> | <message> [| <seconds>]: ServiceBroadcast title card
+# for every connected player, 30s by default.
 dune_cmd_announce() {
   local arg="$*"
   if [ -z "$arg" ]; then
@@ -80,8 +80,7 @@ DUNE_ERL
 }
 
 
-# players — list connected players (chat.proximity bindings whose queue has
-# a live consumer).
+# players: chat.proximity bindings whose queue has a live consumer.
 dune_cmd_players() {
   local erl out
   erl='PX = {resource,<<"/">>,exchange,<<"chat.proximity">>},
@@ -103,11 +102,11 @@ io:format("~p|~ts~n", [length(U), iolist_to_binary(lists:join(<<", ">>, U))]).'
   case "$cnt" in
     ''|*[!0-9]*) echo "[command] players: query failed" ;;
     0)           echo "[command] players online: 0" ;;
-    *)           echo "[command] players online: $cnt — $names" ;;
+    *)           echo "[command] players online: $cnt - $names" ;;
   esac
 }
 
-# status — map-server and player-count summary.
+# status: running map servers and online player count.
 dune_cmd_status() {
   local erl out
   erl='SrvN = lists:foldl(fun(Q,A) ->
@@ -135,11 +134,9 @@ io:format("~p|~p~n",[SrvN,PlyN]).'
 }
 
 # _dune_shutdown_warning <Restart|Maintenance|Update> <minutes>
-# Publishes a ServiceBroadcast/ServerShutdown title-card with a live countdown.
-# Payload shape matches Funcom's send-dune-broadcast reference script:
-#   Restart:           ShutdownType, ShutdownTimestamp, BroadcastDuration, LocalizedText
-#   Maintenance/Update: ALSO DateTimestamp, ShutdownDuration
-# Timestamps are unix seconds.
+# ServiceBroadcast/ServerShutdown title card with a countdown. Payload follows
+# Funcom's send-dune-broadcast script; Maintenance/Update also carry
+# DateTimestamp and ShutdownDuration. Timestamps are unix seconds.
 _dune_shutdown_warning() {
   local type="$1" mins="$2" title body native_body
   case "$type" in
@@ -199,8 +196,7 @@ dune_cmd_restartwarning()     { _dune_shutdown_warning Restart     "${1:-}"; }
 dune_cmd_maintenancewarning() { _dune_shutdown_warning Maintenance "${1:-}"; }
 dune_cmd_updatewarning()      { _dune_shutdown_warning Update      "${1:-}"; }
 
-# _dune_psql <args...> — psql against the game DB as the dune user, using
-# the bundled postgres client + its musl libs (mirrors lib.sh's paths).
+# psql against the game DB as dune, using the bundled client and musl libs.
 _dune_psql() {
   local pg; pg=$(rootfs postgres)
   LD_LIBRARY_PATH="$(ldlib postgres)" ICU_DATA="$(icu_dir postgres)" \
@@ -208,12 +204,11 @@ _dune_psql() {
     -U dune -d dune -v ON_ERROR_STOP=1 "$@"
 }
 
-# give-scout-orni <player name> — drop a full light-ornithopter parts kit
-# (plus welding tool, large fuel canister and vehicle backup tool)
-# into the named player's backpack. All-or-nothing, with safety checks:
-#   * player must exist and be Offline (else UE5 overwrites our rows)
-#   * backpack (inventory_type = 0) must have >= 13 free slots
-# Parts go into the lowest free slots; existing items are never disturbed.
+# give-scout-orni <player name>: puts a light-ornithopter parts kit plus
+# welding tool, large fuel canister and vehicle backup tool into the
+# player's backpack (inventory_type 0), using the lowest free slots.
+# All or nothing. The player must be Offline (UE5 would overwrite the rows)
+# and have at least 13 free slots.
 dune_cmd_give_scout_orni() {
   local name="$*"
   if [ -z "$name" ]; then
@@ -310,7 +305,7 @@ dune_cmd_help() {
   echo "[command]   help"
 }
 
-# dune_dispatch <line> — route one console command line.
+# dune_dispatch <line>: route one console command line.
 dune_dispatch() {
   local cmd rest
   read -r cmd rest <<< "$1"

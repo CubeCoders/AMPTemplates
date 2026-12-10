@@ -3,57 +3,47 @@
 #
 # prestart.sh BASE_DIR
 #
-# Run by AMP as the first PreStartStage on every container start.
-# Idempotent: safe to re-run.  Responsibilities:
+# First PreStartStage, run on every start. Safe to re-run.
 #
-#   1. Decode the JWT, derive/persist WorldName (FLS-registered identity)
-#   2. Generate RMQ secret + self-signed TLS cert (replaces cert-manager)
-#   3. Render runtime config files (rabbitmq.conf, director.ini, postgres.conf)
-#   4. Ensure postgres data dir exists & is initdb'd (first run only)
-#   5. Boot postgres briefly to load the schema via ToolsDB resetdb if missing
-#   6. Seed dune.world_partition for the two stock maps
+#   1. Decode the JWT and create/keep the WorldName (FLS identity)
+#   2. Generate the RMQ secret and a self-signed TLS cert
+#   3. Render runtime configs (rabbitmq.conf, postgres.conf)
+#   4. initdb and load the schema with resetdb (first run only)
+#   5. Add update_maps.sh maps to world-template.yaml (world-template-maps.py);
+#      mock-k8s syncs dune.world_partition from that file
+#   6. Set up the UE5 Saved dir, admin config files and director_config.ini
 #
-# Required env vars (set by AMP via App.EnvironmentVariables):
-#   DUNE_JWT              — Funcom IGW JWT (Required:true on the template)
-#   DUNE_WORLD_TITLE      — display name in server browser
-#   DUNE_REGION           — "Europe Test" / "North America Test"
-#   DUNE_BIND_IP          — what services bind to (AMP's $ApplicationIPBinding)
-#   DUNE_EXTERNAL_IP      — advertised to FLS (AMP's $ExternalIP or override)
+# Env vars (passed on the stage command line, saved to runtime/amp.env):
+#   DUNE_JWT              Funcom self-host service token (JWT)
+#   DUNE_WORLD_TITLE      server browser name
+#   DUNE_REGION           "Europe Test" / "North America Test"
+#   DUNE_BIND_IP          bind address ($ApplicationIPBinding)
+#   DUNE_EXTERNAL_IP      address advertised to FLS
 # Optional:
-#   DUNE_WORLD_NAME_OVERRIDE — paste the Funcom-issued name to skip auto-gen
+#   DUNE_WORLD_NAME_OVERRIDE  Funcom-issued WorldName to use instead of generating one
 
 export SOURCE="prestart"
 SKIP_AMPENV_SOURCE=1 source "$(dirname "$(readlink -f "$0")")/lib.sh" "$@"
 
-# Wipe any leftover pid files from a previous incarnation BEFORE we
-# launch anything new, so a stale value can't trick console.sh's
-# shutdown_all into bashing on the wrong PID later.
+# Clear stale pid files so console.sh never signals a reused PID.
 purge_pids 2>/dev/null || rm -f "$RUNTIME/pids/"*.pid 2>/dev/null || true
 
-# --------------------------------------------------------------------------
-# Persist AMP-supplied env vars to runtime/amp.env so subsequent
-# PreStartStages (start-pg.sh, start-*.sh, etc.) can source them via lib.sh.
-# AMP doesn't propagate App.EnvironmentVariables to PreStartStages — the
-# template invokes us with `bash -c "VAR=... VAR2=... prestart.sh BASE"` so
-# the values arrive as our process env; we materialise them now.
-# --------------------------------------------------------------------------
+# AMP doesn't pass App.EnvironmentVariables to PreStartStages, so the stage
+# passes them on its command line. Save them to runtime/amp.env for the
+# later stages (sourced by lib.sh).
 mkdir -p "$RUNTIME"
 
-# Guard: required runtime setup is provisioned on container start and only
-# takes effect from the next start. Fail fast if it is not present yet.
+# The service account dir is set up on container start; missing means the
+# instance needs a restart first.
 SA_DIR="/var/run/secrets/kubernetes.io/serviceaccount"
 if [ ! -d "$SA_DIR" ] || [ ! -w "$SA_DIR" ]; then
   die "AMP instance must be restarted before it can be started."
 fi
 
-# Strip characters that would cause trouble in downstream shell contexts:
-#   `   backtick — triggers command substitution inside "..." in start-*.sh
-#       command-line args like  -ServerName="$DUNE_WORLD_TITLE"
-#   |   pipe — wouldn't expand inside "..." but harmless to drop, and avoids
-#       any future eval/heredoc path producing a pipeline
-#   '   single-quote — survives AMP's '{{Var}}' substitution only because
-#       AMP doesn't escape; drop it so we never produce a bash parse error
-#       in any future env-passthrough that uses single-quotes
+# Drop characters that break the shell quoting around these values:
+#   `   command substitution in start-*.sh args like -ServerName="$DUNE_WORLD_TITLE"
+#   |   would form a pipeline if a value is ever eval'd
+#   '   AMP substitutes '{{Var}}' unescaped, so a quote breaks the stage command
 sanitise_shell_value() {
   local v="$1"
   v="${v//\`/}"
@@ -70,20 +60,17 @@ sanitise_shell_value() {
            K8S_POOL_GAME_PORT_BASE DUNE_MQ_START_TIMEOUT; do
     raw="${!v:-}"
     clean=$(sanitise_shell_value "$raw")
-    # %q produces shell-quoted output so values with spaces/specials round-trip
+    # %q so values with spaces round-trip
     printf '%s=%q\n' "$v" "$clean"
   done
 } > "$RUNTIME/amp.env"
 chmod 0600 "$RUNTIME/amp.env"
 
-# Per-instance internal ports (see lib.sh) — before anything below renders
-# a config file with a port in it.
+# Must run before any config with a port in it is rendered.
 allocate_internal_ports
 
-# Derive the FLS environment from the selected build (ReleaseVersion):
-# the PTC app id uses Funcom's beta FLS environment, production uses
-# retail. Driven by the same setting that selects the Steam app id, so
-# the FLS environment can never desync from the installed build.
+# PTC build uses the beta FLS environment, production uses retail. Same
+# setting that picks the Steam app, so the two always match.
 case "${DUNE_RELEASE_VERSION:-}" in
   3104830) DUNE_FLS_ENV=beta ;;
   *)       DUNE_FLS_ENV=retail ;;
@@ -96,45 +83,36 @@ log "  External IP:  $DUNE_EXTERNAL_IP"
 log "  World title:  ${DUNE_WORLD_TITLE:-<unset>}"
 log "  Region:       ${DUNE_REGION:-<unset>}"
 
-[ -n "${DUNE_JWT:-}" ] || die "Self-Host Service Token not set — paste your Funcom token into the AMP config"
-[ -d "$EXTRACTED/postgres" ] || die "extracted prerequisites missing — run the Update step first"
+[ -n "${DUNE_JWT:-}" ] || die "Self-Host Service Token not set - paste your Funcom token into the AMP config"
+[ -d "$EXTRACTED/postgres" ] || die "extracted prerequisites missing - run the Update step first"
 
 # --------------------------------------------------------------------------
 # 1. World identity
 # --------------------------------------------------------------------------
 log "Verifying world identity..."
 
-# Decode JWT payload (base64url, no nested pipes — pipefail-safe)
+# JWT payload is base64url: pad, convert to standard base64, decode
 PAYLOAD=$(awk -F. '{print $2}' <<< "$DUNE_JWT")
 while [ $((${#PAYLOAD} % 4)) -ne 0 ]; do PAYLOAD="${PAYLOAD}="; done
 PAYLOAD_STD=$(printf '%s' "$PAYLOAD" | tr '_-' '/+')
 DECODED=$(printf '%s' "$PAYLOAD_STD" | base64 -d 2>/dev/null || true)
 HOST_ID=$(printf '%s' "$DECODED" | jq -r '.HostId // empty' 2>/dev/null || true)
-[ -n "$HOST_ID" ] || die "couldn't decode HostId from JWT — is the token valid?"
+[ -n "$HOST_ID" ] || die "couldn't decode HostId from JWT - is the token valid?"
 log "  HostId: $HOST_ID"
 
 WN_FILE="$STATE/world-name"
 FIRST_BIND=0
 if [ -n "${DUNE_WORLD_NAME_OVERRIDE:-}" ]; then
-  # Explicit override always wins. Use this to rebind to a previously
-  # deployed BG name (e.g. after wiping state but wanting to keep FLS
-  # identity) or to migrate from the legacy `-tczine` constant.
+  # Override always wins: rebinds to an existing FLS WorldName, e.g. after
+  # losing state or to keep the legacy `-tczine` name.
   printf '%s' "$DUNE_WORLD_NAME_OVERRIDE" > "$WN_FILE"
 elif [ ! -f "$WN_FILE" ]; then
-  # First install. Mirror Funcom's setup/world.sh:
-  #     sh-<hostid>-<6 random lowercase letters>
-  # The 6-letter suffix is arbitrary content-wise but must be unique per
-  # battlegroup AND stable across boots — FLS keys characters/data by the
-  # full WorldName, so changing the suffix after first registration looks
-  # to FLS like a different battlegroup. We write the generated name to
-  # state/world-name and never touch it again; the override above is the
-  # only supported way to rebind.
+  # Same format as Funcom's setup/world.sh: sh-<hostid>-<6 lowercase letters>.
+  # FLS keys characters by the full WorldName, so it is generated once and
+  # never changed; the override is the only way to rebind.
   FIRST_BIND=1
-  # 6 random lowercase letters. Pure bash, no pipeline: prestart.sh is
-  # launched by AMP (a .NET process), and .NET sets SIGPIPE to SIG_IGN
-  # process-wide; children inherit it. With SIGPIPE ignored the old
-  # `tr -dc a-z </dev/urandom | fold | head` form span forever -- tr
-  # was never killed when head closed the pipe. $RANDOM needs no pipe.
+  # Pure bash: AMP (.NET) ignores SIGPIPE and children inherit that, so a
+  # `tr </dev/urandom | head` pipeline never exits.
   _wn_alpha=abcdefghijklmnopqrstuvwxyz
   SUFFIX=
   for _ in 1 2 3 4 5 6; do SUFFIX+="${_wn_alpha:RANDOM%26:1}"; done
@@ -147,7 +125,7 @@ export DUNE_WORLD_NAME="$WORLD_NAME"
 if [ "$FIRST_BIND" = 1 ]; then
   log ""
   log "=========================================================================="
-  log "FIRST-START FLS BINDING — RECORD THIS VALUE NOW"
+  log "FIRST-START FLS BINDING - RECORD THIS VALUE NOW"
   log ""
   log "  WorldName: $WORLD_NAME"
   log ""
@@ -170,10 +148,9 @@ fi
 RMQ_SEC=$(cat "$RMQ_SEC_FILE")
 export DUNE_RMQ_SEC="$RMQ_SEC"
 
-# Server-commands auth token. The UE5 servers validate ServiceBroadcast
-# / DuneServerCommands messages against this. FLS would normally supply
-# it; for self-hosting we provision it ourselves so the module can issue
-# server commands (announce). start-ue5.sh feeds it to the UE5 servers.
+# Token the UE5 servers check on ServiceBroadcast/DuneServerCommands
+# messages. FLS doesn't supply one for self-host, so generate it here to
+# allow server commands (announce). start-ue5.sh passes it to UE5.
 SVC_CMD_FILE="$STATE/svc-cmd-token"
 if [ ! -f "$SVC_CMD_FILE" ]; then
   umask 077
@@ -182,7 +159,7 @@ fi
 export DUNE_SVC_CMD_TOKEN="$(cat "$SVC_CMD_FILE")"
 
 # --------------------------------------------------------------------------
-# 2. Self-signed RMQ TLS cert (replaces cert-manager from the k3s build)
+# 2. Self-signed RMQ TLS cert
 # --------------------------------------------------------------------------
 CERTDIR="$STATE/rmq-certs"
 if [ ! -f "$CERTDIR/cert.pem" ] || [ ! -f "$CERTDIR/key.pem" ]; then
@@ -201,14 +178,9 @@ fi
 # --------------------------------------------------------------------------
 log "Rendering runtime configuration..."
 
-# RMQ system.conf files — envsubst expands $(VAR) inside.  We export the
-# vars that the template references, then run envsubst.  Note: RabbitMQ
-# itself ALSO does $(VAR) substitution at startup; we only do envsubst here
-# for fields that should be baked rather than runtime-substituted.
 mkdir -p "$RUNTIME/mq-admin" "$RUNTIME/mq-game"
 
-# mq-admin: plain AMQP, auth backend = HTTP cache → text-router.
-# All listeners bind to loopback only — mq-admin is purely internal.
+# mq-admin: internal only, every listener on loopback. Auth via text-router.
 cat > "$RUNTIME/mq-admin/rabbitmq.conf" <<EOF
 auth_backends.1 = cache
 auth_cache.cache_ttl = 5000
@@ -226,7 +198,7 @@ prometheus.tcp.ip   = 127.0.0.1
 prometheus.tcp.port = $DUNE_MQ_ADMIN_PROM_PORT
 EOF
 
-# mq-game: TLS AMQPS on the EXTERNALLY-REACHABLE bind IP
+# mq-game: AMQPS on the public bind IP
 cat > "$RUNTIME/mq-game/rabbitmq.conf" <<EOF
 auth_backends.1 = cache
 auth_cache.cache_ttl = 5000
@@ -250,7 +222,7 @@ prometheus.tcp.ip   = 127.0.0.1
 prometheus.tcp.port = $DUNE_MQ_GAME_PROM_PORT
 EOF
 
-# postgres extension config (loaded via include_if_exists)
+# Postgres extras, pulled in by include_if_exists
 cat > "$RUNTIME/postgres.conf" <<EOF
 idle_in_transaction_session_timeout = '60s'
 shared_preload_libraries = 'pg_stat_statements'
@@ -260,7 +232,7 @@ track_activity_query_size = 2048
 EOF
 
 # --------------------------------------------------------------------------
-# 4. Postgres data dir — initdb if first run
+# 4. Postgres data dir, initdb on first run
 # --------------------------------------------------------------------------
 PGDATA="$STATE/pg/data"
 mkdir -p "$PGDATA"
@@ -276,7 +248,6 @@ if [ ! -f "$PGDATA/PG_VERSION" ]; then
       --auth-host=scram-sha-256 --auth-local=trust \
       -E UTF8 --locale=C 2>&1 | tail -10
 
-  # Append our overrides
   cat >> "$PGDATA/postgresql.conf" <<EOF
 listen_addresses = '127.0.0.1'
 port = $DUNE_PG_PORT
@@ -291,13 +262,13 @@ host    all   all   ::1/128      trust
 EOF
 fi
 
-# Port may change between starts (allocate_internal_ports); the include in
-# postgresql.conf comes after its own "port =" line, so this wins.
+# The port can change between starts; the include comes after the
+# "port =" line in postgresql.conf, so this value wins.
 printf 'port = %s\n' "$DUNE_PG_PORT" > "$RUNTIME/postgres.conf"
 
 # --------------------------------------------------------------------------
-# 5. Schema load — boot pg briefly via pg_ctl, run resetdb if schema missing,
-# then stop pg cleanly so start-pg.sh can claim it.
+# 5. Schema load on first run (pg is stopped again in step 7 so
+# start-pg.sh can own it)
 # --------------------------------------------------------------------------
 SCHEMA_MARKER="$STATE/schema-loaded"
 if [ ! -f "$SCHEMA_MARKER" ]; then
@@ -309,17 +280,15 @@ if [ ! -f "$SCHEMA_MARKER" ]; then
     "$PG_BIN/pg_ctl" -D "$PGDATA" -l "$LOGS/pg-init.log" -w -t 30 start \
     || { tail -20 "$LOGS/pg-init.log"; die "Postgres failed to start during schema load"; }
 
-  # Trap to ensure we always stop pg even on failure below
+  # Stop pg even if a later step fails
   trap 'env -i HOME=/tmp LC_ALL=C '"$PG_ENV"' '"$PG_BIN"'/pg_ctl -D '"$PGDATA"' -w -t 30 stop -m fast >/dev/null 2>&1 || true' EXIT
 
-  # Wait for ready
   for i in $(seq 1 30); do
     env -i HOME=/tmp LC_ALL=C $PG_ENV "$PG_BIN/pg_isready" -h 127.0.0.1 -p "$DUNE_PG_PORT" >/dev/null 2>&1 && break
     sleep 1
   done
 
-  # resetdb expects the project user (`dune`) to already exist — it manages
-  # databases but not roles.  Create it now if missing.
+  # resetdb creates databases but not roles, so the `dune` role must exist first.
   USER_EXISTS=$(env -i HOME=/tmp LC_ALL=C $PG_ENV \
     "$PG_BIN/psql" -h 127.0.0.1 -p "$DUNE_PG_PORT" -U postgres -d postgres -tA \
     -c "SELECT 1 FROM pg_roles WHERE rolname='dune'" 2>/dev/null || true)
@@ -339,10 +308,10 @@ if [ ! -f "$SCHEMA_MARKER" ]; then
       --project-database dune --project-user dune --project-password dune \
       --admin-user postgres --admin-password '' \
       --schema-path "$EXTRACTED/game-server/home/dune/server/DuneSandbox/Database" \
-      2>&1 | tail -20 ) || die "Database schema load failed — see output above"
+      2>&1 | tail -20 ) || die "Database schema load failed - see output above"
 
-  # Set default search_path so the world_partition trigger resolves the
-  # unqualified procedure name it calls (dune.create_event_log_partition_table).
+  # The world_partition trigger calls create_event_log_partition_table
+  # unqualified, so it needs dune on the search_path.
   env -i HOME=/tmp LC_ALL=C $PG_ENV \
     "$PG_BIN/psql" -h 127.0.0.1 -p "$DUNE_PG_PORT" -U postgres -d dune <<'SQL' >/dev/null
 ALTER DATABASE dune SET search_path TO dune,public;
@@ -354,27 +323,21 @@ SQL
 fi
 
 # --------------------------------------------------------------------------
-# 6. Make sure pg is up for the remaining prestart steps.
+# 6. Add update_maps.sh maps to world-template.yaml (needs pg for ids)
 # --------------------------------------------------------------------------
 PG_RUN_ENV="LD_LIBRARY_PATH=$(ldlib postgres) ICU_DATA=$(icu_dir postgres)"
 PG_BIN="$EXTRACTED/postgres/usr/local/bin"
 
-# Ensure pg is up (in case schema was already loaded on a previous run and
-# we skipped that block).
+# Start pg if step 5 was skipped.
 env -i HOME=/tmp LC_ALL=C $PG_RUN_ENV \
   "$PG_BIN/pg_isready" -h 127.0.0.1 -p "$DUNE_PG_PORT" >/dev/null 2>&1 || \
   env -i HOME=/tmp LC_ALL=C $PG_RUN_ENV \
     "$PG_BIN/pg_ctl" -D "$PGDATA" -l "$LOGS/pg-init.log" -w -t 30 start >/dev/null 2>&1 || true
 
-# (v19) The hardcoded 28-row world_partition seed that lived here is gone:
-# mock-k8s syncs world_partition from Funcom's world-template.yaml on every
-# start (partitions.go), so maps added by a game update just work.
-#
-# (v20) DUNE-FUNCOM-UPDATE-MAPS - except maps Funcom ships only through
-# its migration script scripts/setup/update_maps.sh (Blood and Ice:
-# PolarCap_1, CB_Dungeon_TheFacility, CB_Halloween_Event_Shipwreck_01).
-# Apply that migration to world-template.yaml before mock-k8s reads it,
-# reusing any partition id the database already has for those maps.
+# mock-k8s syncs world_partition from world-template.yaml each start, but
+# some maps are only added by Funcom's update_maps.sh (PolarCap_1,
+# CB_Dungeon_TheFacility, CB_Halloween_Event_Shipwreck_01). Apply that to
+# the yaml first, keeping any partition id the database already has.
 WT_FILE="$DEPOT/scripts/setup/templates/world-template.yaml"
 UM_FILE="$DEPOT/scripts/setup/update_maps.sh"
 if [ -f "$WT_FILE" ] && [ -f "$UM_FILE" ]; then
@@ -392,8 +355,7 @@ if [ -f "$WT_FILE" ] && [ -f "$UM_FILE" ]; then
 fi
 
 # --------------------------------------------------------------------------
-# 7. Stop pg if we started it — start-pg.sh will bring it up as the real
-# long-lived background process.
+# 7. Stop pg; start-pg.sh runs the long-lived instance
 # --------------------------------------------------------------------------
 env -i HOME=/tmp LC_ALL=C \
   LD_LIBRARY_PATH=$(ldlib postgres) ICU_DATA=$(icu_dir postgres) \
@@ -402,9 +364,7 @@ env -i HOME=/tmp LC_ALL=C \
 trap - EXIT
 
 # --------------------------------------------------------------------------
-# 8. UE5 saved dir — symlink into the extracted game-server tree so the
-# binary writes persistent data into $STATE/ue5-saved/ instead of the
-# read-only(ish) extraction.
+# 8. Link the game's Saved dir to $STATE/ue5-saved so it persists
 # --------------------------------------------------------------------------
 mkdir -p "$STATE/ue5-saved"
 SAVED_TARGET="$EXTRACTED/game-server/home/dune/server/DuneSandbox/Saved"
@@ -413,17 +373,11 @@ rm -rf "$SAVED_TARGET"
 ln -sfn "$STATE/ue5-saved" "$SAVED_TARGET"
 
 # --------------------------------------------------------------------------
-# 8a. Admin-editable config files
+# 9. Admin-editable config files
 #
-# Funcom ships two user-editable INI templates in the depot at
-# scripts/setup/config/ — UE5 reads them from DuneSandbox/Saved/UserSettings/.
-# We seed those on first run, then expose them at the instance root via
-# symlinks so the AMP file browser shows them next to README etc., matching
-# the layout in Funcom's official documentation.
-#
-# Same treatment for director_config.ini — Funcom's authoritative
-# director config (per-map player caps, transfer rules, instancing modes,
-# world-closure flags).
+# Seed the User*.ini files from the depot's scripts/setup/config/ into
+# Saved/UserSettings/, where UE5 reads them, and director_config.ini
+# (per-map caps, transfer rules, instancing modes) into state/.
 # --------------------------------------------------------------------------
 USERSETTINGS="$STATE/ue5-saved/UserSettings"
 mkdir -p "$USERSETTINGS"
@@ -435,13 +389,11 @@ for f in UserEngine.ini UserGame.ini UserServerCustomSettings.ini; do
   fi
 done
 
-# DUNE-CUSTOMSETTINGS-SNAPSHOT (v19) - a UE5 server that boots without a
-# UserServerCustomSettings.ini writes a full snapshot of built-in defaults
-# to Saved/Config/LinuxServer/ServerCustomSettings.ini. That generated
-# layer outranks UserSettings/, and our Saved/ is persistent (Funcom's
-# pods are not), so the snapshot masked every later admin edit (forum
-# 43144/43145). With the user file seeded above none is written; set
-# aside any left from earlier boots. start-ue5.sh repeats this per launch.
+# UE5 started without UserServerCustomSettings.ini writes a defaults
+# snapshot to Saved/Config/LinuxServer/ServerCustomSettings.ini that
+# outranks UserSettings/. Saved/ persists here (Funcom's pods don't), so a
+# leftover snapshot would hide admin edits. Move it aside; start-ue5.sh
+# does the same per launch.
 _cs_snap="$STATE/ue5-saved/Config/LinuxServer/ServerCustomSettings.ini"
 if [ -f "$_cs_snap" ] && [ -f "$USERSETTINGS/UserServerCustomSettings.ini" ]; then
   mv -f "$_cs_snap" "$STATE/ue5-saved/ServerCustomSettings.defaults-snapshot.bak"
@@ -449,10 +401,10 @@ if [ -f "$_cs_snap" ] && [ -f "$USERSETTINGS/UserServerCustomSettings.ini" ]; th
 fi
 unset _cs_snap
 
-# Director reads director_config.ini from its own workdir only (not
-# ASPNETCORE_CONTENTROOT). We write the effective config there below, so
-# keep Funcom's shipped copy as .funcom: a file that isn't the one we last
-# wrote (.live) is fresh from install.sh's extract.
+# Director reads director_config.ini only from its workdir (not
+# ASPNETCORE_CONTENTROOT), and the effective config is written there below.
+# If the file differs from the last write (.live), install.sh just
+# extracted it: keep it as Funcom's copy (.funcom).
 DIR_LIVE="$EXTRACTED/director/Tools/Battlegroups/Director/BattlegroupDirector/director_config.ini"
 DIR_TPL="$DIR_LIVE.funcom"
 DIR_LAST="$STATE/.director_config.ini.live"
@@ -460,10 +412,9 @@ if [ -f "$DIR_LIVE" ] && ! cmp -s "$DIR_LIVE" "$DIR_LAST"; then
   cp -p "$DIR_LIVE" "$DIR_TPL"
 fi
 DIR_PRISTINE="$STATE/.director_config.ini.shipped"
-# DUNE-DIRECTOR-CONFIG-DRIFT (v19) - the admin copy is seeded once, so a
-# pre-1.5 install kept a director_config.ini without InstancingModes for
-# the maps 1.5 added and director rejected them. Whenever Funcom ships a
-# different file, merge it in while keeping the admin's own edits.
+# The admin copy is seeded once, so new maps in a game update would lack
+# InstancingModes and be rejected. When Funcom's file changes, merge it
+# into the admin copy, keeping admin edits.
 if [ -f "$STATE/director_config.ini" ] && [ -f "$DIR_TPL" ] && \
    ! cmp -s "$DIR_TPL" "$DIR_PRISTINE" 2>/dev/null; then
   cp -p "$STATE/director_config.ini" "$STATE/director_config.ini.bak-$(date +%Y%m%d%H%M%S)"
@@ -478,27 +429,22 @@ if [ ! -f "$STATE/director_config.ini" ]; then
   if [ -f "$DIR_TPL" ]; then
     cp "$DIR_TPL" "$STATE/director_config.ini"
     cp "$DIR_TPL" "$DIR_PRISTINE"
-    # Funcom ships level=debug; default to info to cut log spam. Admins
-    # can still edit this file afterwards (we only seed when absent).
+    # Funcom ships level=debug; seed with info to cut log spam.
     sed -i 's/^level=debug\b/level=info/' "$STATE/director_config.ini"
     log "  seeded admin file: director_config.ini (logging: info)"
   fi
 fi
 
-# AMP's metaconfig automap now targets the real state files directly
-# ($STATE/ue5-saved/UserSettings/*.ini, $STATE/ondemand.ini — see
-# metaconfig.json). We deliberately do NOT symlink them into server/:
-# AMP merges config with an atomic temp+rename that turns a symlink into
-# a regular file, and this script (running AFTER AMP's merge) would then
-# clobber that write by recreating the link. Pointing AMP straight at the
-# state files removes the race entirely.
+# AMP's metaconfig points at the state files directly, not symlinks in
+# server/: AMP saves with temp+rename, which replaces a symlink with a
+# regular file that relinking here would then discard. Remove old links.
 BASEDIR="$BASE/server"
 for stale in UserEngine.ini UserGame.ini director_config.ini; do
   [ -L "$BASEDIR/$stale" ] && rm -f "$BASEDIR/$stale"
 done
 
-# Seed ondemand.ini so AMP's automap has a file to merge into (AMP logged
-# "file does not exist" otherwise). Defaults mirror mock-k8s's built-ins.
+# AMP needs the file to exist to merge settings into it. Defaults match
+# mock-k8s's built-ins.
 if [ ! -f "$STATE/ondemand.ini" ]; then
   cat > "$STATE/ondemand.ini" <<'ONDEMAND_SEED'
 ; On-Demand Instancing - consumed by mock-k8s for the dynamic server pool.
@@ -526,10 +472,9 @@ if [ "$_new" != "$_warm" ]; then
 fi
 unset _warm _new _m
 
-# Effective director config = admin copy + templates/director.ini overlay
-# (Funcom's update_maps.sh keys: hubs MinServers=0 so they start on
-# demand, NumExtraServers=0, ...) + the fixes below, written where the
-# director actually reads it. Rebuilt every start.
+# Effective director config, rebuilt each start in the director's workdir:
+# admin copy + templates/director.ini overlay (Funcom's update_maps.sh keys,
+# e.g. hub MinServers=0) + the fixes below.
 mkdir -p "$RUNTIME/director-conf.d"  # ASPNETCORE_CONTENTROOT must exist
 if [ -f "$STATE/director_config.ini" ]; then
   cp -f "$STATE/director_config.ini" "$DIR_LIVE"
@@ -543,32 +488,18 @@ if [ -f "$STATE/director_config.ini" ]; then
   fi
 fi
 
-# DUNE-FUNCOM-MISSING-MAPS - Funcom ships director.ini without complete
-# config for a few extra/DLC maps (CB_Overland_S_08, CB_Dungeon_ThePit).
-# (v19 dropped CB_SurvivalChallenge_Station_15: director >= 1.5 no longer
-# knows it, and its partition id collided with Funcom's.) Director rejects travel with
-# "Found unrecognized map: <name>" unless BOTH are present:
-#   1. A [ <map> ] section (so director loads its per-map config)
-#   2. A <map>=ClassicalInstancing line under [ InstancingModes ] (so
-#      director knows how to allocate it)
-# Both injects idempotent. CR-tolerant: Funcom's director.ini is CRLF, so
-# new lines also end with \r to keep the file consistent.
-#
-# (v5 temporarily removed Station_15 here on the mistaken theory that it
-# caused the MX3 disconnect; v6 restored it after the actual cause was
-# fixed in lib.sh:wait_for_udp_bind.)
+# Funcom's director config is missing CB_Overland_S_08 and
+# CB_Dungeon_ThePit. Director rejects travel with "Found unrecognized map"
+# unless the map has both a [ <map> ] section and a <map>=<mode> line under
+# [ InstancingModes ]. Idempotent; new lines end in \r since the file is CRLF.
 _dune_inject_missing_map() {
   local f=$1 map=$2 mode=$3
   [ -f "$f" ] || return 0
-  # 1. per-map section
   if ! grep -q "^\[ ${map} \]" "$f"; then
     printf '\n[ %s ]\r\nNumExtraServers = 0\r\n' "$map" >> "$f"
     log "  director.ini: injected missing map section [ $map ] ($(basename "$f"))"
   fi
-  # 2. InstancingModes entry — must go INSIDE the [ InstancingModes ]
-  #    section, not at EOF. Use awk: when we see the InstancingModes
-  #    header, print existing lines until the NEXT [ ... ] section
-  #    header, inserting our line just before that.
+  # Insert at the end of the [ InstancingModes ] section, not at EOF.
   if ! grep -qE "^${map}=" "$f"; then
     awk -v map="$map" -v mode="$mode" '
       BEGIN{im=0; inserted=0}
@@ -583,16 +514,11 @@ _dune_inject_missing_map() {
 _dune_inject_missing_map "$DIR_LIVE" CB_Overland_S_08                ClassicalInstancing
 _dune_inject_missing_map "$DIR_LIVE" CB_Dungeon_ThePit               ClassicalInstancing
 
-# DUNE-FUNCOM-DLC-AUTOSCALE - DLC Lost Harvest maps (and any other map
-# Funcom marks with EnableAutomaticInstanceScaling=false) won't scale
-# on self-host. On retail Funcom uses a separate controller to scale
-# them; we don't have one, so director's travel-queue processor logs
-# "servers: [], num: 0" forever and players sit in PROVISIONING.
-# Flip the flag to true so the normal scale path takes over.
-# Idempotent. Safe to remove if Funcom ever changes the default.
+# Maps with EnableAutomaticInstanceScaling=false (Lost Harvest DLC) are
+# scaled by a separate controller on retail. Self-host has none, so players
+# sit in PROVISIONING forever; enable normal scaling instead.
 if [ -f "$DIR_LIVE" ] && grep -q '^EnableAutomaticInstanceScaling=false' "$DIR_LIVE"; then
-  # NB: no $ anchor — director.ini is CRLF, so the line ends
-  # 'false\r'; anchoring on $ would never match the \r-suffixed value.
+  # No $ anchor: the file is CRLF.
   sed -i 's/^EnableAutomaticInstanceScaling=false/EnableAutomaticInstanceScaling=true/g' "$DIR_LIVE"
   log "  director.ini: enabled instance scaling on DLC maps ($(basename "$DIR_LIVE"))"
 fi
@@ -600,16 +526,11 @@ fi
 
 
 # --------------------------------------------------------------------------
-# --------------------------------------------------------------------------
-# Merge UserOverrides.ini into UserGame.ini.
+# 10. Append state/UserOverrides.ini to UserGame.ini
 #
-# DefaultGame.ini exposes hundreds of [/Script/DuneSandbox.*] tuning keys;
-# only a handful are practical to surface in AMP's settings UI. The rest
-# are admin-editable as raw INI in state/UserOverrides.ini, which we append
-# verbatim to the end of UserGame.ini here - after AMP's automap merge has
-# run - so the overrides take precedence and survive AMP rewriting the file.
-# Marker comments delimit the appended block: we strip any prior copy and
-# re-append, so editing UserOverrides.ini just needs a restart to apply.
+# For the [/Script/DuneSandbox.*] keys not in AMP's settings UI. Runs after
+# AMP has written UserGame.ini, so the overrides win. The marker lines
+# delimit the block so it is replaced, not duplicated, each start.
 # --------------------------------------------------------------------------
 STATE_UG="$STATE/ue5-saved/UserSettings/UserGame.ini"
 OVERRIDES_INI="$STATE/UserOverrides.ini"
@@ -641,13 +562,11 @@ OVR_TEMPLATE
 fi
 
 if [ -f "$STATE_UG" ]; then
-  # Strip any previously-appended block (BEGIN..END inclusive).
   if grep -qF "$OVR_BEGIN" "$STATE_UG"; then
     awk -v b="$OVR_BEGIN" -v e="$OVR_END" \
       '$0==b{skip=1} !skip{print} skip&&$0==e{skip=0}' \
       "$STATE_UG" > "$STATE_UG.tmp" && mv "$STATE_UG.tmp" "$STATE_UG"
   fi
-  # Re-append a fresh copy.
   {
     printf '%s\n' "$OVR_BEGIN"
     cat "$OVERRIDES_INI"

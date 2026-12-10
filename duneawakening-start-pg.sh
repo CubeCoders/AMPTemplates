@@ -3,19 +3,17 @@
 #
 # start-pg.sh BASE_DIR
 #
-# Run by AMP as a PreStartStage AFTER prestart.sh has done initdb/schema.
-# Launches the long-lived postgres process in the background, records its
-# PID, and waits for it to accept connections before returning.
+# PreStartStage, after prestart.sh has run initdb. Starts postgres in the
+# background and waits until it accepts connections.
 
 export SOURCE="postgres"
 source "$(dirname "$(readlink -f "$0")")/lib.sh" "$@"
 
 PGDATA="$STATE/pg/data"
-[ -f "$PGDATA/PG_VERSION" ] || die "Postgres data dir not initialised — did pre-start run?"
+[ -f "$PGDATA/PG_VERSION" ] || die "Postgres data dir not initialised - did pre-start run?"
 
 log "Starting Postgres on 127.0.0.1:$DUNE_PG_PORT..."
 
-# Re-export so the bg process inherits cleanly
 export LD_LIBRARY_PATH=$(ldlib postgres)
 export ICU_DATA=$(icu_dir postgres)
 export PGDATA

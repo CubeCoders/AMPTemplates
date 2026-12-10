@@ -3,10 +3,9 @@
 #
 # start-director.sh BASE_DIR
 #
-# Launches the Battlegroup Director .NET service.  This is the brain — it
-# talks to FLS over HTTPS to declare partitions UP/DOWN, heartbeats the
-# battlegroup, and routes RPC over RabbitMQ.  Internal HTTP on 11717
-# (UE5 instances call -battlegroup-director-url=127.0.0.1:11717).
+# Battlegroup Director (.NET). Reports partitions up/down to FLS, sends the
+# battlegroup heartbeat and routes RPC over RabbitMQ. UE5 servers reach it
+# on 127.0.0.1:$DUNE_DIRECTOR_PORT via -battlegroup-director-url.
 
 export SOURCE="director"
 source "$(dirname "$(readlink -f "$0")")/lib.sh" "$@"
@@ -29,12 +28,9 @@ launch_bg director "$LOGS/director.log" -- env \
   DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false \
   ASPNETCORE_URLS="http://127.0.0.1:$DUNE_DIRECTOR_PORT" \
   ASPNETCORE_CONTENTROOT="$RUNTIME/director-conf.d" \
-  `# Cap director log volume - it dumps full ServerSetScale and` \
-  `# ServerState JSON at Information level and filled the disk to` \
-  `# 98pct, which breaks Postgres writes and stalls shutdown. The` \
-  `# director binary uses Serilog config binding, so these env vars` \
-  `# apply; Warning keeps WRN/ERR/FATAL. A log-size watchdog in` \
-  `# console.sh is the backstop if a level cap is ever insufficient.` \
+  `# At Information the director logs full ServerSetScale/ServerState` \
+  `# JSON and can fill the disk, which breaks Postgres. Warning keeps` \
+  `# WRN/ERR/FATAL. console.sh's log-size watchdog is the backstop.` \
   Serilog__MinimumLevel__Default=Warning \
   Logging__LogLevel__Default=Warning \
   Database_address="127.0.0.1:$DUNE_PG_PORT" \

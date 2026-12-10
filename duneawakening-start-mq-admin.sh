@@ -3,8 +3,8 @@
 #
 # start-mq-admin.sh BASE_DIR
 #
-# Launches the "admin" RabbitMQ broker — plain AMQP, internal-only.
-# Used by director/gateway/text-router for inter-service messaging.
+# Admin RabbitMQ broker: plain AMQP on loopback, used between director,
+# gateway and text-router.
 
 export SOURCE="mq-admin"
 source "$(dirname "$(readlink -f "$0")")/lib.sh" "$@"
@@ -15,7 +15,7 @@ MQ=$(rootfs mq)
 HOME_DIR="$RUNTIME/mq-admin-home"
 mkdir -p "$HOME_DIR/mnesia" "$HOME_DIR/log" "$HOME_DIR/plugins-expand"
 
-# rabbitmq looks for $RABBITMQ_CONFIG_FILE.conf — drop the trailing .conf
+# RABBITMQ_CONFIG_FILE below omits .conf; rabbitmq appends it.
 echo '[rabbitmq_management,rabbitmq_prometheus,rabbitmq_auth_backend_http,rabbitmq_auth_backend_cache].' \
   > "$RUNTIME/mq-admin/enabled_plugins"
 

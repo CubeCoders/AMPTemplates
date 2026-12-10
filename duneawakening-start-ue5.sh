@@ -3,36 +3,31 @@
 #
 # start-ue5.sh BASE_DIR MAP_NAME
 #
-# Launches one UE5 dedicated server for the given map.  MAP_NAME is one of
-# the stock partitions seeded in dune.world_partition: Survival_1, Overmap.
-# Reads per-map env from $RUNTIME/ue5-$MAP.env (DUNE_PARTITION, GAME_PORT,
-# IGW_PORT) that prestart.sh wrote.
+# Starts one UE5 dedicated server for MAP_NAME. DUNE_PARTITION, GAME_PORT
+# and IGW_PORT come from the environment (mock-k8s on-demand launches) or
+# from $RUNTIME/ue5-$MAP.env written by prestart.sh.
 
 BASE="${1:-${DUNE_BASE_DIR:-}}"
 MAP="${2:-}"
 SUFFIX="${3:-}"          # optional per-instance tag (e.g. "p8" for partition 8)
 [ -n "$MAP" ] || { echo "usage: $0 BASE_DIR MAP_NAME [SUFFIX]" >&2; exit 1; }
 
-# Unique identifier for log/pid files: ue5-MAP or ue5-MAP-SUFFIX
+# Names the log and pid files.
 INSTANCE_ID="ue5-$MAP"
 [ -n "$SUFFIX" ] && INSTANCE_ID="ue5-$MAP-$SUFFIX"
 
 export SOURCE="$INSTANCE_ID"
 source "$(dirname "$(readlink -f "$0")")/lib.sh" "$BASE"
 
-# Per-map env file (written by prestart.sh for the always-on maps).
-# On-demand launches via mock-k8s set DUNE_PARTITION/GAME_PORT/IGW_PORT
-# inline; skip reading the env file when they're already in the env.
 if [ -z "${DUNE_PARTITION:-}" ]; then
   ENV_FILE="$RUNTIME/ue5-$MAP.env"
-  [ -f "$ENV_FILE" ] || die "per-map env file missing — did pre-start run?"
+  [ -f "$ENV_FILE" ] || die "per-map env file missing - did pre-start run?"
   # shellcheck disable=SC1090
   source "$ENV_FILE"
 fi
 
-# UE5 refuses to register with FLS if it saves farm_state with a
-# wildcard igw_addr.  When AMP binds 0.0.0.0 we substitute loopback for
-# the IGW listener — director+gateway speak to UE5 over RMQ, not IGW.
+# UE5 won't register with FLS if farm_state has a wildcard igw_addr, so use
+# loopback for IGW when bound to 0.0.0.0. Director and gateway use RMQ, not IGW.
 if [ "$DUNE_BIND_IP" = "0.0.0.0" ]; then
   IGW_BIND=127.0.0.1
 else
@@ -43,17 +38,13 @@ log "Starting UE5 server: map=$MAP, partition=$DUNE_PARTITION, bind=$DUNE_BIND_I
 
 GS=$(rootfs game-server)
 SERVER_SH="$GS/home/dune/server/DuneSandboxServer.sh"
-[ -x "$SERVER_SH" ] || die "UE5 server binary missing or not executable — did the Update step run?"
+[ -x "$SERVER_SH" ] || die "UE5 server binary missing or not executable - did the Update step run?"
 
 cd "$GS/home/dune/server"
 
-# --------------------------------------------------------------------------
-# UE5 loads its user-tier config (UserEngine.ini / UserGame.ini) from
-# $HOME/.config/Epic/Unreal Engine/Engine/Config/. Funcom's stock run.sh
-# symlinks that directory onto Saved/UserSettings so the admin-editable
-# User*.ini files are applied; we replaced run.sh, so we replicate the
-# symlink here. Without it UE5 silently ignores UserEngine.ini entirely
-# (no [ConsoleVariables], no gameplay overrides).
+# UE5 reads User*.ini from $HOME/.config/Epic/Unreal Engine/Engine/Config.
+# Funcom's run.sh (not used here) symlinks that to Saved/UserSettings;
+# without the link UserEngine.ini and UserGame.ini are ignored.
 UE5_HOME="$STATE/ue5-saved"
 UE5_USER_CFG="$UE5_HOME/.config/Epic/Unreal Engine/Engine/Config"
 mkdir -p "$UE5_HOME/.config/Epic/Unreal Engine/Engine"
@@ -61,9 +52,8 @@ if [ -d "$UE5_USER_CFG" ] && [ ! -L "$UE5_USER_CFG" ]; then
   rm -rf "$UE5_USER_CFG"
 fi
 ln -sfn "$UE5_HOME/UserSettings" "$UE5_USER_CFG"
-# DUNE-CUSTOMSETTINGS-SNAPSHOT - see prestart.sh. Per launch as well, so an
-# admin who adds UserServerCustomSettings.ini mid-session gets it applied by
-# the next map server that starts, not only after a full restart.
+# Drop the generated defaults snapshot that would mask UserServerCustomSettings.ini
+# (see prestart.sh). Repeated here so a file added mid-session applies to the next map server.
 if [ -f "$UE5_HOME/UserSettings/UserServerCustomSettings.ini" ]; then
   rm -f "$UE5_HOME/Config/LinuxServer/ServerCustomSettings.ini"
 fi
@@ -106,14 +96,11 @@ launch_bg "$INSTANCE_ID" "$LOGS/$INSTANCE_ID.log" -- env \
     --RMQAdminHostname=127.0.0.1 --RMQAdminPort="$DUNE_MQ_ADMIN_PORT" \
     -IGWBindAddress="$IGW_BIND"
 
-# UE5 takes a while — wait for the UDP port to be bound, then poll
-# dune.farm_state for ready=true.
 log "Waiting for UE5 server ($MAP) to bind UDP $DUNE_GAME_PORT. This may take a minute or two without visible activity."
 if ! wait_for_udp_bind "$INSTANCE_ID" "$DUNE_GAME_PORT" 180; then
   tail -50 "$LOGS/$INSTANCE_ID.log" >&2
   die "UE5 server ($MAP) failed to bind UDP $DUNE_GAME_PORT within 180s"
 fi
 log "UE5 server ($MAP) ready: success (pid $(read_pid "ue5-$MAP"))"
-# Don't block PreStart on the farm_state.ready handshake — that takes
-# minutes and director drives it async over RMQ.  UDP bind is the
-# canonical "the process is alive and listening" signal.
+# UDP bind is enough; the farm_state.ready handshake takes minutes and the
+# director handles it over RMQ.

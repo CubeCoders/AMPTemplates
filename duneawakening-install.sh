@@ -3,25 +3,16 @@
 #
 # install.sh BASE_DIR
 #
-# Run by AMP's update stages after SteamCMD finishes the depot download.
-# Extracts each Funcom OCI image, patchelfs the musl-linked binaries to
-# point at each image's own loader, and ensures permissions are sane.
+# Update stage, run after the SteamCMD download. Extracts each Funcom OCI
+# image, points the musl binaries at their image's own loader, and fixes
+# ownership. Images unchanged since the last run are skipped.
 #
-# Idempotent — re-run is a no-op if depot hasn't changed.
-#
-# Expected layout going in:
-#   $BASE/depot/images/{prerequisites,battlegroup}/*.tar  (from SteamCMD app 3014830)
-#
-# Output:
-#   $BASE/extracted/{postgres,mq,director,text-router,gateway,db-utils,game-server}/
-#   each with .extracted marker.
+# In:  $BASE/depot/images/{prerequisites,battlegroup}/*.tar (app 3014830)
+# Out: $BASE/extracted/{postgres,mq,director,text-router,gateway,db-utils,game-server}/
+#      each with a .extracted marker
 
 # --------------------------------------------------------------------------
-# Host-side dependency check.  We are container-OPTIONAL: nothing here is
-# exotic, but a minimal/headless host may be missing patchelf, jq, gawk
-# or gettext-base.  Fail early with one collated message naming the
-# Debian / RHEL package per missing tool so the operator can apt/dnf
-# install in one shot instead of round-tripping through later failures.
+# Host tools. List every missing one with its Debian/RHEL package in one go.
 # --------------------------------------------------------------------------
 declare -A DUNE_DEP_PKG=(
   [patchelf]="patchelf"
@@ -43,7 +34,7 @@ for cmd in "${!DUNE_DEP_PKG[@]}"; do
   command -v "$cmd" >/dev/null 2>&1 || DUNE_MISSING+=("  $cmd  (package: ${DUNE_DEP_PKG[$cmd]})")
 done
 if [ ${#DUNE_MISSING[@]} -gt 0 ]; then
-  printf '\n*** Missing host dependencies — install these before retrying: ***\n' >&2
+  printf '\n*** Missing host dependencies - install these before retrying: ***\n' >&2
   printf '%s\n' "${DUNE_MISSING[@]}" >&2
   printf '\nDebian/Ubuntu:  sudo apt-get install <pkg> ...\nRHEL/Alma:      sudo dnf install <pkg> ...\n\n' >&2
   exit 1
@@ -55,13 +46,14 @@ source "$(dirname "$(readlink -f "$0")")/lib.sh" "$@"
 log "Extracting Funcom server binaries. This may take several minutes without visible activity."
 
 
-[ -d "$DEPOT/images" ] || die "depot images missing — was the SteamCMD download successful?"
+[ -d "$DEPOT/images" ] || die "depot images missing - was the SteamCMD download successful?"
 
 
 mkdir -p "$EXTRACTED"
 
 # --------------------------------------------------------------------------
-# 1. Extract each OCI image's layers in order
+# 1. Extract each OCI image's layers in order (skipped if tarball is older
+#    than the marker)
 # --------------------------------------------------------------------------
 extract_oci() {
   local name=$1 tarball=$2
@@ -92,7 +84,7 @@ extract_oci db-utils    "$DEPOT/images/battlegroup/server-db-utils.tar"
 extract_oci game-server "$DEPOT/images/battlegroup/server.tar"
 
 # --------------------------------------------------------------------------
-# 2. patchelf the musl loader onto each main executable
+# 2. Point musl binaries at their image's ld-musl
 # --------------------------------------------------------------------------
 log "Adjusting binary loaders for non-container hosts..."
 
@@ -105,7 +97,6 @@ patch_interp() {
   log "    patched: $rootname$binrel"
 }
 
-# Core service binaries
 patch_interp director    /Tools/Battlegroups/Director/BattlegroupDirector/Director
 patch_interp text-router /Tools/Battlegroups/TextRouter/TextRouter/TextRouter
 patch_interp gateway     /usr/local/bin/python3.12
@@ -113,12 +104,11 @@ patch_interp db-utils    /usr/local/bin/python3.12
 patch_interp mq          /opt/erlang/lib/erlang/erts-14.2.5.12/bin/beam.smp
 patch_interp postgres    /usr/local/bin/postgres
 
-# Postgres helpers
 for pgbin in initdb psql createdb createuser pg_ctl pg_isready pg_dump pg_restore; do
   patch_interp postgres "/usr/local/bin/$pgbin"
 done
 
-# Erlang ERTS helpers (memsup, cpu_sup, erlexec are all musl-linked)
+# Erlang ERTS helpers
 ERTS_BIN=$(rootfs mq)/opt/erlang/lib/erlang/erts-14.2.5.12/bin
 if [ -d "$ERTS_BIN" ]; then
   for b in erlexec ct_run dialyzer dyn_erl epmd erlc erl_call erl_child_setup \
@@ -130,7 +120,7 @@ if [ -d "$ERTS_BIN" ]; then
   done
 fi
 
-# os_mon priv helpers — required for RMQ broker boot (memsup/cpu_sup)
+# os_mon helpers, needed for the RabbitMQ broker to boot
 OSMON=$(rootfs mq)/opt/erlang/lib/erlang/lib/os_mon-2.9.1/priv/bin
 for b in memsup cpu_sup; do
   if [ -f "$OSMON/$b" ] && file "$OSMON/$b" 2>/dev/null | grep -q musl; then
@@ -139,7 +129,7 @@ for b in memsup cpu_sup; do
   fi
 done
 
-# Game server: glibc binary — no patch needed normally; check anyway
+# Game server is glibc-linked; patch only if that ever changes
 SGBIN=$(rootfs game-server)/home/dune/server/DuneSandbox/Binaries/Linux/DuneSandboxServer-Linux-Shipping
 if [ -f "$SGBIN" ] && file "$SGBIN" 2>/dev/null | grep -q ld-musl; then
   patchelf --set-interpreter "$(rootfs game-server)/lib/ld-musl-x86_64.so.1" "$SGBIN" 2>/dev/null
@@ -149,20 +139,15 @@ else
 fi
 
 # --------------------------------------------------------------------------
-# 2a. Ensure AMP-managed admin keys are present in Funcom's UserEngine.ini.
-# Funcom's stock template (scripts/setup/config/UserEngine.ini) doesn't
-# include Bgd.ServerDisplayName / Bgd.ServerLoginPassword at all. AMP's
-# metaconfig automap only UPDATES existing keys — it doesn't append new
-# ones — so without us inserting these lines the values never reach the
-# file. We add them under [ConsoleVariables] (that's where bg-util's
-# `-ini:engine:[ConsoleVariables]:Bgd.ServerDisplayName=...` overrides
-# expect them). Idempotent — won't double-add.
+# 2a. Add Bgd.ServerDisplayName / Bgd.ServerLoginPassword to Funcom's
+# UserEngine.ini template. The stock file lacks them and AMP's metaconfig
+# only updates existing keys. They go under [ConsoleVariables], matching
+# bg-util's -ini:engine:[ConsoleVariables]:... overrides.
 # --------------------------------------------------------------------------
 UE_TPL="$DEPOT/scripts/setup/config/UserEngine.ini"
 if [ -f "$UE_TPL" ] && ! grep -q '^Bgd\.ServerDisplayName=' "$UE_TPL"; then
   log "Activating admin-editable config keys..."
-  # Strip legacy commented forms first (in case Funcom adds them later),
-  # then insert under [ConsoleVariables].
+  # Uncomment them if Funcom ships them commented out, else insert.
   sed -i -E \
     -e 's/^[[:space:]]*;[[:space:]]*(Bgd\.ServerDisplayName[[:space:]]*=)/\1/' \
     -e 's/^[[:space:]]*;[[:space:]]*(Bgd\.ServerLoginPassword[[:space:]]*=)/\1/' \
@@ -173,11 +158,9 @@ if [ -f "$UE_TPL" ] && ! grep -q '^Bgd\.ServerDisplayName=' "$UE_TPL"; then
 fi
 
 # --------------------------------------------------------------------------
-# 2b. Seed the state-side admin INIs so AMP's metaconfig automap has files
-# to merge into on the very first start. AMP merges config BEFORE
-# prestart.sh runs, so without this the first start would skip them
-# ("file does not exist") and only pick up admin values from start #2.
-# Idempotent: never overwrites an existing (admin-edited) state file.
+# 2b. Seed the state-side admin INIs. AMP writes config before prestart.sh
+# runs, so without these files the first start would skip admin settings.
+# Existing files are never overwritten.
 # --------------------------------------------------------------------------
 STATE_US="$STATE/ue5-saved/UserSettings"
 mkdir -p "$STATE_US" 2>/dev/null || true
@@ -196,22 +179,18 @@ if [ ! -f "$STATE/ondemand.ini" ]; then
 fi
 
 # --------------------------------------------------------------------------
-# 3. Ownership/perms — game-server has UIDs from the Alpine image that
-# collide with random host users.  Reset everything to the current uid/gid.
+# 3. Ownership: game-server files carry the image's UIDs, which can match
+# unrelated host users. Reset to the current uid/gid.
 # --------------------------------------------------------------------------
 log "Setting file ownership..."
 chown -R "$(id -u):$(id -g)" "$EXTRACTED/game-server" 2>/dev/null || true
 chmod -R u+rwX "$EXTRACTED" 2>/dev/null || true
 
 # --------------------------------------------------------------------------
-# 4. Install customstart.sh at the instance root (parent of $BASE).
-# AMP runs it as root on every container start, pre-creating the
-# ServiceAccount mount dir so mock-k8s can write to it as the amp user
-# and director's IGWO can read from /var/run/secrets/... at the standard
-# path with no ABI tricks. On a fresh install the customstart hook fires
-# at the FIRST container start AFTER the user clicks Update once — there
-# is no requirement to manually restart afterwards because AMP starts the
-# container only once update has copied the file into place.
+# 4. Install customstart.sh at the instance root (parent of $BASE). AMP
+# runs it as root on each container start; it creates the ServiceAccount
+# dir that mock-k8s writes and the director reads. The container starts
+# after this update, so no extra restart is needed.
 # --------------------------------------------------------------------------
 log "Installing customstart.sh for container ServiceAccount setup..."
 cp -f "$SCRIPTS/customstart.sh" "$BASE/../customstart.sh"
