@@ -1,0 +1,37 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Server Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "4564210",
+        "UpdateSourceArgs": "3058630",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Default Server Configuration",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\n  \"server_tcp_listener_port\": 9700,\n  \"server_udp_listener_port\": 9700,\n  \"server_http_port\": 9701,\n  \"server_name\": \"Assetto Corsa EVO Server - Powered by AMP\",\n  \"max_players\": 16,\n  \"driver_password\": \"\",\n  \"spectator_password\": \"\",\n  \"admin_password\": \"\",\n  \"type\": \"MultiplayerServerListSessionType_UNRANKED\",\n  \"tuning_type\": \"TuningAllowed\",\n  \"cycle\": true,\n  \"pi_min\": 0,\n  \"pi_max\": 100,\n  \"allowed_cars_list_full\": [],\n  \"entry_list_path\": \"\",\n  \"results_path\": \"\"\n}",
+        "UpdateSourceArgs": "{{$FullBaseDir}}serverconfig.json",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Default Season Definition",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\n  \"game_type\": \"GameModeType_PRACTICE\",\n  \"event\": {\n    \"track\": \"Brands Hatch\",\n    \"layout\": \"GP\",\n    \"track_length\": 1\n  },\n  \"weather_type\": \"GameModeSelectionWeatherType_CLEAR\",\n  \"weather_behaviour\": \"GameModeSelectionWeatherBehaviour_STATIC\",\n  \"initial_grip\": \"InitialGrip_OPTIMUM\",\n  \"game_config\": {\n    \"practice_duration\": 3600,\n    \"practice_time_of_day\": {\n      \"hour\": 14,\n      \"minute\": 0,\n      \"time_multiplier\": 1\n    },\n    \"qualify_duration\": 900,\n    \"qualify_time_of_day\": {\n      \"hour\": 15,\n      \"minute\": 0,\n      \"time_multiplier\": 1\n    },\n    \"warmup_duration\": 0,\n    \"warmup_time_of_day\": {\n      \"hour\": 15,\n      \"minute\": 0,\n      \"time_multiplier\": 1\n    },\n    \"race_duration\": 1200,\n    \"race_duration_type\": \"GameModeSelectionDuration_TIME\",\n    \"race_time_of_day\": {\n      \"hour\": 16,\n      \"minute\": 0,\n      \"time_multiplier\": 1\n    },\n    \"mandatory_pit_stop\": false,\n    \"requires_tyre_change\": false,\n    \"requires_refuelling\": false,\n    \"race_start_mode\": \"Standing_Grid\",\n    \"freeroam_time_of_day\": {\n      \"hour\": 12,\n      \"minute\": 0,\n      \"time_multiplier\": 1\n    },\n    \"freeroam_experience\": \"FreeRoamExperience_Realistic\",\n    \"freeroam_traffic_quantity\": \"FreeRoamTrafficQuantity_Medium\",\n    \"freeroam_traffic_mode\": \"FreeRoamTrafficMode_Standard\",\n    \"freeroam_enable_traffic_collisions\": true\n  }\n}",
+        "UpdateSourceArgs": "{{$FullBaseDir}}seasondefinition.json",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Initialise Wine",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"rm -rf \\\"{{$FullRootDir}}.wine\\\" >/dev/null 2>&1; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init\"",
+        "SkipOnFailure": false
+    }
+]
