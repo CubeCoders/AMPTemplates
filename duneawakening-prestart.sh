@@ -33,13 +33,6 @@ purge_pids 2>/dev/null || rm -f "$RUNTIME/pids/"*.pid 2>/dev/null || true
 # later stages (sourced by lib.sh).
 mkdir -p "$RUNTIME"
 
-# The service account dir is set up on container start; missing means the
-# instance needs a restart first.
-SA_DIR="/var/run/secrets/kubernetes.io/serviceaccount"
-if [ ! -d "$SA_DIR" ] || [ ! -w "$SA_DIR" ]; then
-  die "AMP instance must be restarted before it can be started."
-fi
-
 # Drop characters that break the shell quoting around these values:
 #   `   command substitution in start-*.sh args like -ServerName="$DUNE_WORLD_TITLE"
 #   |   would form a pipeline if a value is ever eval'd

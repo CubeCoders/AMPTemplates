@@ -27,6 +27,8 @@ DEPOT="$BASE/depot"
 EXTRACTED="$BASE/extracted"
 STATE="$BASE/server/state"
 RUNTIME="$BASE/runtime"
+# Fake ServiceAccount dir: mock-k8s writes it, the director reads it. AMP 3's read-only root can't hold the /var/run default.
+export KUBERNETES_SERVICE_PATH="$RUNTIME/serviceaccount"
 LOGS="$BASE/logs"
 TEMPLATES="$SCRIPTS/templates"
 

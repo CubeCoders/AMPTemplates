@@ -186,14 +186,4 @@ log "Setting file ownership..."
 chown -R "$(id -u):$(id -g)" "$EXTRACTED/game-server" 2>/dev/null || true
 chmod -R u+rwX "$EXTRACTED" 2>/dev/null || true
 
-# --------------------------------------------------------------------------
-# 4. Install customstart.sh at the instance root (parent of $BASE). AMP
-# runs it as root on each container start; it creates the ServiceAccount
-# dir that mock-k8s writes and the director reads. The container starts
-# after this update, so no extra restart is needed.
-# --------------------------------------------------------------------------
-log "Installing customstart.sh for container ServiceAccount setup..."
-cp -f "$SCRIPTS/customstart.sh" "$BASE/../customstart.sh"
-chmod 755 "$BASE/../customstart.sh"
-
 log "Update complete: success."
