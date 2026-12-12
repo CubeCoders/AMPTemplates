@@ -159,6 +159,12 @@ psql_super() {
 # --------------------------------------------------------------------------
 : "${DUNE_BIND_IP:=127.0.0.1}"
 : "${DUNE_EXTERNAL_IP:=$DUNE_BIND_IP}"
+# AMP 3's $ExternalIP can be a hostname; the TLS cert, FLS and UE5 need an IPv4.
+if [[ ! "$DUNE_EXTERNAL_IP" =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then
+  _ip=$(getent ahostsv4 "$DUNE_EXTERNAL_IP" 2>/dev/null | awk 'NR==1{print $1}')
+  [ -n "$_ip" ] || die "External IP '$DUNE_EXTERNAL_IP' is not an IPv4 address and doesn't resolve to one"
+  DUNE_EXTERNAL_IP=$_ip
+fi
 export DUNE_BIND_IP DUNE_EXTERNAL_IP
 
 # Internal ports are per instance because services share the host network,
