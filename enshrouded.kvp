@@ -21,8 +21,8 @@ Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=[]
 Meta.ConfigReleaseState=NotSpecified
 Meta.NoCommercialUsage=False
-Meta.ConfigVersion=13
-Meta.ReleaseNotes=Enshrouded 1.0: adds the Automatic option to Enemy Amount and the Flame Altar Shroud Level setting. Limits now match the game: Diving Time Factor minimum 0.75, Enemy Damage Factor maximum 2.5, Boss Health Modifier maximum 4.
+Meta.ConfigVersion=14
+Meta.ReleaseNotes=Adds a Linux Runtime setting (Updates > Runtime Configuration) to run the server on Proton GE instead of Wine, plus a Proton GE Release Version setting. Wine stays the default. The new runtime is installed on the next update.
 Meta.BreakingReleaseNotes=Linux now uses Wine instead of Proton GE. Existing container instances: change the image to cubecoders/ampbase:wine-stable. Native hosts: install Wine. Until then the old Proton GE install keeps working but is no longer updated. Proton saves are copied into the Wine prefix; .proton/compatdata is kept.
 Meta.ImportableExtensions=[]
 Meta.AppConfigId=473ef3af-bc0b-4555-a42b-9f6393ffd29f
@@ -34,7 +34,7 @@ App.SteamWorkshopDownloadLocation=
 App.ExecutableWin=2278520\enshrouded_server.exe
 App.ExecutableLinux=/bin/bash
 App.WorkingDir=2278520
-App.LinuxCommandLineArgs=-c "if [[ -x /usr/bin/wine ]]; then exec /usr/bin/wine \"{{$FullBaseDir}}enshrouded_server.exe\" \"$@\"; elif [[ -x \"{{$FullRootDir}}.proton/proton\" ]]; then unset WINEPREFIX WINEARCH WINEDEBUG; export STEAM_COMPAT_DATA_PATH=\"{{$FullRootDir}}.proton/compatdata\" STEAM_COMPAT_CLIENT_INSTALL_PATH=\"{{$FullBaseDir}}.steam/steam\" HOME=\"{{$FullBaseDir}}\"; exec \"{{$FullRootDir}}.proton/proton\" runinprefix \"{{$FullBaseDir}}enshrouded_server.exe\" \"$@\"; else echo \"ERROR: Wine was not found at /usr/bin/wine, and this instance has no Proton GE runtime to fall back to.\"; exit 1; fi" amp-launch
+App.LinuxCommandLineArgs=-c "P=\"{{$FullRootDir}}.proton/files\"; if [[ -x /usr/bin/wine && ( \"{{LinuxRuntime}}\" != ProtonGE || ! -x \"$P/bin/wine\" ) ]]; then exec /usr/bin/wine \"{{$FullBaseDir}}enshrouded_server.exe\" \"$@\"; elif [[ -x \"$P/bin/wine\" ]]; then unset WINEARCH; export WINEPREFIX=\"{{$FullRootDir}}.proton/compatdata/pfx\" WINESERVER=\"$P/bin/wineserver\" WINELOADER=\"$P/bin/wine\" WINEFSYNC=1 WINEESYNC=1 HOME=\"{{$FullBaseDir}}\" STEAM_COMPAT_DATA_PATH=\"{{$FullRootDir}}.proton/compatdata\" STEAM_COMPAT_CLIENT_INSTALL_PATH=\"{{$FullBaseDir}}.steam/steam\" LD_LIBRARY_PATH=\"$P/lib/x86_64-linux-gnu:$P/lib/i386-linux-gnu:$LD_LIBRARY_PATH\"; exec \"$P/bin/wine\" \"{{$FullBaseDir}}enshrouded_server.exe\" \"$@\"; else echo \"ERROR: Wine was not found at /usr/bin/wine, and this instance has no Proton GE runtime to fall back to.\"; exit 1; fi" amp-launch
 App.WindowsCommandLineArgs=
 App.CommandLineArgs={{$PlatformArgs}} {{$FormattedArgs}}
 App.UseLinuxIOREDIR=False
