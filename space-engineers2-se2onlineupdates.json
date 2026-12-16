@@ -1,0 +1,81 @@
+[
+    {
+        "UpdateStageName": "SE2 Online Server Install",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; Set-Location -LiteralPath '{{$FullRootDir}}'; New-Item -ItemType Directory -Force -Path 'server','upload' | Out-Null; $z = Get-ChildItem -Path 'upload' -Filter '*.zip' -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if ($z) { Write-Output ('Extracting ' + $z.Name + ' into the server folder'); tar.exe -xf $z.FullName -C server; if ($LASTEXITCODE -ne 0) { Write-Output ('Could not extract ' + $z.Name + '. Upload it again and click Update'); exit 1 }; if (-not ((Test-Path -LiteralPath 'server/Y51_SE2Online.DedicatedServer.exe') -and (Test-Path -LiteralPath 'server/runtime/Game2'))) { Write-Output ($z.Name + ' is not the SE2 Online standalone server zip for Windows (win-x64, with a runtime folder inside)'); exit 1 }; Remove-Item -LiteralPath $z.FullName -Force; Write-Output 'SE2 Online server installed. The uploaded zip was removed' } elseif ((Test-Path -LiteralPath 'server/Y51_SE2Online.DedicatedServer.exe') -and (Test-Path -LiteralPath 'server/runtime/Game2')) { Write-Output 'No new server zip in the upload folder. Keeping the installed SE2 Online server' } else { Write-Output 'SE2 Online standalone server not found. Download the standalone win-x64 zip from https://se2-online.yellow51.dev/ (sign in with Steam), upload it to the upload folder with the File Manager, then click Update again'; exit 1 }\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "SE2 Online Server Install",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}\\\" && mkdir -p server upload; z=$(ls -t upload/*.tar.gz 2>/dev/null | head -n1); if [[ -n \\\"$z\\\" ]]; then echo \\\"Extracting $(basename \\\"$z\\\") into the server folder\\\"; if [[ -f server/dotnet/dotnet.exe ]]; then rm -rf server/dotnet; fi; if ! tar -xzf \\\"$z\\\" --strip-components=1 -C server; then echo \\\"Could not extract $(basename \\\"$z\\\"). Upload it again and click Update\\\"; exit 1; fi; if [[ ! -x server/Y51_SE2Online.DedicatedServer || ! -d server/runtime/Game2 ]]; then echo \\\"$(basename \\\"$z\\\") is not the SE2 Online standalone server archive for Linux (linux-x64, with a runtime folder inside)\\\"; exit 1; fi; rm -f \\\"$z\\\"; echo \\\"SE2 Online server installed. The uploaded archive was removed\\\"; elif [[ -x server/Y51_SE2Online.DedicatedServer && -d server/runtime/Game2 ]]; then echo \\\"No new server archive in the upload folder. Keeping the installed SE2 Online server\\\"; else echo \\\"SE2 Online standalone server not found. Download the standalone linux-x64 .tar.gz from https://se2-online.yellow51.dev/ (sign in with Steam), upload it to the upload folder with the File Manager, then click Update again\\\"; exit 1; fi\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steamworks Redistributable Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "1007",
+        "UpdateSourceTarget": "steamworks",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steamworks Library Copy 1",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullBaseDir}}server/runtime/Game2/steamclient64.dll",
+        "UpdateSourceArgs": "{{$FullBaseDir}}steamworks/steamclient64.dll",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steamworks Library Copy 2",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullBaseDir}}server/runtime/Game2/tier0_s64.dll",
+        "UpdateSourceArgs": "{{$FullBaseDir}}steamworks/tier0_s64.dll",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steamworks Library Copy 3",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullBaseDir}}server/runtime/Game2/vstdlib_s64.dll",
+        "UpdateSourceArgs": "{{$FullBaseDir}}steamworks/vstdlib_s64.dll",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Runner Config Creation",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\n  \"GameDirectory\": \"runtime/Game2\",\n  \"Configuration\": \"server.json\",\n  \"Profile\": \"profile\",\n  \"Plugin\": \"Y51_SE2Online.dll\",\n  \"ShowWindow\": false,\n  \"Headless\": true\n}",
+        "UpdateSourceArgs": "{{$FullBaseDir}}server/runner.json",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Runner Config Creation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\n  \"GameDirectory\": \"\",\n  \"Configuration\": \"server.json\",\n  \"Profile\": \"profile\",\n  \"Plugin\": \"Y51_SE2Online.dll\",\n  \"CompatDirectory\": \"compat\"\n}",
+        "UpdateSourceArgs": "{{$FullBaseDir}}server/runner.json",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Config Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullBaseDir}}server/server.json",
+        "UpdateSourceArgs": "{{$FullBaseDir}}server/server.example.json",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    }
+]
