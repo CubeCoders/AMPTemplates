@@ -3,21 +3,27 @@
 # Arguments: [http_port] (bind_ip)
 
 scriptDir=$(pwd)
-serverProcess="Z:${scriptDir//\//\\}\\windrose\\4129620\\R5\\Binaries\\Win64\\WindroseServer-Win64-Shipping.exe"
+# Wine may show the server process with either its Windows or its Linux path
+serverProcessWin="Z:${scriptDir//\//\\}\\windrose\\4129620\\R5\\Binaries\\Win64\\WindroseServer-Win64-Shipping.exe"
+serverProcessLinux="${scriptDir}/windrose/4129620/R5/Binaries/Win64/WindroseServer-Win64-Shipping.exe"
 export TEMP=${TMPDIR:-/tmp}
+
+serverRunning() {
+    ps -eo args= | grep -F -e "${serverProcessWin}" -e "${serverProcessLinux}" | grep -qv grep
+}
 
 # Check if Windrose server starts successfully within 1 minute
 # If not, exit
 serverStarted=false
 for i in $(seq 1 60); do
-    serverPid=$(ps aux | grep -F "${serverProcess}" | grep -v grep | awk '{print $2}')
-    if [[ -n "$serverPid" ]]; then
+    if serverRunning; then
         serverStarted=true
         break
     fi
     sleep 1
 done
 if ! $serverStarted; then
+    echo "Windrose+ dashboard not started: Windrose server process not found within 60 seconds" >&2
     exit 0
 fi
 
@@ -36,7 +42,7 @@ fi
 # when server terminates or SIGTERM/SIGINT received
 trap 'kill $dashboardPid' SIGTERM SIGINT
 while true; do
-    if ! kill -0 "$serverPid" 2>/dev/null; then
+    if ! serverRunning; then
         kill "$dashboardPid" >/dev/null 2>&1
         exit 0
     fi
