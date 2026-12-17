@@ -84,7 +84,11 @@ mock-k8s ignores director scale requests only for maps in
 `AlwaysWarmMaps` and starts/stops every other map on demand. prestart.sh
 forces Survival_1 and Overmap into it: the director answers travel to a
 `SingleServer`/`Dimension` map with P83 (code 17) when no server runs and
-never asks for one.
+never asks for one. `ClassicalInstancing` maps in `AlwaysWarmMaps` (Deep
+Desert, hubs) are kept warm by the director instead: prestart.sh sets their
+`MinServers=1` and writes `$BASE/ondemand.ini` (read before the state copy)
+without them. Left to mock-k8s, the director powered them down when idle,
+dropped them from its pool, and travel to them queued forever.
 
 ### Foreground process (`App.ExecutableLinux`)
 
