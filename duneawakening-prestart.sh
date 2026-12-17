@@ -515,6 +515,30 @@ if [ -f "$DIR_LIVE" ] && grep -q '^EnableAutomaticInstanceScaling=false' "$DIR_L
   sed -i 's/^EnableAutomaticInstanceScaling=false/EnableAutomaticInstanceScaling=true/g' "$DIR_LIVE"
   log "  director.ini: enabled instance scaling on DLC maps ($(basename "$DIR_LIVE"))"
 fi
+
+# The director powers down idle ClassicalInstancing maps (Deep Desert, hubs)
+# and mock-k8s never stops a warm map, so a warm one kept running but left
+# the director's pool and travel to it queued forever. Keep those warm with
+# MinServers=1, and hand mock-k8s an ondemand.ini without them: it reads
+# $BASE/ondemand.ini before the AMP-owned state copy.
+_mock_warm=""
+for _m in $(sed -n 's/^AlwaysWarmMaps=//p' "$STATE/ondemand.ini" | tr -d '\r ' | tr ',' ' '); do
+  if [ -f "$DIR_LIVE" ] && grep -q "^${_m}=ClassicalInstancing" "$DIR_LIVE"; then
+    awk -v sec="[ $_m ]" '
+      { line=$0; sub(/\r$/, "", line) }
+      line==sec { print; ins=1; next }
+      ins && line ~ /^MinServers *=/ { printf "MinServers=1\r\n"; done=1; next }
+      ins && line ~ /^\[/ { if (!done) printf "MinServers=1\r\n"; done=1; ins=0 }
+      { print }
+      END { if (!done) printf (ins ? "" : "\r\n" sec "\r\n") "MinServers=1\r\n" }
+    ' "$DIR_LIVE" > "$DIR_LIVE.tmp" && mv "$DIR_LIVE.tmp" "$DIR_LIVE"
+    log "  director.ini: $_m kept warm by the director (MinServers=1)"
+  else
+    _mock_warm="${_mock_warm:+$_mock_warm,}$_m"
+  fi
+done
+sed "s/^AlwaysWarmMaps=.*/AlwaysWarmMaps=$_mock_warm/" "$STATE/ondemand.ini" > "$BASE/ondemand.ini"
+unset _m _mock_warm
 [ -f "$DIR_LIVE" ] && cp -f "$DIR_LIVE" "$DIR_LAST"
 
 
