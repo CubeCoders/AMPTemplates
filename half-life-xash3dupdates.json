@@ -1,0 +1,63 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Game Files Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "90",
+        "UpdateSourceArgs": "70",
+        "UpdateSourceVersion": "{{ServerBranch}}",
+        "UpdateSourceExtra": "valve",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Xash3D FWGS Engine Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArgs": "FWGS/xash3d-fwgs",
+        "UpdateSourceData": "xash3d-fwgs-win32-i386.7z",
+        "UpdateSourceVersion": "continuous",
+        "UpdateSourceTarget": "{{$FullRootDir}}",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Xash3D FWGS Engine Extract",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "cmd.exe",
+        "UpdateSourceArgs": "/C cd /D \"{{$FullRootDir}}.\" && tar.exe -xf xash3d-fwgs-win32-i386.7z -C \"{{$FullBaseDir}}.\" && del /Q /F xash3d-fwgs-win32-i386.7z && cd /D \"{{$FullBaseDir}}.\" && del /Q /F *.pdb",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Xash3D FWGS Engine Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArgs": "FWGS/xash3d-fwgs",
+        "UpdateSourceData": "xashds-linux-i386.tar.gz",
+        "UpdateSourceVersion": "continuous",
+        "UpdateSourceTarget": "{{$FullRootDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Xash3D FWGS Engine Files Copy",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd '{{$FullRootDir}}' && cp -rf ./xashds-linux-i386/. '{{$FullBaseDir}}' && rm -rf ./xashds-linux-i386 && chmod +x '{{$FullBaseDir}}xash'\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server.cfg Template File Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/half-life-xash3dserver.cfg",
+        "UpdateSourceArgs": "AMP_server.cfg",
+        "UpdateSourceTarget": "{{$FullRootDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    }
+]
