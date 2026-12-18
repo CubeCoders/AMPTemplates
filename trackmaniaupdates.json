@@ -1,0 +1,44 @@
+[
+    {
+        "UpdateStageName": "Server Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://nadeo-download.cdn.ubi.com/trackmania/TrackmaniaServer_Latest.zip",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true
+    },
+    {
+        "UpdateStageName": "Launcher Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/trackmanialaunch.ps1",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UpdateSourceArgs": "trackmanialaunch.ps1",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Set Executable Flag",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "SetExecutableFlag",
+        "UpdateSourceArgs": "{{$FullBaseDir}}TrackmaniaServer"
+    },
+    {
+        "UpdateStageName": "Server Config Copy",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullBaseDir}}UserData/Config/dedicated_cfg.txt",
+        "UpdateSourceArgs": "{{$FullBaseDir}}UserData/Config/dedicated_cfg.default.txt",
+        "OverwriteExistingFiles": false
+    },
+    {
+        "UpdateStageName": "Match Settings Copy",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullBaseDir}}UserData/Maps/MatchSettings/default.txt",
+        "UpdateSourceArgs": "{{$FullBaseDir}}UserData/Maps/MatchSettings/example.txt",
+        "OverwriteExistingFiles": false
+    }
+]
