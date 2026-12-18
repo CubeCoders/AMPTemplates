@@ -1,0 +1,458 @@
+[
+    {
+        "DisplayName": "Python Version",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the specific Python 3 version to run the server with. The version must be available in the container, or installed on the host when not using a container. Minimum Python 3.11. Run Update after changing this",
+        "Keywords": "python,version,PythonVersion",
+        "FieldName": "PythonVersion",
+        "InputType": "enum",
+        "ParamFieldName": "PythonVersion",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "3",
+        "EnumValues": {
+            "3": "System default",
+            "3.11": "3.11",
+            "3.12": "3.12",
+            "3.13": "3.13",
+            "3.14": "3.14"
+        }
+    },
+    {
+        "DisplayName": "Synapse Version",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the Synapse version to install, for example 1.167.1. Leave blank for the latest release. Run Update after changing this",
+        "Keywords": "synapse,version,SynapseVersion",
+        "FieldName": "SynapseVersion",
+        "InputType": "text",
+        "ParamFieldName": "SynapseVersion",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "Latest",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Name",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the domain of the server, which forms part of every user ID and room alias (e.g. @user:example.com). Set it before the first Update; it cannot be changed after the configuration is generated. [More information](https://element-hq.github.io/synapse/latest/setup/installation.html#choosing-your-server-name)",
+        "Keywords": "server,name,domain,server_name",
+        "FieldName": "server_name",
+        "InputType": "text",
+        "ParamFieldName": "server_name",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "example.com",
+        "Required": true,
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public Base URL",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "The public-facing URL clients use to reach the server, including the scheme and a trailing slash. Leave blank to use https://<Server Name>/",
+        "Keywords": "public,base,url,public_baseurl",
+        "FieldName": "public_baseurl",
+        "InputType": "text",
+        "ParamFieldName": "public_baseurl",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "https://matrix.example.com/",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Behind Reverse Proxy",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, the client IP address is taken from the X-Forwarded-For header sent by a reverse proxy",
+        "Keywords": "reverse,proxy,x_forwarded,forwarded",
+        "FieldName": "x_forwarded",
+        "InputType": "checkbox",
+        "ParamFieldName": "x_forwarded",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Serve Server Well-Known",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, the server serves /.well-known/matrix/server itself, pointing other servers to port 443 of the Public Base URL host",
+        "Keywords": "well-known,wellknown,delegation,serve_server_wellknown",
+        "FieldName": "serve_server_wellknown",
+        "InputType": "checkbox",
+        "ParamFieldName": "serve_server_wellknown",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Web Client Location",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "URL of a web client (such as Element Web) that requests to the server root are redirected to. Leave blank to show the default Synapse page",
+        "Keywords": "web,client,element,web_client_location",
+        "FieldName": "web_client_location",
+        "InputType": "text",
+        "ParamFieldName": "web_client_location",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "https://app.element.io/",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Admin Contact",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Contact address shown to users in some error messages, such as when the server is over its resource limits",
+        "Keywords": "admin,contact,email,admin_contact",
+        "FieldName": "admin_contact",
+        "InputType": "text",
+        "ParamFieldName": "admin_contact",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "mailto:admin@example.com",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Default Room Version",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the room version used for new rooms",
+        "Keywords": "room,version,default_room_version",
+        "FieldName": "default_room_version",
+        "InputType": "enum",
+        "ParamFieldName": "default_room_version",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "10",
+        "EnumValues": {
+            "9": "9",
+            "10": "10 (default)",
+            "11": "11",
+            "12": "12"
+        }
+    },
+    {
+        "DisplayName": "Enable Presence",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, online/offline presence status is tracked and shared. Disabling it reduces server load",
+        "Keywords": "presence,online,status",
+        "FieldName": "presence_enabled",
+        "InputType": "checkbox",
+        "ParamFieldName": "presence_enabled",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Search All Users",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, the user directory search returns every user on the server, not only users who share a room with the searcher or are in a public room",
+        "Keywords": "user,directory,search,search_all_users",
+        "FieldName": "search_all_users",
+        "InputType": "checkbox",
+        "ParamFieldName": "search_all_users",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Cache Factor",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Multiplier for the size of all caches. Raise it to trade memory for speed on busy servers",
+        "Keywords": "cache,factor,memory,global_factor",
+        "FieldName": "cache_global_factor",
+        "InputType": "number",
+        "MinValue": "0.1",
+        "ParamFieldName": "cache_global_factor",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0.5",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Report Statistics",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, the server reports anonymous usage statistics (hostname, Synapse version, uptime, total users, etc) to the developers of Synapse",
+        "Keywords": "report,stats,report_stats,usage,telemetry,data",
+        "FieldName": "report_stats",
+        "InputType": "checkbox",
+        "ParamFieldName": "report_stats",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Suppress Key Server Warning",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, hides the startup warning about using matrix.org as the trusted key server",
+        "Keywords": "key,server,warning,suppress_key_server_warning",
+        "FieldName": "suppress_key_server_warning",
+        "InputType": "checkbox",
+        "ParamFieldName": "suppress_key_server_warning",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Log Level",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the level of messages written to the console and to homeserver.log",
+        "Keywords": "log,level,logging,verbosity",
+        "FieldName": "LogLevel",
+        "InputType": "enum",
+        "ParamFieldName": "LogLevel",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "INFO",
+        "EnumValues": {
+            "DEBUG": "Debug",
+            "INFO": "Info (default)",
+            "WARNING": "Warning",
+            "ERROR": "Error"
+        }
+    },
+    {
+        "DisplayName": "Additional Command Line Arguments",
+        "Category": "Synapse:forum",
+        "Subcategory": "Server:dns:1",
+        "Description": "Specifies any additional command line arguments to include when running the server. Extra config files can be added with --config-path. Use with care",
+        "Keywords": "command,line,arguments,args,CommandLineArgs",
+        "FieldName": "CommandLineArgs",
+        "InputType": "text",
+        "ParamFieldName": "CommandLineArgs",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "--config-path conf.d/",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Enable Registration",
+        "Category": "Synapse:forum",
+        "Subcategory": "Registration:person_add:2",
+        "Description": "If set, anyone can register a new account. Synapse refuses to start with open registration unless email or CAPTCHA verification is configured in homeserver.yaml, or Registration Without Verification is set. Accounts can always be created with register_new_matrix_user",
+        "Keywords": "registration,register,signup,enable_registration",
+        "FieldName": "enable_registration",
+        "InputType": "checkbox",
+        "ParamFieldName": "enable_registration",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Registration Without Verification",
+        "Category": "Synapse:forum",
+        "Subcategory": "Registration:person_add:2",
+        "Description": "If set, open registration is allowed without email or CAPTCHA verification. This invites spam accounts; prefer Registration Requires Token",
+        "Keywords": "registration,verification,spam,enable_registration_without_verification",
+        "FieldName": "enable_registration_without_verification",
+        "InputType": "checkbox",
+        "ParamFieldName": "enable_registration_without_verification",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Registration Requires Token",
+        "Category": "Synapse:forum",
+        "Subcategory": "Registration:person_add:2",
+        "Description": "If set, registration requires a token created with the Admin API",
+        "Keywords": "registration,token,invite,registration_requires_token",
+        "FieldName": "registration_requires_token",
+        "InputType": "checkbox",
+        "ParamFieldName": "registration_requires_token",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Guest Access",
+        "Category": "Synapse:forum",
+        "Subcategory": "Registration:person_add:2",
+        "Description": "If set, guests can join rooms and read messages without registering",
+        "Keywords": "guest,access,allow_guest_access",
+        "FieldName": "allow_guest_access",
+        "InputType": "checkbox",
+        "ParamFieldName": "allow_guest_access",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Require Auth For Profile Requests",
+        "Category": "Synapse:forum",
+        "Subcategory": "Registration:person_add:2",
+        "Description": "If set, profile lookups require the requester to be logged in",
+        "Keywords": "profile,auth,privacy,require_auth_for_profile_requests",
+        "FieldName": "require_auth_for_profile_requests",
+        "InputType": "checkbox",
+        "ParamFieldName": "require_auth_for_profile_requests",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Limit Profile Lookups To Shared Rooms",
+        "Category": "Synapse:forum",
+        "Subcategory": "Registration:person_add:2",
+        "Description": "If set, local users can only look up the profiles of users they share a room with",
+        "Keywords": "profile,privacy,shared,rooms,limit_profile_requests_to_users_who_share_rooms",
+        "FieldName": "limit_profile_requests_to_users_who_share_rooms",
+        "InputType": "checkbox",
+        "ParamFieldName": "limit_profile_requests_to_users_who_share_rooms",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Public Room Directory Over Federation",
+        "Category": "Synapse:forum",
+        "Subcategory": "Federation:public:3",
+        "Description": "If set, other servers can read this server's public room directory",
+        "Keywords": "public,rooms,federation,directory,allow_public_rooms_over_federation",
+        "FieldName": "allow_public_rooms_over_federation",
+        "InputType": "checkbox",
+        "ParamFieldName": "allow_public_rooms_over_federation",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Public Room Directory Without Login",
+        "Category": "Synapse:forum",
+        "Subcategory": "Federation:public:3",
+        "Description": "If set, the public room directory can be read without logging in",
+        "Keywords": "public,rooms,directory,auth,allow_public_rooms_without_auth",
+        "FieldName": "allow_public_rooms_without_auth",
+        "InputType": "checkbox",
+        "ParamFieldName": "allow_public_rooms_without_auth",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Device Name Lookup Over Federation",
+        "Category": "Synapse:forum",
+        "Subcategory": "Federation:public:3",
+        "Description": "If set, other servers can see the names of local users' devices",
+        "Keywords": "device,name,federation,privacy,allow_device_name_lookup_over_federation",
+        "FieldName": "allow_device_name_lookup_over_federation",
+        "InputType": "checkbox",
+        "ParamFieldName": "allow_device_name_lookup_over_federation",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Max Upload Size",
+        "Category": "Synapse:forum",
+        "Subcategory": "Media:perm_media:4",
+        "Description": "Largest file a user can upload, with a K, M or G suffix",
+        "Keywords": "upload,size,media,max_upload_size",
+        "FieldName": "max_upload_size",
+        "InputType": "text",
+        "ParamFieldName": "max_upload_size",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "50M",
+        "Placeholder": "50M",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Enable Media Repository",
+        "Category": "Synapse:forum",
+        "Subcategory": "Media:perm_media:4",
+        "Description": "If set, this server stores and serves uploaded media",
+        "Keywords": "media,repository,enable_media_repo",
+        "FieldName": "enable_media_repo",
+        "InputType": "checkbox",
+        "ParamFieldName": "enable_media_repo",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Dynamic Thumbnails",
+        "Category": "Synapse:forum",
+        "Subcategory": "Media:perm_media:4",
+        "Description": "If set, thumbnails are generated at the size clients request instead of only the preset sizes",
+        "Keywords": "thumbnails,media,dynamic_thumbnails",
+        "FieldName": "dynamic_thumbnails",
+        "InputType": "checkbox",
+        "ParamFieldName": "dynamic_thumbnails",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "URL Previews",
+        "Category": "Synapse:forum",
+        "Subcategory": "Media:perm_media:4",
+        "Description": "If set, the server fetches web pages to generate link previews. Private and reserved IP ranges are always blocked",
+        "Keywords": "url,preview,link,url_preview_enabled",
+        "FieldName": "url_preview_enabled",
+        "InputType": "checkbox",
+        "ParamFieldName": "url_preview_enabled",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    }
+]
