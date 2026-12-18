@@ -1,0 +1,67 @@
+[
+    {
+        "UpdateStageName": "Create Dotnet Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}dotnet",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "ASP.NET Core Runtime Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"DotnetVersion=\\\"{{DotnetVersion}}\\\"; cd \\\"{{$FullRootDir}}\\\" && if [[ -x dotnet/dotnet ]]; then InstalledVersion=$(dotnet/dotnet --list-runtimes | sed -n \\\"s/^Microsoft\\.AspNetCore\\.App \\([0-9.]*\\) .*/\\1/p\\\" | head -n1); else InstalledVersion=\\\"\\\"; fi; if [[ -z \\\"$DotnetVersion\\\" ]]; then DotnetVersion=$(wget -qO- https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json | jq -r \\\".[\\\\\\\"latest-runtime\\\\\\\"]\\\"); fi; if [[ ! \\\"$DotnetVersion\\\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then echo \\\"Invalid ASP.NET Core Runtime version format specified\\\" && exit 1; elif [[ \\\"$InstalledVersion\\\" == \\\"$DotnetVersion\\\" ]]; then echo \\\"ASP.NET Core Runtime v$DotnetVersion already installed. Skipping\\\" && exit 0; else [[ -f dotnet.tar.gz ]] && rm -f dotnet.tar.gz >/dev/null 2>&1; wget -qO dotnet.tar.gz https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/$DotnetVersion/aspnetcore-runtime-$DotnetVersion-linux-x64.tar.gz || { echo \\\"Download failed from the Microsoft CDN. This is a fault with the CDN, not AMP. Aborting\\\"; exit 1; }; rm -rf dotnet/* >/dev/null 2>&1 && tar -xzf dotnet.tar.gz -C dotnet >/dev/null 2>&1 && rm -f dotnet.tar.gz >/dev/null 2>&1 && echo \\\"ASP.NET Core Runtime v$DotnetVersion downloaded\\\"; fi\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "ASP.NET Core Runtime Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $DotnetVersion='{{DotnetVersion}}'; Set-Location -Path '{{$FullRootDir}}'; if (Test-Path 'dotnet/dotnet.exe') { $InstalledVersion = (& dotnet/dotnet.exe --list-runtimes | Where-Object { $_ -like 'Microsoft.AspNetCore.App*' } | Select-Object -First 1).Split()[1] } else { $InstalledVersion = '' }; if ( [string]::IsNullOrWhiteSpace($DotnetVersion) ) { $DotnetVersion=(Invoke-RestMethod -UseBasicParsing -Uri https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json).\\\"latest-runtime\\\" }; if ($DotnetVersion -notmatch '^\\d+\\.\\d+\\.\\d+$') { Write-Output \\\"Invalid ASP.NET Core Runtime version format specified\\\"; exit 1 } elseif ( $InstalledVersion -eq $DotnetVersion ) { Write-Output \\\"ASP.NET Core Runtime v$DotnetVersion already installed. Skipping\\\"; exit 0 } else { if ( Test-Path dotnet.zip ) { Remove-Item dotnet.zip -Force -ErrorAction SilentlyContinue *> $null }; try { Invoke-WebRequest -UseBasicParsing -Uri https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/$DotnetVersion/aspnetcore-runtime-$DotnetVersion-win-x64.zip -OutFile dotnet.zip -ErrorAction Stop } catch { Write-Output \\\"Download failed from the Microsoft CDN. This is a fault with the CDN, not AMP. Aborting\\\"; exit 1; }; Remove-Item -Path 'dotnet/*' -Recurse -Force -ErrorAction SilentlyContinue; Expand-Archive -Path \\\"dotnet.zip\\\" -DestinationPath \\\"dotnet\\\" -Force *> $null; if ( Test-Path dotnet.zip ) { Remove-Item dotnet.zip -Force -ErrorAction SilentlyContinue *> $null }; Write-Output \\\"ASP.NET Core Runtime v$DotnetVersion downloaded\\\" }\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Arrowgene Server Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"Tag=\\\"{{ServerReleaseTag}}\\\"; cd \\\"{{$FullRootDir}}\\\" && if [[ -z \\\"$Tag\\\" ]]; then Api=\\\"https://api.github.com/repos/sebastian-heinz/Arrowgene.DragonsDogmaOnline/releases/latest\\\"; else Api=\\\"https://api.github.com/repos/sebastian-heinz/Arrowgene.DragonsDogmaOnline/releases/tags/$Tag\\\"; fi; DownloadURL=$(wget -qO- \\\"$Api\\\" | jq -r '.assets[] | select(.name | test(\\\"^linux-x64-.*\\\\.tar\\\\.gz$\\\")) | .browser_download_url' | head -n1); if [[ -z \\\"$DownloadURL\\\" || \\\"$DownloadURL\\\" == \\\"null\\\" ]]; then echo \\\"Could not find the linux-x64 server release. Check Server Release. Aborting\\\"; exit 1; fi; rm -f arrowgene.tar.gz >/dev/null 2>&1; wget -qO arrowgene.tar.gz \\\"$DownloadURL\\\" || { echo \\\"Server download failed. Aborting\\\"; exit 1; }; tar -xjf arrowgene.tar.gz --strip-components=3 || { echo \\\"Server extraction failed. Aborting\\\"; rm -f arrowgene.tar.gz; exit 1; }; rm -f arrowgene.tar.gz >/dev/null 2>&1; chmod +x Server/Arrowgene.Ddon.Cli && echo \\\"Server installed from $DownloadURL\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Arrowgene Server Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $Tag='{{ServerReleaseTag}}'; Set-Location -Path '{{$FullRootDir}}'; if ( [string]::IsNullOrWhiteSpace($Tag) ) { $Api='https://api.github.com/repos/sebastian-heinz/Arrowgene.DragonsDogmaOnline/releases/latest' } else { $Api=\\\"https://api.github.com/repos/sebastian-heinz/Arrowgene.DragonsDogmaOnline/releases/tags/$Tag\\\" }; try { $DownloadURL = ((Invoke-RestMethod -UseBasicParsing -Uri $Api -ErrorAction Stop).assets | Where-Object { $_.name -match '^win-x64-.*\\.tar\\.gz$' } | Select-Object -First 1).browser_download_url } catch { $DownloadURL = '' }; if ( [string]::IsNullOrWhiteSpace($DownloadURL) ) { Write-Output \\\"Could not find the win-x64 server release. Check Server Release. Aborting\\\"; exit 1 }; Remove-Item arrowgene.tar.gz -Force -ErrorAction SilentlyContinue *> $null; try { Invoke-WebRequest -UseBasicParsing -Uri $DownloadURL -OutFile arrowgene.tar.gz -ErrorAction Stop } catch { Write-Output \\\"Server download failed. Aborting\\\"; exit 1 }; & \\\"$env:SystemRoot\\System32\\tar.exe\\\" -xjf arrowgene.tar.gz --strip-components=3; $TarExit = $LASTEXITCODE; Remove-Item arrowgene.tar.gz -Force -ErrorAction SilentlyContinue *> $null; if ( $TarExit -ne 0 ) { Write-Output \\\"Server extraction failed. Aborting\\\"; exit 1 }; Write-Output \\\"Server installed from $DownloadURL\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Channel List Template Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/dragons-dogma-onlinegameserverlist.csv",
+        "UpdateSourceTarget": "{{$FullRootDir}}",
+        "UpdateSourceArgs": "AMP_GameServerList.csv",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Config Creation and Database Migration",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}Server\\\" && ../dotnet/dotnet Arrowgene.Ddon.Cli.dll dbmigration\"",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Config Creation and Database Migration",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "cmd.exe",
+        "UpdateSourceArgs": "/C cd /D \"{{$FullRootDir}}Server\" && \"{{$FullRootDir}}dotnet\\dotnet.exe\" Arrowgene.Ddon.Cli.dll dbmigration",
+        "SkipOnFailure": true
+    }
+]
