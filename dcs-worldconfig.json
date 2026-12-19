@@ -1,0 +1,733 @@
+[
+    {
+        "DisplayName": "Server Name",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Name of the server in the server browser",
+        "Keywords": "server,name",
+        "FieldName": "name",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "name",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "DCS Server - Powered by AMP",
+        "Placeholder": "DCS Server - Powered by AMP",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Description",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Description shown in the server browser",
+        "Keywords": "description,motd",
+        "FieldName": "description",
+        "InputType": "Textarea",
+        "IsFlagArgument": false,
+        "ParamFieldName": "description",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Password",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Password players need to join. Leave empty for no password",
+        "Keywords": "password,join",
+        "FieldName": "password",
+        "InputType": "Password",
+        "IsFlagArgument": false,
+        "ParamFieldName": "password",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Max Players",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Maximum number of players",
+        "Keywords": "max,players,slots",
+        "FieldName": "maxPlayers",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "256",
+        "IsFlagArgument": false,
+        "ParamFieldName": "maxPlayers",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "16",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public Server",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "List the server in the public server browser",
+        "Keywords": "public,browser,listed",
+        "FieldName": "isPublic",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "isPublic",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Server Port",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Game port",
+        "Keywords": "port",
+        "FieldName": "$ServerPort",
+        "InputType": "hidden",
+        "IsFlagArgument": false,
+        "ParamFieldName": "port",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Hidden": true
+    },
+    {
+        "DisplayName": "Web GUI Port",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Web GUI port",
+        "Keywords": "webgui,port",
+        "FieldName": "$WebPort",
+        "InputType": "hidden",
+        "IsFlagArgument": false,
+        "ParamFieldName": "webgui_port",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Hidden": true
+    },
+    {
+        "DisplayName": "DCS Account Username",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Account:account_circle:2",
+        "Description": "Eagle Dynamics account (digitalcombatsimulator.com) the server logs in with. Only used on the first start, or when the saved login (Saves/Config/network.vault) is missing; after that the server logs in automatically. To log in again (e.g. after a password change), delete Saves/Config/network.vault and start the server. A separate account for the server is recommended",
+        "Keywords": "account,login,username,ed",
+        "FieldName": "DcsAccountUsername",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "DcsAccountUsername",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "DCS Account Password",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Account:account_circle:2",
+        "Description": "Password for the Eagle Dynamics account. Only used when the saved login is missing",
+        "Keywords": "account,login,password,ed",
+        "FieldName": "DcsAccountPassword",
+        "InputType": "Password",
+        "IsFlagArgument": false,
+        "ParamFieldName": "DcsAccountPassword",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Mission List",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Missions:map:3",
+        "Description": "Missions to run, one per line. A file name on its own (e.g. my_mission.miz) is loaded from the instance's Saves/Missions folder; full Windows paths such as C:\\Missions\\my_mission.miz also work. With an empty list the server stays idle until a mission is started from the Web GUI",
+        "Keywords": "missions,list,miz,sav",
+        "FieldName": "missionList",
+        "InputType": "Textarea",
+        "IsFlagArgument": false,
+        "ParamFieldName": "missionList",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "my_mission.miz",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Start Mission Number",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Missions:map:3",
+        "Description": "Position in the mission list of the mission to start first",
+        "Keywords": "start,index,mission",
+        "FieldName": "listStartIndex",
+        "InputType": "number",
+        "MinValue": "1",
+        "IsFlagArgument": false,
+        "ParamFieldName": "listStartIndex",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Shuffle Missions",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Missions:map:3",
+        "Description": "Pick missions from the list in random order",
+        "Keywords": "shuffle,random",
+        "FieldName": "listShuffle",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "listShuffle",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Loop Missions",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Missions:map:3",
+        "Description": "Start again from the first mission after the last one ends",
+        "Keywords": "loop,repeat",
+        "FieldName": "listLoop",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "listLoop",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Resume Mode",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Missions:map:3",
+        "Description": "When the mission clock runs",
+        "Keywords": "resume,pause,start",
+        "FieldName": "resume_mode",
+        "InputType": "enum",
+        "IsFlagArgument": false,
+        "ParamFieldName": "resume_mode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {
+            "0": "Resume manually",
+            "1": "Resume on load",
+            "2": "Resume with clients"
+        }
+    },
+    {
+        "DisplayName": "Autosave .sav Files",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Missions:map:3",
+        "Description": "Save .sav (persistent) missions when they stop",
+        "Keywords": "autosave,sav,persistence",
+        "FieldName": "sav_autosave",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "sav_autosave",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Require Pure Clients",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Integrity:verified_user:4",
+        "Description": "Only allow clients whose game files pass the integrity check",
+        "Keywords": "integrity,pure,clients",
+        "FieldName": "require_pure_clients",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "require_pure_clients",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Require Pure Models",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Integrity:verified_user:4",
+        "Description": "Only allow clients with unmodified models",
+        "Keywords": "integrity,pure,models",
+        "FieldName": "require_pure_models",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "require_pure_models",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Require Pure Textures",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Integrity:verified_user:4",
+        "Description": "Only allow clients with unmodified textures",
+        "Keywords": "integrity,pure,textures",
+        "FieldName": "require_pure_textures",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "require_pure_textures",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Require Pure Scripts",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Integrity:verified_user:4",
+        "Description": "Only allow clients with unmodified scripts",
+        "Keywords": "integrity,pure,scripts",
+        "FieldName": "require_pure_scripts",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "require_pure_scripts",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Object Export",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow clients to export data about all objects (e.g. for Tacview)",
+        "Keywords": "export,object,tacview",
+        "FieldName": "allow_object_export",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_object_export",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Sensor Export",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow clients to export sensor data",
+        "Keywords": "export,sensor",
+        "FieldName": "allow_sensor_export",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_sensor_export",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Player Export",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow clients to export data about their own aircraft",
+        "Keywords": "export,ownship,player",
+        "FieldName": "allow_ownship_export",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_ownship_export",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Trial Only Clients",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow players who only have trial modules",
+        "Keywords": "trial,clients",
+        "FieldName": "allow_trial_only_clients",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_trial_only_clients",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Skin Change",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow players to change their aircraft skin",
+        "Keywords": "skin,livery",
+        "FieldName": "allow_change_skin",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_change_skin",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Tail Number Change",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow players to change their tail number",
+        "Keywords": "tail,number",
+        "FieldName": "allow_change_tailno",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_change_tailno",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Screenshots On Clients",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow the server to take screenshots on clients",
+        "Keywords": "screenshot",
+        "FieldName": "server_can_screenshot",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "server_can_screenshot",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Voice Chat",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Enable the built-in voice chat",
+        "Keywords": "voice,chat,voip",
+        "FieldName": "voice_chat_server",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "voice_chat_server",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Extra Radio",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow the extra (dynamic) radio when voice chat is on",
+        "Keywords": "radio,dynamic,voice",
+        "FieldName": "allow_dynamic_radio",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_dynamic_radio",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Players Pool",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Allow the players pool",
+        "Keywords": "players,pool",
+        "FieldName": "allow_players_pool",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "allow_players_pool",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Block Coalition Change",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Stop players switching coalition until the delay has passed",
+        "Keywords": "coalition,cooldown,block",
+        "FieldName": "enable_coalition_join_cooldown",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "enable_coalition_join_cooldown",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Coalition Change Delay",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "How long players must wait before switching coalition",
+        "Keywords": "coalition,cooldown,delay",
+        "FieldName": "coalition_join_cooldown_seconds",
+        "InputType": "number",
+        "MinValue": "0",
+        "IsFlagArgument": false,
+        "ParamFieldName": "coalition_join_cooldown_seconds",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Keep Coalition Delay Between Sessions",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Permissions:admin_panel_settings:5",
+        "Description": "Keep the coalition change delay when players reconnect",
+        "Keywords": "coalition,cooldown,save",
+        "FieldName": "coalition_join_cooldown_save",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "coalition_join_cooldown_save",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Disable Event Messages",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Chat Messages:chat:6",
+        "Description": "Turn off all event messages in the chat",
+        "Keywords": "events,chat,disable",
+        "FieldName": "disable_events",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "disable_events",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Connect Messages",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Chat Messages:chat:6",
+        "Description": "Show connect messages in the chat",
+        "Keywords": "events,connect",
+        "FieldName": "event_Connect",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "event_Connect",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Kill Messages",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Chat Messages:chat:6",
+        "Description": "Show kill messages in the chat",
+        "Keywords": "events,kill",
+        "FieldName": "event_Kill",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "event_Kill",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Takeoff / Landing Messages",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Chat Messages:chat:6",
+        "Description": "Show takeoff and landing messages in the chat",
+        "Keywords": "events,takeoff,landing",
+        "FieldName": "event_Takeoff",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "event_Takeoff",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Crash Messages",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Chat Messages:chat:6",
+        "Description": "Show crash messages in the chat",
+        "Keywords": "events,crash",
+        "FieldName": "event_Crash",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "event_Crash",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Ejecting Messages",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Chat Messages:chat:6",
+        "Description": "Show ejection messages in the chat",
+        "Keywords": "events,eject",
+        "FieldName": "event_Ejecting",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "event_Ejecting",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Role Messages",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Chat Messages:chat:6",
+        "Description": "Show role change messages in the chat",
+        "Keywords": "events,role,slot",
+        "FieldName": "event_Role",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "event_Role",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Max Ping",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Advanced:tune:7",
+        "Description": "Kick players whose ping is above this value. 0 disables the limit",
+        "Keywords": "ping,latency,kick",
+        "FieldName": "maxPing",
+        "InputType": "number",
+        "MinValue": "0",
+        "IsFlagArgument": false,
+        "ParamFieldName": "maxPing",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0",
+        "Suffix": "ms",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Client Inbound Limit",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Advanced:tune:7",
+        "Description": "Inbound bandwidth limit per client. 0 means no limit",
+        "Keywords": "bandwidth,inbound,limit",
+        "FieldName": "client_inbound_limit",
+        "InputType": "number",
+        "MinValue": "0",
+        "IsFlagArgument": false,
+        "ParamFieldName": "client_inbound_limit",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Client Outbound Limit",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Advanced:tune:7",
+        "Description": "Outbound bandwidth limit per client. 0 means no limit",
+        "Keywords": "bandwidth,outbound,limit",
+        "FieldName": "client_outbound_limit",
+        "InputType": "number",
+        "MinValue": "0",
+        "IsFlagArgument": false,
+        "ParamFieldName": "client_outbound_limit",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Custom autoexec.cfg Lines",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Advanced:tune:7",
+        "Description": "Extra Lua lines for Saves/Config/autoexec.cfg, which AMP rewrites on every start",
+        "Keywords": "autoexec,lua,custom",
+        "FieldName": "AutoexecExtra",
+        "InputType": "Textarea",
+        "IsFlagArgument": false,
+        "ParamFieldName": "AutoexecExtra",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "net.download_speed = 1048576",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Install Terrains",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Updates:system_update:8",
+        "Description": "Space-separated terrain module IDs to install when the server is updated, e.g. CAUCASUS_terrain MARIANAISLANDS_terrain NEVADA_terrain PERSIANGULF_terrain SYRIA_terrain. Each terrain needs 10-80 GB of disk space. SUPERCARRIER and WWII-ARMOUR are always installed",
+        "Keywords": "install,terrains,maps,modules",
+        "FieldName": "InstallTerrains",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "InstallTerrains",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "CAUCASUS_terrain MARIANAISLANDS_terrain",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Uninstall Terrains",
+        "Category": "DCS World:stadia_controller",
+        "Subcategory": "Updates:system_update:8",
+        "Description": "Space-separated terrain module IDs to uninstall when the server is updated",
+        "Keywords": "uninstall,terrains,maps,modules",
+        "FieldName": "UninstallTerrains",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "UninstallTerrains",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "SYRIA_terrain",
+        "EnumValues": {}
+    }
+]
