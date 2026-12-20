@@ -21,9 +21,9 @@ Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=["apt-utils","icu-devtools","dos2unix","gnupg","gcc","g++","libsdl1.2debian"]
 Meta.ConfigReleaseState=NotSpecified
 Meta.NoCommercialUsage=False
-Meta.ConfigVersion=10
-Meta.ReleaseNotes=New Mods setting that writes the [PathOfTitans.Mods] section of GameUserSettings.ini, so mods can be enabled from AMP
-Meta.BreakingReleaseNotes=AMP now rewrites GameUserSettings.ini on every start. If you edited that file by hand (e.g. EnabledMods lines), copy its contents into the new Mods setting before starting the server
+Meta.ConfigVersion=11
+Meta.ReleaseNotes=New Server API settings (Enable Server API, Server API Key, Server API Port) to enable the built-in REST API and write the [AlderonServerAPI] section of Game.ini
+Meta.BreakingReleaseNotes=
 Meta.AppConfigId=b7a9a499-80a5-4f04-b781-92c11f72ed9a
 Meta.ImportableExtensions=[]
 Meta.AppIsMultiIPAware=True
@@ -36,7 +36,7 @@ App.ExecutableLinux=PathOfTitans/Binaries/Linux/PathOfTitansServer{{LinuxServerB
 App.WorkingDir=
 App.LinuxCommandLineArgs=-nullRHI
 App.WindowsCommandLineArgs=
-App.CommandLineArgs=PathOfTitans {{ServerMap}}?listen?MaxPlayers={{$MaxUsers}} {{$PlatformArgs}} -log -Port={{$GamePort}} -QueryPort={{$QueryPort}} -RconPort={{$RCONPort}} -RconPassword="{{$RemoteAdminPassword}}" -MultiHome={{$ApplicationIPBinding}} -ServerName={{ServerName}} {{$FormattedArgs}}
+App.CommandLineArgs=PathOfTitans {{ServerMap}}?listen?MaxPlayers={{$MaxUsers}} {{$PlatformArgs}} -log -Port={{$GamePort}} -QueryPort={{$QueryPort}} -RconPort={{$RCONPort}} -RconPassword="{{$RemoteAdminPassword}}" -MultiHome={{$ApplicationIPBinding}} -ServerName={{ServerName}} {{EnableServerApi}}{{$FormattedArgs}}
 App.UseLinuxIOREDIR=False
 App.AppSettings={}
 App.EnvironmentVariables={}
