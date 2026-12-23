@@ -1,6 +1,6 @@
 Meta.DisplayName=SCP: Containment Breach Multiplayer
 Meta.Description=SCP: Containment Breach Multiplayer Dedicated Server
-Meta.OS=Linux
+Meta.OS=Windows, Linux
 Meta.AarchSupport=NotSupported
 Meta.Arch=x86_64
 Meta.Author=Greelan
@@ -14,15 +14,15 @@ Meta.MinAMPVersion=2.6.2.8
 Meta.SpecificDockerImage=cubecoders/ampbase:wine-stable
 Meta.DockerRequired=False
 Meta.DockerBaseReadOnly=False
-Meta.ContainerPolicy=RecommendedOnLinux
-Meta.ContainerPolicyReason=The server is a Windows build that runs under Wine and Xvfb on Linux. Using a container avoids the need for you to install these dependencies on the host.
+Meta.ContainerPolicy=RecommendedOnLinux, RequiredOnWindows
+Meta.ContainerPolicyReason=The server is a Windows build that needs a desktop session, which AMP's Windows service does not have. It runs under Wine and Xvfb in a Linux container instead, on both Windows and Linux.
 Meta.ExtraSetupStepsURI=
 Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=[]
 Meta.ConfigReleaseState=NotSpecified
 Meta.NoCommercialUsage=False
-Meta.ConfigVersion=2
-Meta.ReleaseNotes=RCON Password now comes from AMP's Remote Admin Password setting; ports file reformatted
+Meta.ConfigVersion=3
+Meta.ReleaseNotes=Windows support through a Linux container; the server runs from a local copy of its binaries when the instance folder is a 9p mount
 Meta.BreakingReleaseNotes=
 Meta.AppConfigId=9e2bd2aa-0996-4925-94a7-67763fc810fa
 Meta.ImportableExtensions=[]
@@ -34,7 +34,7 @@ App.SteamWorkshopDownloadLocation=
 App.ExecutableWin=1801280\server.exe
 App.ExecutableLinux=/bin/bash
 App.WorkingDir=1801280
-App.LinuxCommandLineArgs=-c "mkdir -p serverlogs; for d in yesterday today tomorrow; do set -- \"$@\" \"serverlogs/$(LC_ALL=C date -d $d '+%d %b %Y').txt\"; done; tail -q -n0 -F \"$@\" 2>/dev/null & tpid=$!; /usr/bin/xvfb-run -a /usr/bin/wine server.exe & pid=$!; trap 'kill $pid $tpid 2>/dev/null' TERM INT; wait $pid; kill $tpid 2>/dev/null" amp-launch
+App.LinuxCommandLineArgs=-c "mkdir -p serverlogs; if [ \"$(stat -f -c %T . 2>/dev/null)\" = v9fs ]; then r=/tmp/scpcb-run-$(pwd | md5sum | cut -c1-12); rm -rf \"$r\"; mkdir -p \"$r\"; for f in *; do case \"$f\" in *.exe|*.dll) cp \"$f\" \"$r/\";; *) ln -s \"$PWD/$f\" \"$r/$f\";; esac; done; echo \"The instance folder is a 9p mount, where Wine cannot run this server; running it from a local copy of its binaries.\"; cd \"$r\"; fi; for d in yesterday today tomorrow; do set -- \"$@\" \"serverlogs/$(LC_ALL=C date -d $d '+%d %b %Y').txt\"; done; tail -q -n0 -F \"$@\" 2>/dev/null & tpid=$!; /usr/bin/xvfb-run -a /usr/bin/wine server.exe & pid=$!; trap 'kill $pid $tpid 2>/dev/null' TERM INT; wait $pid; kill $tpid 2>/dev/null" amp-launch
 App.WindowsCommandLineArgs=
 App.CommandLineArgs={{$PlatformArgs}}
 App.UseLinuxIOREDIR=False
