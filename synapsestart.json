@@ -1,0 +1,20 @@
+[
+    {
+        "UpdateStageName": "Write AMP Settings",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceArgs": "{{$FullBaseDir}}amp.yaml",
+        "UpdateSourceData": "# Written by AMP on every start: change these values in the AMP settings.\n# Keys in this file override the same keys in homeserver.yaml.\nlisteners:\n  - port: {{$HTTPPort}}\n    tls: false\n    type: http\n    x_forwarded: {{x_forwarded}}\n    bind_addresses: ['{{$ApplicationIPBinding}}']\n    resources:\n      - names: [client, federation]\n        compress: false\npublic_baseurl: {{public_baseurl}}\nserve_server_wellknown: {{serve_server_wellknown}}\nweb_client_location: {{web_client_location}}\nadmin_contact: {{admin_contact}}\ndefault_room_version: '{{default_room_version}}'\npresence:\n  enabled: {{presence_enabled}}\nuser_directory:\n  enabled: true\n  search_all_users: {{search_all_users}}\ncaches:\n  global_factor: {{cache_global_factor}}\nreport_stats: {{report_stats}}\nsuppress_key_server_warning: {{suppress_key_server_warning}}\nenable_registration: {{enable_registration}}\nenable_registration_without_verification: {{enable_registration_without_verification}}\nregistration_requires_token: {{registration_requires_token}}\nallow_guest_access: {{allow_guest_access}}\nrequire_auth_for_profile_requests: {{require_auth_for_profile_requests}}\nlimit_profile_requests_to_users_who_share_rooms: {{limit_profile_requests_to_users_who_share_rooms}}\nallow_public_rooms_over_federation: {{allow_public_rooms_over_federation}}\nallow_public_rooms_without_auth: {{allow_public_rooms_without_auth}}\nallow_device_name_lookup_over_federation: {{allow_device_name_lookup_over_federation}}\nmax_upload_size: {{max_upload_size}}\nenable_media_repo: {{enable_media_repo}}\ndynamic_thumbnails: {{dynamic_thumbnails}}\nurl_preview_enabled: {{url_preview_enabled}}\nurl_preview_ip_range_blacklist: ['127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '100.64.0.0/10', '192.0.0.0/24', '169.254.0.0/16', '192.88.99.0/24', '198.18.0.0/15', '192.0.2.0/24', '198.51.100.0/24', '203.0.113.0/24', '224.0.0.0/4', '::1/128', 'fe80::/10', 'fc00::/7', '2001:db8::/32', 'ff00::/8', 'fec0::/10']\nlog_config: '{{$FullBaseDir}}amp.log.config'\n",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Write Log Configuration",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceArgs": "{{$FullBaseDir}}amp.log.config",
+        "UpdateSourceData": "# Written by AMP on every start: set the level with the Log Level setting.\nversion: 1\nformatters:\n  precise:\n    format: '%(asctime)s - %(name)s - %(lineno)d - %(levelname)s - %(message)s'\n  console:\n    format: '%(levelname)s - %(name)s - %(message)s'\nhandlers:\n  file:\n    class: logging.handlers.TimedRotatingFileHandler\n    formatter: precise\n    filename: '{{$FullBaseDir}}homeserver.log'\n    when: midnight\n    backupCount: 7\n    encoding: utf8\n  console:\n    class: logging.StreamHandler\n    formatter: console\n    stream: ext://sys.stdout\nloggers:\n  synapse.storage.SQL:\n    level: INFO\nroot:\n  level: {{LogLevel}}\n  handlers: [file, console]\ndisable_existing_loggers: false\n",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    }
+]
