@@ -1,0 +1,28 @@
+[
+    {
+        "UpdateStageName": "Create Installation Directory",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}redis"
+    },
+    {
+        "UpdateStageName": "Create Data Directory",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}data"
+    },
+    {
+        "UpdateStageName": "Create Run Directory",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}run"
+    },
+    {
+        "UpdateStageName": "Install Redis",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"RedisRelease=\\\"{{RedisRelease}}\\\"; RedisVersion=\\\"{{RedisVersion}}\\\"; cd redis || exit 1; if [[ -x redis/bin/redis-server ]]; then InstalledVersion=$(redis/bin/redis-server --version | sed -n 's/^Redis server v=\\([0-9.]*\\) .*/\\1/p'); else InstalledVersion=\\\"\\\"; fi; [[ -z \\\"$RedisVersion\\\" ]] && RedisVersion=$(wget -qO- \\\"https://endoflife.date/api/v1/products/redis/releases/$RedisRelease\\\" | jq -r \\\".result.latest.name\\\"); if [[ ! \\\"$RedisVersion\\\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then echo \\\"Could not determine a valid Redis version to install. Aborting\\\"; exit 1; elif [[ \\\"$InstalledVersion\\\" == \\\"$RedisVersion\\\" ]]; then echo \\\"Redis v$RedisVersion already installed. Skipping\\\"; exit 0; fi; missing=(); for tool in make gcc g++ clang cmake python3 pkg-config; do command -v $tool >/dev/null 2>&1 || missing+=($tool); done; if ((${#missing[@]})); then echo \\\"Build tools missing: ${missing[*]}. Run this instance in a container, or install the packages listed at https://redis.io/docs/latest/operate/oss_and_stack/install/build-stack/. Aborting\\\"; exit 1; fi; export RUSTUP_HOME=\\\"{{$FullBaseDir}}rust\\\" CARGO_HOME=\\\"{{$FullBaseDir}}rust\\\"; export PATH=\\\"$CARGO_HOME/bin:$PATH\\\"; if [[ -x \\\"$CARGO_HOME/bin/rustup\\\" ]]; then echo \\\"Updating Rust\\\"; RustCmd=\\\"rustup update stable\\\"; else echo \\\"Installing Rust with rustup\\\"; RustCmd=\\\"wget -qO- https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal --default-toolchain stable\\\"; fi; if ! bash -c \\\"$RustCmd\\\" > rust.log 2>&1; then tail -n 20 rust.log; echo \\\"Installing Rust failed. See rust.log. Aborting\\\"; exit 1; fi; rm -f rust.log; rm -rf build redis-new; mkdir -p build; if ! wget -qO build/redis.tar.gz \\\"https://download.redis.io/releases/redis-$RedisVersion.tar.gz\\\"; then echo \\\"Download of Redis v$RedisVersion from download.redis.io failed. Check the version exists, otherwise this is a fault with the download server, not AMP. Aborting\\\"; rm -rf build; exit 1; fi; if ! tar -xzf build/redis.tar.gz -C build --strip-components=1; then echo \\\"Extracting Redis failed. Aborting\\\"; rm -rf build; exit 1; fi; rm -f build/redis.tar.gz; echo \\\"Redis v$RedisVersion downloaded\\\"; echo \\\"Building Redis and its modules from source. This can take 20 minutes or more. Build output is in build.log\\\"; export BUILD_TLS=yes BUILD_WITH_MODULES=yes DISABLE_WERRORS=yes LTO=0; if ! ( cd build && make -j \\\"$(nproc)\\\" all && make PREFIX=\\\"{{$FullBaseDir}}redis-new\\\" install ) > build.log 2>&1; then tail -n 40 build.log; echo \\\"Building Redis failed. The existing installation was kept. See build.log. Aborting\\\"; rm -rf build redis-new; exit 1; fi; rm -rf redis-old; [[ -d redis ]] && mv redis redis-old; mv redis-new redis && rm -rf redis-old; rm -f redis.conf.dist redis-full.conf.dist; [[ -f build/redis.conf ]] && cp -f build/redis.conf redis.conf.dist; [[ -f build/redis-full.conf ]] && cp -f build/redis-full.conf redis-full.conf.dist; rm -rf build; echo \\\"Redis v$RedisVersion installed\\\"\"",
+        "SkipOnFailure": false
+    }
+]
