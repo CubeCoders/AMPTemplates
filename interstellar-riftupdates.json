@@ -42,5 +42,14 @@
         "UpdateSourceData": "/bin/bash",
         "UpdateSourceArgs": "-c \"appdata=\\\"{{$FullRootDir}}.wine/drive_c/users/$(id -un)/AppData/Roaming/InterstellarRift\\\"; mkdir -p \\\"$appdata\\\" && if [[ ! -L \\\"{{$FullBaseDir}}InterstellarRift\\\" ]]; then rm -rf \\\"{{$FullBaseDir}}InterstellarRift\\\"; fi && ln -sfn \\\"$appdata\\\" \\\"{{$FullBaseDir}}InterstellarRift\\\"\"",
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Default server.json",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\"Port\":8905,\"ServerName\":\"AMP Powered Interstellar Rift Server\",\"MessageOfTheDay\":\"Welcome to IsR!\",\"Flags\":0,\"GalaxyName\":\"andromeda\",\"Password\":\"\",\"MaxPlayers\":64,\"AnnounceToMasterServer\":false,\"EnableServerWelcomePopup\":false,\"ServerWelcomePopupMessageTitle\":\"Welcome Message\",\"ServerWelcomePopupMessageText\":\"Welcome Text\",\"AutoSaveDelay\":300.0,\"BackupSaveDelay\":7200.0,\"BackupCount\":5}",
+        "UpdateSourceArgs": "{{$FullBaseDir}}InterstellarRift/server.json",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
     }
 ]
