@@ -17,6 +17,24 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "Steamworks SDK Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "1007",
+        "UpdateSourceTarget": "{{$FullRootDir}}1007",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steam Client Library Copy",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"mkdir -p \\\"$HOME/.steam/sdk64\\\" && cp -f \\\"{{$FullRootDir}}1007/linux64/steamclient.so\\\" \\\"$HOME/.steam/sdk64/\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "Modpack Download",
         "UpdateSourcePlatform": "All",
         "UpdateSource": "FetchURL",

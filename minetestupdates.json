@@ -50,6 +50,15 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "Box64 Library Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd minetest/.appimage/squashfs-root/usr/lib/x86_64-linux-gnu && . /etc/os-release && R=$([[ $ID == debian ]] && echo $VERSION_CODENAME || echo trixie) && M=http://deb.debian.org/debian && wget -qO- $M/dists/$R/main/binary-amd64/Packages.xz | xz -dc > Packages && for N in libcom-err2 libsqlite3-0; do F=$(awk -v p=$N '$1==\\\"Package:\\\"{f=($2==p)} f&&$1==\\\"Filename:\\\"{print $2; exit}' Packages) && [[ -n \\\"$F\\\" ]] && wget -qO x86lib.deb $M/$F && rm -rf x86lib && dpkg-deb -x x86lib.deb x86lib && cp -L x86lib/usr/lib/x86_64-linux-gnu/*.so.? . || { echo \\\"Failed to download $N\\\"; exit 1; }; done; rm -rf x86lib x86lib.deb Packages; echo \\\"x86_64 libcom_err and libsqlite3 added for box64\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "Mods Directory Creation",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "CreateDirectory",
