@@ -14,12 +14,31 @@
         "UpdateSourceConditionValue": "latest"
     },
     {
-        "UpdateStageName": "IW4MAdmin Download",
+        "UpdateStageName": "IW4MAdmin Pre-release Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"V=\\\"{{ServerPrereleaseVersion}}\\\"; V=\\\"${V// /}\\\"; V=\\\"${V#IW4MAdmin-}\\\"; V=\\\"${V%.zip}\\\"; V=\\\"${V%-prerelease}\\\"; Api=https://api.github.com/repos/RaidMax/IW4M-Admin/releases; if [[ -z \\\"$V\\\" ]]; then Tag=$(wget -qO- \\\"$Api?per_page=100\\\" | jq -r '[.[] | select(.tag_name | endswith(\\\"-prerelease\\\"))][0].tag_name // empty'); [[ -z \\\"$Tag\\\" ]] && { echo \\\"Could not find an IW4MAdmin pre-release on GitHub\\\"; exit 1; }; else Tag=\\\"$V-prerelease\\\"; fi; Url=$(wget -qO- \\\"$Api/tags/$Tag\\\" | jq -r '[.assets[] | select(.name | test(\\\"^IW4MAdmin-.*\\\\.zip$\\\")) | .browser_download_url][0] // empty'); if [[ -z \\\"$Url\\\" ]]; then echo \\\"IW4MAdmin pre-release $Tag was not found on GitHub. Check Server Pre-release Version\\\"; exit 1; fi; rm -f iw4madmin-prerelease.zip; wget -qO iw4madmin-prerelease.zip \\\"$Url\\\" || { echo \\\"Download failed from $Url\\\"; exit 1; }; echo \\\"IW4MAdmin pre-release $Tag downloaded\\\"\"",
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "ServerVersion",
+        "UpdateSourceConditionValue": "prerelease"
+    },
+    {
+        "UpdateStageName": "IW4MAdmin Pre-release Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $V = '{{ServerPrereleaseVersion}}'.Trim() -replace '^IW4MAdmin-','' -replace '\\.zip$','' -replace '-prerelease$',''; $Api = 'https://api.github.com/repos/RaidMax/IW4M-Admin/releases'; $Tag = $V + '-prerelease'; try { if ([string]::IsNullOrWhiteSpace($V)) { $Releases = Invoke-RestMethod -UseBasicParsing -Uri ($Api + '?per_page=100'); $Tag = ($Releases | Where-Object { $_.tag_name -like '*-prerelease' } | Select-Object -First 1).tag_name; if (-not $Tag) { Write-Output 'Could not find an IW4MAdmin pre-release on GitHub'; exit 1 } }; $Release = Invoke-RestMethod -UseBasicParsing -Uri ($Api + '/tags/' + $Tag) } catch { Write-Output ('IW4MAdmin pre-release ' + $Tag + ' was not found on GitHub. Check Server Pre-release Version'); exit 1 }; $Url = ($Release.assets | Where-Object { $_.name -match '^IW4MAdmin-.*\\.zip$' } | Select-Object -First 1).browser_download_url; if (-not $Url) { Write-Output ('IW4MAdmin pre-release ' + $Tag + ' has no IW4MAdmin zip asset'); exit 1 }; Remove-Item 'iw4madmin-prerelease.zip' -Force -ErrorAction SilentlyContinue; try { Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile 'iw4madmin-prerelease.zip' -ErrorAction Stop } catch { Write-Output ('Download failed from ' + $Url); exit 1 }; Write-Output ('IW4MAdmin pre-release ' + $Tag + ' downloaded')\"",
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "ServerVersion",
+        "UpdateSourceConditionValue": "prerelease"
+    },
+    {
+        "UpdateStageName": "IW4MAdmin Pre-release Extract",
         "UpdateSourcePlatform": "All",
-        "UpdateSource": "FetchURL",
-        "UpdateSourceData": "https://github.com/RaidMax/IW4M-Admin/releases/download/{{ServerPrereleaseVersion}}-prerelease/IW4MAdmin-{{ServerPrereleaseVersion}}.zip",
+        "UpdateSource": "ExtractArchive",
+        "UpdateSourceData": "iw4madmin-prerelease.zip",
         "UpdateSourceTarget": "{{$FullBaseDir}}",
-        "UnzipUpdateSource": true,
         "OverwriteExistingFiles": true,
         "DeleteAfterExtract": true,
         "SkipOnFailure": false,
