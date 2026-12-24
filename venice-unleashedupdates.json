@@ -72,7 +72,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win32 WINEDEBUG=-all; grep -qs '#arch=win32' \\\"$WINEPREFIX/system.reg\\\" && exit 0; rm -rf \\\"$WINEPREFIX\\\"; /usr/bin/wineboot --init\"",
+        "UpdateSourceArgs": "-c \"export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEDEBUG=-all; grep -qs '#arch=win64' \\\"$WINEPREFIX/system.reg\\\" && exit 0; rm -rf \\\"$WINEPREFIX\\\"; /usr/bin/wineboot --init\"",
         "SkipOnFailure": false
     },
     {
@@ -80,7 +80,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}\\\" && rm -f winetricks; wget -q https://raw.githubusercontent.com/Winetricks/winetricks/refs/tags/20260125/src/winetricks && chmod +x winetricks; export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win32 WINEDEBUG=-all; xvfb-run -a ./winetricks -q sound=disabled vcrun2008 > winescript_log.txt 2>&1\"",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}\\\" && rm -f winetricks; wget -q https://raw.githubusercontent.com/Winetricks/winetricks/refs/tags/20260125/src/winetricks && chmod +x winetricks; export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEDEBUG=-all; xvfb-run -a ./winetricks -q sound=disabled vcrun2008 > winescript_log.txt 2>&1\"",
         "SkipOnFailure": false
     },
     {
@@ -98,7 +98,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win32 WINEDEBUG=-all; xvfb-run -a wine client/vu.com -gamepath \\\"Z:{{$FullBaseDir}}bf3\\\" -activate -ea_token '{{EAToken}}'\"",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEDEBUG=-all; xvfb-run -a wine client/vu.com -gamepath \\\"Z:{{$FullBaseDir}}bf3\\\" -activate -ea_token '{{EAToken}}'\"",
         "UpdateSourceConditionSetting": "ActivateGame",
         "UpdateSourceConditionValue": "true",
         "SkipOnFailure": true
