@@ -14,8 +14,21 @@
         "UpdateStageName": "Server Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceArch": "x86_64",
         "UpdateSourceData": "https://api.github.com/repos/ProjectReclaimer/project-reclaimer-releases/releases/latest",
         "UpdateSourceArgs": "$.assets[?(@.name =~ /^project-reclaimer-dedicated-v.*-linux-x86_64\\.tar\\.gz$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "https://api.github.com/repos/ProjectReclaimer/project-reclaimer-releases/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^project-reclaimer-dedicated-v.*-linux-aarch64\\.tar\\.gz$/)].browser_download_url",
         "UpdateSourceTarget": "{{$FullBaseDir}}",
         "UnzipUpdateSource": false,
         "OverwriteExistingFiles": true,
@@ -34,7 +47,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" || exit 1; f=$(ls -t project-reclaimer-dedicated-v*-linux-x86_64.tar.gz 2>/dev/null | head -n 1); [ -n \\\"$f\\\" ] || { echo \\\"No downloaded server package found\\\"; exit 1; }; tar -xzf \\\"$f\\\" --strip-components=1 --wildcards '*/project-reclaimer' || exit 1; rm -f project-reclaimer-dedicated-v*-linux-x86_64.tar.gz project-reclaimer-dedicated.exe; rm -rf .wine; echo \\\"Installed $f\\\"\"",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" || exit 1; f=$(ls -t project-reclaimer-dedicated-v*-linux-*.tar.gz 2>/dev/null | head -n 1); [ -n \\\"$f\\\" ] || { echo \\\"No downloaded server package found\\\"; exit 1; }; tar -xzf \\\"$f\\\" --strip-components=1 --wildcards '*/project-reclaimer' || exit 1; rm -f project-reclaimer-dedicated-v*-linux-*.tar.gz project-reclaimer-dedicated.exe; rm -rf .wine; echo \\\"Installed $f\\\"\"",
         "SkipOnFailure": false
     },
     {

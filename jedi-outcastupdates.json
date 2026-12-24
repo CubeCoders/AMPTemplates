@@ -1,0 +1,57 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Game Files Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "6030",
+        "UpdateSourceTarget": "{{$FullRootDir}}client",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Base Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}base",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Client File Copy",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"\\cp -rf ./jko/client/GameData/base/assets*.pk3 ./jko/server/base/ && rm -rf ./jko/client/\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "JK2MV Download",
+        "UpdateStageDescription": "Downloads the latest JK2MV dedicated server release from GitHub",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURLfromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/mvdevs/jk2mv/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^jk2mv-.*-dedicated\\.zip$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "JK2MV Binary Setup",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd jko/server && mv -f linux-amd64/jk2mvded ./jk2mvded && chmod +x jk2mvded && rm -rf win32-x64 win32-x86 linux-amd64 linux-i386 macosx-x86_64\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server.cfg Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/jedi-outcastserver.cfg",
+        "UpdateSourceArgs": "server.cfg",
+        "UpdateSourceTarget": "{{$FullBaseDir}}base",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    }
+]

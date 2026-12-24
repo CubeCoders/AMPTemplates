@@ -1,0 +1,22 @@
+[
+    {
+        "UpdateStageName": "Set Up Game Server",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}Configuration\\\" || exit 1; if [[ ! -f AMPGameServer.json || ! -f IW4MAdminSettings.json ]]; then echo \\\"Update IW4MAdmin before setting up a game server\\\"; exit 1; fi; if [[ -z $(jq -r '.GameServer.Password // empty' AMPGameServer.json) ]]; then echo \\\"Enter the Game Server RCon Password, or turn off Set Up Game Server\\\"; exit 1; fi; jq --slurpfile Amp AMPGameServer.json '(.Servers // []) as $S | ($Amp[0].GameServer) as $G | .Servers = [($S[0] // {}) + $G + {EventParserVersion: $G.RConParserVersion}] + $S[1:]' IW4MAdminSettings.json > IW4MAdminSettings.json.tmp && mv -f IW4MAdminSettings.json.tmp IW4MAdminSettings.json || { rm -f IW4MAdminSettings.json.tmp; echo \\\"Could not write the game server to IW4MAdminSettings.json\\\"; exit 1; }\"",
+        "UpdateSourceConditionSetting": "GameServerEnabled",
+        "UpdateSourceConditionValue": "true",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Set Up Game Server",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ErrorActionPreference='Stop'; Set-Location -LiteralPath '{{$FullBaseDir}}Configuration'; if (-not (Test-Path 'AMPGameServer.json') -or -not (Test-Path 'IW4MAdminSettings.json')) { Write-Output 'Update IW4MAdmin before setting up a game server'; exit 1 }; try { $G = (Get-Content -Raw -Encoding UTF8 'AMPGameServer.json' | ConvertFrom-Json).GameServer; if ([string]::IsNullOrEmpty($G.Password)) { Write-Output 'Enter the Game Server RCon Password, or turn off Set Up Game Server'; exit 1 }; $C = Get-Content -Raw -Encoding UTF8 'IW4MAdminSettings.json' | ConvertFrom-Json; $S = @($C.Servers | Where-Object { $_ }); if ($S.Count -eq 0) { $S = @(New-Object PSObject) }; foreach ($P in $G.PSObject.Properties) { $S[0] | Add-Member -Force -NotePropertyName $P.Name -NotePropertyValue $P.Value }; $S[0] | Add-Member -Force -NotePropertyName EventParserVersion -NotePropertyValue $G.RConParserVersion; $C | Add-Member -Force -NotePropertyName Servers -NotePropertyValue $S; [IO.File]::WriteAllText((Join-Path $PWD.ProviderPath 'IW4MAdminSettings.json'), (ConvertTo-Json -InputObject $C -Depth 50)) } catch { Write-Output ('Could not write the game server to IW4MAdminSettings.json: ' + $_.Exception.Message); exit 1 }\"",
+        "UpdateSourceConditionSetting": "GameServerEnabled",
+        "UpdateSourceConditionValue": "true",
+        "SkipOnFailure": false
+    }
+]

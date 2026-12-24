@@ -24,17 +24,9 @@
     {
         "UpdateStageName": "IW4x Launcher Download",
         "UpdateSourcePlatform": "Windows",
-        "UpdateSource": "FetchURL",
-        "UpdateSourceData": "https://github.com/iw4x/launcher/releases/download/v1.1.6/iw4x-launcher.exe",
-        "UpdateSourceTarget": "{{$FullBaseDir}}",
-        "OverwriteExistingFiles": true,
-        "SkipOnFailure": false
-    },
-    {
-        "UpdateStageName": "IW4x Launcher Download",
-        "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "FetchURL",
-        "UpdateSourceData": "https://github.com/iw4x/launcher/releases/download/v1.1.6/iw4x-launcher-x86_64-unknown-linux-gnu.tar.gz",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/iw4x/launcher/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^launcher-.*-x86_64-windows\\.zip$/)].browser_download_url",
         "UpdateSourceTarget": "{{$FullBaseDir}}",
         "UnzipUpdateSource": true,
         "OverwriteExistingFiles": true,
@@ -42,19 +34,37 @@
         "SkipOnFailure": false
     },
     {
-        "UpdateStageName": "Client Installation",
-        "UpdateSourcePlatform": "Windows",
-        "UpdateSource": "Executable",
-        "UpdateSourceData": "powershell.exe",
-        "UpdateSourceArgs": "-NoProfile -Command \"Set-Location -Path '{{$FullBaseDir}}'; & ./iw4x-launcher.exe --update --skip-self-update --force --path=\\\"{{$FullBaseDir}}\\\"\"",
+        "UpdateStageName": "IW4x Launcher Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/iw4x/launcher/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^launcher-.*-x86_64-linux-glibc\\.tar\\.xz$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
         "SkipOnFailure": false
     },
     {
-        "UpdateStageName": "Client Installation",
+        "UpdateStageName": "IW4x Launcher Extract",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd ./call-of-dutymw2/10190 && chmod +x iw4x-launcher && ./iw4x-launcher --update --skip-self-update --force --path=\\\"{{$FullBaseDir}}\\\"\"",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && for a in launcher-*-x86_64-linux-glibc.tar.xz; do tar -xJf \\\"$a\\\" && rm -f \\\"$a\\\" || exit 1; done; chmod +x iw4x-launcher\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Client Files Installation",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"Set-Location -Path '{{$FullBaseDir}}'; & ./iw4x-launcher.exe --no-self-update --skip-launch --no-shortcuts --no-connect-protocol; exit $LASTEXITCODE\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Client Files Installation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && ./iw4x-launcher --no-self-update --skip-launch --no-shortcuts --no-connect-protocol\"",
         "SkipOnFailure": false
     },
     {
@@ -72,7 +82,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"rm -rf \\\"{{$FullRootDir}}.wine\\\" >/dev/null 2>&1; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" /usr/bin/wineserver -w; grep -qs \\\"^#arch=win64\\\" \\\"{{$FullRootDir}}.wine/system.reg\\\"\"",
+        "UpdateSourceArgs": "-c \"rm -rf \\\"{{$FullRootDir}}.wine\\\" >/dev/null 2>&1; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init || { WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" /usr/bin/wineserver -w; [[ -s \\\"{{$FullRootDir}}.wine/system.reg\\\" && -s \\\"{{$FullRootDir}}.wine/user.reg\\\" ]] && echo \\\"wineboot was killed after creating the prefix, keeping it\\\"; } || { echo \\\"wineboot was interrupted, retrying\\\"; rm -f \\\"{{$FullRootDir}}.wine/.update-timestamp\\\"; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init; }; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" /usr/bin/wineserver -w; grep -qs \\\"^#arch=win64\\\" \\\"{{$FullRootDir}}.wine/system.reg\\\"\"",
         "SkipOnFailure": false
     },
     {

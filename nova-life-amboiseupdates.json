@@ -1,0 +1,47 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "1665030",
+        "UpdateSourceArgs": "885570",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Config Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}Servers/{{serverName}}/Config",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Config File Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/nova-life-amboiseserver.json",
+        "UpdateSourceArgs": "server.json",
+        "UpdateSourceTarget": "{{$FullBaseDir}}Servers/{{serverName}}/Config",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Roleplay Config File Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/nova-life-amboiseroleplay.json",
+        "UpdateSourceArgs": "roleplay.json",
+        "UpdateSourceTarget": "{{$FullBaseDir}}Servers/{{serverName}}/Config",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Announcer Config File Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/nova-life-amboiseannouncer.json",
+        "UpdateSourceArgs": "announcer.json",
+        "UpdateSourceTarget": "{{$FullBaseDir}}Servers/{{serverName}}/Config",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    }
+]

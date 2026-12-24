@@ -3,12 +3,35 @@
         "UpdateStageName": "Server Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "GithubRelease",
+        "UpdateSourceArch": "x86_64",
         "UpdateSourceData": "rustdesk-server-linux-amd64.zip",
         "UpdateSourceArgs": "rustdesk/rustdesk-server",
         "UpdateSourceTarget": "{{$FullBaseDir}}",
         "UnzipUpdateSource": true,
         "OverwriteExistingFiles": true,
         "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "rustdesk-server-linux-arm64v8.zip",
+        "UpdateSourceArgs": "rustdesk/rustdesk-server",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Link ARM64 Binary Directory",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && if [ -d amd64 ] && [ ! -L amd64 ]; then rm -rf amd64; fi && ln -sfn arm64v8 amd64\"",
         "SkipOnFailure": false
     },
     {

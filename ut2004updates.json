@@ -80,6 +80,15 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "Install ARM64 Binaries",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd ut2004 && [ -x SystemARM64/UCC ] || { echo 'SystemARM64 was not found in the OldUnreal patch'; exit 1; }; for f in SystemARM64/*; do case \\\"$f\\\" in *.ini|*.md5) ;; *) \\cp -af \\\"$f\\\" System/ ;; esac; done\"",
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "Set Executable Flag",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "SetExecutableFlag",

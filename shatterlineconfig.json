@@ -1,0 +1,165 @@
+[
+    {
+        "DisplayName": "Server Port",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$ServerPort",
+        "InputType": "number",
+        "ParamFieldName": "$.server_port",
+        "EnumValues": {},
+        "Hidden": true,
+        "ExcludeFromImport": true
+    },
+    {
+        "DisplayName": "Server Name",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the server name that appears in the client's server browser. Maximum 50 characters",
+        "Keywords": "server,name,server_name",
+        "FieldName": "server_name",
+        "InputType": "text",
+        "ParamFieldName": "$.server_name",
+        "DefaultValue": "AMP Powered Shatterline Server",
+        "Placeholder": "AMP Powered Shatterline Server",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Region",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the server region to help players filter servers by distance. Recommended to define your region for better matchmaking",
+        "Keywords": "server,region,filter,matchmaking,server_region",
+        "FieldName": "server_region",
+        "InputType": "enum",
+        "ParamFieldName": "$.server_region",
+        "DefaultValue": "EU",
+        "EnumValues": {
+            "EU": "Europe (default)",
+            "NA": "North America",
+            "SA": "South America",
+            "ASIA": "Asia"
+        }
+    },
+    {
+        "DisplayName": "Server Password",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the password required to join the server. Empty = no password",
+        "Keywords": "server,password,protection",
+        "FieldName": "server_password",
+        "InputType": "password",
+        "ParamFieldName": "$.server_password",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Configuration File",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the server configuration file to use. Different configs provide different game modes and missions, which can be configured in the relevant file in the 'Bin.Release.Dedicated' directory, including player and bot limits per mission",
+        "Keywords": "server,config,file,game,modes,server_config",
+        "FieldName": "server_config",
+        "InputType": "enum",
+        "ParamFieldName": "server_config",
+        "DefaultValue": "game_server_config.json",
+        "EnumValues": {
+            "game_server_config.json": "Casual missions (game_server_config.json) (default)",
+            "game_server_config_escort.json": "Escort missions (game_server_config_escort.json)",
+            "game_server_config_round_based.json": "Round based missions (game_server_config_round_based.json)",
+            "game_server_config_ffa.json": "Free for all missions (game_server_config_ffa.json)",
+            "game_server_config_ptb.json": "Classic plant the bomb missions (game_server_config_ptb.json)",
+            "game_server_config_coop.json": "PvE and PvEnP missions (game_server_config_coop.json)",
+            "game_server_config_expedition.json": "Expedition missions (game_server_config_expedition.json)",
+            "game_server_config_experimental.json": "Experimental missions (game_server_config_experimental.json)"
+        }
+    },
+    {
+        "DisplayName": "Public IP Selection Mode",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets whether the server or AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Public IP",
+        "Keywords": "public,ip,server_host",
+        "FieldName": "server_host",
+        "InputType": "enum",
+        "ParamFieldName": "$.server_host",
+        "DefaultValue": "",
+        "EnumValues": {
+            "": "Server automatically detects (default)",
+            "{{$ExternalIP}}": "AMP automatically detects",
+            "{{ManualPublicIP}}": "Manually set"
+        }
+    },
+    {
+        "DisplayName": "Public IP",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the public IP advertised for the server, if \"Manually set\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy",
+        "Keywords": "manual,public,ip,server_host",
+        "FieldName": "ManualPublicIP",
+        "InputType": "text",
+        "ParamFieldName": "ManualPublicIP",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Player Limit",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the maximum number of players at one time to display in the AMP status tab. This is visual only - the actual maximum is determined by the mission being played and the corresponding server configuration file",
+        "Keywords": "maximum,players,clients,limit,max_players_count",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "ParamFieldName": "max_players_count",
+        "DefaultValue": "10",
+        "Placeholder": "10",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Rotate Missions",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, mission rotation will be enabled on the server",
+        "Keywords": "rotate,missions,rotation,rotate_missions",
+        "FieldName": "rotate_missions",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.rotate_missions",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Randomize Missions",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, random mission selection will occur when rotating missions",
+        "Keywords": "randomize,missions,random,selection,randomize_missions",
+        "FieldName": "randomize_missions",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.randomize_missions",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Auto Start Missions",
+        "Category": "Shatterline:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, the server starts the first mission automatically once enough players have joined (see min_players_to_start per mission in the server configuration file)",
+        "Keywords": "auto,start,missions,auto_start",
+        "FieldName": "auto_start",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.auto_start",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    }
+]

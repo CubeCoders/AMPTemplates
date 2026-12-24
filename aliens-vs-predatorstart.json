@@ -1,0 +1,18 @@
+[
+    {
+        "UpdateStageName": "Prepare Log Folder",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && mkdir -p logfiles && { [ ! -f logfiles/dedicated_console.txt ] || mv -f logfiles/dedicated_console.txt logfiles/dedicated_console_previous.txt; }\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Copy Steam Client Libraries",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"rm -f \\\"{{$FullBaseDir}}\\\"{steamclient,Steamclient,tier0_s,vstdlib_s}.dll && rm -rf /tmp/aliens-vs-predator-{{$LobbyPort}} && mkdir -m 700 /tmp/aliens-vs-predator-{{$LobbyPort}} && cp \\\"{{$FullRootDir}}1007/\\\"{steamclient,tier0_s,vstdlib_s}.dll /tmp/aliens-vs-predator-{{$LobbyPort}}/\"",
+        "SkipOnFailure": false
+    }
+]

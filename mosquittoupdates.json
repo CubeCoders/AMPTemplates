@@ -37,7 +37,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"if [ -x '{{LinuxExecutable}}' ]; then '{{LinuxExecutable}}' -h | head -n 1; else echo 'Mosquitto was not found at {{LinuxExecutable}}. Use a container, or install the mosquitto package on the host'; exit 1; fi\"",
+        "UpdateSourceArgs": "-c \"if [ -x '{{LinuxExecutable}}' ]; then '{{LinuxExecutable}}' -h | head -n 1; cp -f '{{LinuxExecutable}}' '{{$FullBaseDir}}mosquitto'; else echo 'Mosquitto was not found at {{LinuxExecutable}}. Use a container, or install the mosquitto package on the host'; exit 1; fi\"",
         "ProcessToolOutput": true,
         "SkipOnFailure": false
     },

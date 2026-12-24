@@ -1,0 +1,79 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "400300",
+        "UpdateSourceArgs": "365960",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Initialise Wine",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init --update\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Profile Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}UserData/player",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Multiplayer Config Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/rfactor2multiplayer.json",
+        "UpdateSourceArgs": "Multiplayer.JSON",
+        "UpdateSourceTarget": "{{$FullBaseDir}}UserData/player",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Player Config Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/rfactor2player.json",
+        "UpdateSourceArgs": "player.JSON",
+        "UpdateSourceTarget": "{{$FullBaseDir}}UserData/player",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Workshop Items Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ids=@('{{WorkshopItems}}' -split '[,; ]+' | Where-Object { $_ -match '^[0-9]+$' } | Select-Object -Unique); if($ids.Count -eq 0){ Write-Host 'No Workshop items set'; exit 0 }; $dir='{{$FullRootDir}}workshop'; $a=@('+force_install_dir',$dir,'+login','anonymous'); foreach($i in $ids){ $a+=@('+workshop_download_item','365960',$i) }; $a+='+quit'; & '{{$FullRootDir}}steamcmd.exe' $a | Out-Host; $miss=@($ids | Where-Object { -not (Get-ChildItem -LiteralPath (Join-Path $dir ('steamapps\\workshop\\content\\365960\\'+$_)) -File -ErrorAction SilentlyContinue) }); if($miss.Count -gt 0){ Write-Host ('Workshop items not downloaded: '+($miss -join ', ')); exit 1 }; Write-Host ('Downloaded Workshop items: '+($ids -join ', ')); exit 0\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Workshop Items Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"ids=$(printf '%s' '{{WorkshopItems}}' | tr ',; ' '\\n\\n\\n' | grep -E '^[0-9]+$' | sort -u); if [ -z \\\"$ids\\\" ]; then echo 'No Workshop items set'; exit 0; fi; dir='{{$FullRootDir}}workshop'; set -- +force_install_dir \\\"$dir\\\" +login anonymous; for i in $ids; do set -- \\\"$@\\\" +workshop_download_item 365960 \\\"$i\\\"; done; mkdir -p '{{$FullRootDir}}.steamhome'; HOME='{{$FullRootDir}}.steamhome' bash '{{$FullRootDir}}steamcmd.sh' \\\"$@\\\" +quit < /dev/null; miss=''; for i in $ids; do ls \\\"$dir/steamapps/workshop/content/365960/$i/\\\"* >/dev/null 2>&1 || miss=\\\"$miss $i\\\"; done; if [ -n \\\"$miss\\\" ]; then echo \\\"Workshop items not downloaded:$miss\\\"; exit 1; fi; echo \\\"Downloaded Workshop items:\\\" $ids; exit 0\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Install Packages",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$b='{{$FullBaseDir}}'.TrimEnd('\\','/'); $m=Join-Path $b 'Bin64\\ModMgr.exe'; $dirs=@((Join-Path $b 'Packages'),'{{$FullRootDir}}workshop\\steamapps\\workshop\\content\\365960' | Where-Object { Test-Path -LiteralPath $_ }); $files=@(foreach($e in '*.rfcmp','*.rfmod'){ if($dirs.Count -gt 0){ Get-ChildItem -LiteralPath $dirs -Recurse -File -Filter $e } }); if($files.Count -eq 0){ Write-Host 'No .rfcmp or .rfmod packages found'; exit 0 }; foreach($f in $files){ Write-Host ('Installing '+$f.Name); Start-Process -FilePath $m -ArgumentList @('-q',('\\\"-i'+$f.Name+'\\\"'),('\\\"-c'+$b+'\\\"'),('\\\"-p'+$f.DirectoryName+'\\\"'),('\\\"-d'+$b+'\\\"')) -WorkingDirectory $b -Wait -NoNewWindow }; exit 0\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Install Packages",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd '{{$FullBaseDir}}' || exit 1; export WINEPREFIX='{{$FullRootDir}}.wine' WINEARCH=win64 WINEDEBUG=-all; b=$(winepath -w \\\"$PWD\\\"); found=0; for e in rfcmp rfmod; do while IFS= read -r -d '' f; do found=1; echo \\\"Installing ${f##*/}\\\"; xvfb-run -a wine Bin64/ModMgr.exe -q \\\"-i${f##*/}\\\" \\\"-c$b\\\" \\\"-p$(winepath -w \\\"${f%/*}\\\")\\\" \\\"-d$b\\\" >/dev/null 2>&1; done < <(find Packages '{{$FullRootDir}}workshop/steamapps/workshop/content/365960' -type f -iname \\\"*.$e\\\" -print0 2>/dev/null); done; if [ $found = 0 ]; then echo 'No .rfcmp or .rfmod packages found'; fi; exit 0\"",
+        "SkipOnFailure": false
+    }
+]

@@ -12,8 +12,18 @@
         "UpdateStageName": "FNA Native Libraries Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
+        "UpdateSourceArch": "x86_64",
         "UpdateSourceData": "/bin/bash",
         "UpdateSourceArgs": "-c \"cd staxel/405710 && mkdir -p fnalibs && wget -qO fnalibs.zip https://nightly.link/FNA-XNA/fnalibs-dailies/workflows/ci/main/fnalibs.zip || { echo \\\"Download of latest fnalibs failed from GitHub. Aborting\\\"; exit 1; }; unzip -qo fnalibs.zip -d fnalibs && \\cp -a fnalibs/lib64 bin/ >/dev/null 2>&1 && rm -rf fnalibs fnalibs.zip >/dev/null 2>&1\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "FNA Native Libraries Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd staxel/405710 && mkdir -p fnalibs bin/lib64 && wget -qO fnalibs.zip https://nightly.link/FNA-XNA/fnalibs-dailies/workflows/ci/main/fnalibs.zip || { echo \\\"Download of latest fnalibs failed from GitHub. Aborting\\\"; exit 1; }; unzip -qo fnalibs.zip -d fnalibs && \\cp -a fnalibs/libaarch64/. bin/lib64/ >/dev/null 2>&1 && rm -rf fnalibs fnalibs.zip >/dev/null 2>&1\"",
         "SkipOnFailure": false
     }
 ]

@@ -1,0 +1,189 @@
+[
+    {
+        "UpdateStageName": "Create Config Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}custom/conf"
+    },
+    {
+        "UpdateStageName": "Prepare Download Folder",
+        "UpdateStageDescription": "Creates an empty download folder, removing any leftover from an earlier update",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"rm -rf \\\"{{$FullBaseDir}}gitea-download\\\" && mkdir -p \\\"{{$FullBaseDir}}gitea-download\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Prepare Download Folder",
+        "UpdateStageDescription": "Creates an empty download folder, removing any leftover from an earlier update",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"Remove-Item -Recurse -Force -ErrorAction SilentlyContinue -LiteralPath '{{$FullBaseDir}}gitea-download'; New-Item -ItemType Directory -Force -Path '{{$FullBaseDir}}gitea-download' | Out-Null\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Download",
+        "UpdateStageDescription": "Downloads the latest Gitea release (Windows amd64) from GitHub",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/go-gitea/gitea/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^gitea-[\\d.]+-windows-(4\\.0-)?amd64\\.exe$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}gitea-download",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ServerStream",
+        "UpdateSourceConditionValue": "latest",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Download",
+        "UpdateStageDescription": "Downloads the latest Gitea release (Linux amd64) from GitHub",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/go-gitea/gitea/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^gitea-[\\d.]+-linux-amd64$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}gitea-download",
+        "UpdateSourceArch": "x86_64",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ServerStream",
+        "UpdateSourceConditionValue": "latest",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Download",
+        "UpdateStageDescription": "Downloads the latest Gitea release (Linux arm64) from GitHub",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/go-gitea/gitea/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^gitea-[\\d.]+-linux-arm64$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}gitea-download",
+        "UpdateSourceArch": "aarch64",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ServerStream",
+        "UpdateSourceConditionValue": "latest",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Download",
+        "UpdateStageDescription": "Downloads the selected Gitea version (Windows amd64) from GitHub",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/go-gitea/gitea/releases/tags/v{{SpecificServerVersion}}",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^gitea-[\\d.]+-windows-(4\\.0-)?amd64\\.exe$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}gitea-download",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ServerStream",
+        "UpdateSourceConditionValue": "specificversion",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Download",
+        "UpdateStageDescription": "Downloads the selected Gitea version (Linux amd64) from GitHub",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/go-gitea/gitea/releases/tags/v{{SpecificServerVersion}}",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^gitea-[\\d.]+-linux-amd64$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}gitea-download",
+        "UpdateSourceArch": "x86_64",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ServerStream",
+        "UpdateSourceConditionValue": "specificversion",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Download",
+        "UpdateStageDescription": "Downloads the selected Gitea version (Linux arm64) from GitHub",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/go-gitea/gitea/releases/tags/v{{SpecificServerVersion}}",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^gitea-[\\d.]+-linux-arm64$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}gitea-download",
+        "UpdateSourceArch": "aarch64",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ServerStream",
+        "UpdateSourceConditionValue": "specificversion",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Git Directory",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}mingit"
+    },
+    {
+        "UpdateStageName": "Git for Windows Download",
+        "UpdateStageDescription": "Downloads MinGit from the Git for Windows project, which Gitea uses to serve repositories",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/git-for-windows/git/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^MinGit-[\\d.]+-64-bit\\.zip$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}mingit",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create app.ini",
+        "UpdateStageDescription": "Creates a starting app.ini if there is none, with the web installer skipped so the settings in AMP apply",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "[DEFAULT]\nAPP_NAME = Gitea: Git with a cup of tea\nRUN_MODE = prod\n\n[server]\nHTTP_PORT = 3000\nSSH_LISTEN_PORT = 3022\nDOMAIN = localhost\nROOT_URL = http://localhost:3000/\nSTART_SSH_SERVER = true\nDISABLE_SSH = false\nSSH_DOMAIN = \nSSH_PORT = 3022\nOFFLINE_MODE = true\nLFS_START_SERVER = true\nLANDING_PAGE = home\nENABLE_GZIP = false\nHTTP_ADDR = 0.0.0.0\nLFS_JWT_SECRET = \n\n[log]\nLEVEL = Info\n\n[database]\nDB_TYPE = sqlite3\nHOST = 127.0.0.1:3306\nNAME = gitea\nUSER = gitea\nPASSWD = \nSSL_MODE = disable\nPATH = data/gitea.db\n\n[service]\nDISABLE_REGISTRATION = false\nREQUIRE_SIGNIN_VIEW = false\nREGISTER_EMAIL_CONFIRM = false\nENABLE_NOTIFY_MAIL = false\nENABLE_CAPTCHA = false\nDEFAULT_KEEP_EMAIL_PRIVATE = false\nDEFAULT_ALLOW_CREATE_ORGANIZATION = true\n\n[openid]\nENABLE_OPENID_SIGNIN = false\nENABLE_OPENID_SIGNUP = false\n\n[picture]\nDISABLE_GRAVATAR = true\n\n[security]\nMIN_PASSWORD_LENGTH = 8\nINSTALL_LOCK = true\nSECRET_KEY = \nINTERNAL_TOKEN = \n\n[repository]\nDEFAULT_PRIVATE = last\nFORCE_PRIVATE = false\nDEFAULT_BRANCH = main\nMAX_CREATION_LIMIT = -1\n\n[actions]\nENABLED = true\n\n[packages]\nENABLED = true\n\n[mailer]\nENABLED = false\nPROTOCOL = smtps\nSMTP_ADDR = \nSMTP_PORT = 465\nFROM = \nUSER = \nPASSWD = \n\n[oauth2]\nJWT_SECRET = \n",
+        "UpdateSourceArgs": "{{$FullBaseDir}}custom/conf/app.ini",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create app.ini",
+        "UpdateStageDescription": "Creates a starting app.ini if there is none, with the web installer skipped so the settings in AMP apply",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "[DEFAULT]\nAPP_NAME = Gitea: Git with a cup of tea\nRUN_MODE = prod\n\n[server]\nHTTP_PORT = 3000\nSSH_LISTEN_PORT = 3022\nDOMAIN = localhost\nROOT_URL = http://localhost:3000/\nSTART_SSH_SERVER = true\nDISABLE_SSH = false\nSSH_DOMAIN = \nSSH_PORT = 3022\nOFFLINE_MODE = true\nLFS_START_SERVER = true\nLANDING_PAGE = home\nENABLE_GZIP = false\nHTTP_ADDR = 0.0.0.0\nLFS_JWT_SECRET = \n\n[log]\nLEVEL = Info\n\n[database]\nDB_TYPE = sqlite3\nHOST = 127.0.0.1:3306\nNAME = gitea\nUSER = gitea\nPASSWD = \nSSL_MODE = disable\nPATH = data/gitea.db\n\n[service]\nDISABLE_REGISTRATION = false\nREQUIRE_SIGNIN_VIEW = false\nREGISTER_EMAIL_CONFIRM = false\nENABLE_NOTIFY_MAIL = false\nENABLE_CAPTCHA = false\nDEFAULT_KEEP_EMAIL_PRIVATE = false\nDEFAULT_ALLOW_CREATE_ORGANIZATION = true\n\n[openid]\nENABLE_OPENID_SIGNIN = false\nENABLE_OPENID_SIGNUP = false\n\n[picture]\nDISABLE_GRAVATAR = true\n\n[security]\nMIN_PASSWORD_LENGTH = 8\nINSTALL_LOCK = true\nSECRET_KEY = \nINTERNAL_TOKEN = \n\n[repository]\nDEFAULT_PRIVATE = last\nFORCE_PRIVATE = false\nDEFAULT_BRANCH = main\nMAX_CREATION_LIMIT = -1\n\n[actions]\nENABLED = true\n\n[packages]\nENABLED = true\n\n[mailer]\nENABLED = false\nPROTOCOL = smtps\nSMTP_ADDR = \nSMTP_PORT = 465\nFROM = \nUSER = \nPASSWD = \n\n[oauth2]\nJWT_SECRET = \n\n[git]\nPATH = {{$FullBaseDir}}mingit/cmd/git.exe\n",
+        "UpdateSourceArgs": "{{$FullBaseDir}}custom/conf/app.ini",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Install Script",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "#!/bin/bash\nset -e\ncd \"$1\"\nf=$(ls -1 gitea-download/gitea-* 2>/dev/null | head -n 1)\nif [ -z \"$f\" ]; then echo \"Gitea download not found\"; exit 1; fi\nmv -f \"$f\" gitea\nchmod +x gitea\nrm -rf gitea-download\nmkdir -p data log\nfor k in SECRET_KEY INTERNAL_TOKEN JWT_SECRET LFS_JWT_SECRET; do\n  if grep -q \"^$k = *$\" custom/conf/app.ini; then\n    s=$(./gitea generate secret \"$k\")\n    sed -i \"s|^$k = *$|$k = $s|\" custom/conf/app.ini\n  fi\ndone\n./gitea --version\n",
+        "UpdateSourceArgs": "{{$FullBaseDir}}gitea-install.sh",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Install Script",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "$ErrorActionPreference = 'Stop'\nSet-Location -LiteralPath $args[0]\n$f = Get-ChildItem -Path 'gitea-download' -Filter 'gitea-*.exe' | Select-Object -First 1\nif (-not $f) { Write-Output 'Gitea download not found'; exit 1 }\nMove-Item -Force -LiteralPath $f.FullName -Destination 'gitea.exe'\nRemove-Item -Recurse -Force -LiteralPath 'gitea-download'\nNew-Item -ItemType Directory -Force -Path 'data', 'log' | Out-Null\n$ini = Join-Path (Get-Location) 'custom/conf/app.ini'\n$lines = [IO.File]::ReadAllLines($ini)\nfor ($i = 0; $i -lt $lines.Count; $i++) {\n    foreach ($k in 'SECRET_KEY', 'INTERNAL_TOKEN', 'JWT_SECRET', 'LFS_JWT_SECRET') {\n        if ($lines[$i].Trim() -eq \"$k =\") {\n            $s = (& ./gitea.exe generate secret $k | Out-String).Trim()\n            $lines[$i] = \"$k = $s\"\n        }\n    }\n}\n[IO.File]::WriteAllLines($ini, $lines)\n& ./gitea.exe --version\nexit $LASTEXITCODE\n",
+        "UpdateSourceArgs": "{{$FullBaseDir}}gitea-install.ps1",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Installation",
+        "UpdateStageDescription": "Installs the downloaded binary and generates the instance's secret keys on first install",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "\"{{$FullBaseDir}}gitea-install.sh\" \"{{$FullBaseDir}}.\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Gitea Installation",
+        "UpdateStageDescription": "Installs the downloaded binary and generates the instance's secret keys on first install",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -File \"{{$FullBaseDir}}gitea-install.ps1\" \"{{$FullBaseDir}}.\"",
+        "SkipOnFailure": false
+    }
+]

@@ -1,0 +1,1404 @@
+[
+  {
+    "DisplayName": "Server Name",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Name shown in the multiplayer server browser",
+    "Keywords": "server,name,servername",
+    "FieldName": "servername",
+    "InputType": "text",
+    "ParamFieldName": "servername",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "AMP Powered NWN:EE Server",
+    "Placeholder": "AMP Powered NWN:EE Server",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Module Name",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Module to load on start: the file name without the .mod extension. Upload custom modules to user/modules. The official campaign modules are only available when Download Official Game Files is on",
+    "Keywords": "module,mod",
+    "FieldName": "module",
+    "InputType": "text",
+    "ParamFieldName": "module",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "",
+    "Placeholder": "MyModule",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Load Saved Game Slot",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Loads the saved game in this slot on start instead of the module. Empty = load the module",
+    "Keywords": "load,save,slot,savedgame",
+    "FieldName": "load",
+    "InputType": "number",
+    "MinValue": "2",
+    "MaxValue": "999",
+    "ParamFieldName": "load",
+    "IncludeInCommandLine": true,
+    "SkipIfEmpty": true,
+    "DefaultValue": "",
+    "Placeholder": "2",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "List In Server Browser",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Lists the server on the public master server",
+    "Keywords": "public,server,publicserver,browser",
+    "FieldName": "publicserver",
+    "InputType": "checkbox",
+    "ParamFieldName": "publicserver",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "0",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    }
+  },
+  {
+    "DisplayName": "Game Type",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Game room the server is listed under in the server browser",
+    "Keywords": "gametype,type,room",
+    "FieldName": "gametype",
+    "InputType": "enum",
+    "ParamFieldName": "gametype",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "0",
+    "EnumValues": {
+      "0": "Action",
+      "1": "Story",
+      "2": "Story Lite",
+      "3": "Role Play",
+      "4": "Team",
+      "5": "Melee",
+      "6": "Arena",
+      "7": "Social",
+      "8": "Alternative",
+      "9": "PW Action",
+      "10": "PW Story",
+      "11": "Solo",
+      "12": "Tech Support"
+    }
+  },
+  {
+    "DisplayName": "Game Region",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Region number the server is listed under in the server browser",
+    "Keywords": "region,gameregion",
+    "FieldName": "GameRegion",
+    "InputType": "number",
+    "MinValue": "0",
+    "ParamFieldName": "GameRegion",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "0",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Maximum Players",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Maximum number of players that can connect at once",
+    "Keywords": "max,clients,players,maxclients",
+    "FieldName": "$MaxUsers",
+    "InputType": "number",
+    "MinValue": "1",
+    "MaxValue": "255",
+    "ParamFieldName": "maxclients",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "96",
+    "Placeholder": "96",
+    "Suffix": "players",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Player Password",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Password players need to join. Empty = no password",
+    "Keywords": "player,password,playerpassword",
+    "FieldName": "playerpassword",
+    "InputType": "password",
+    "ParamFieldName": "playerpassword",
+    "IncludeInCommandLine": true,
+    "SkipIfEmpty": true,
+    "DefaultValue": "",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "DM Password",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Password needed to join as a Dungeon Master. Empty = DM login disabled",
+    "Keywords": "dm,password,dmpassword",
+    "FieldName": "dmpassword",
+    "InputType": "password",
+    "ParamFieldName": "dmpassword",
+    "IncludeInCommandLine": true,
+    "SkipIfEmpty": true,
+    "DefaultValue": "",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Allow Player DMs",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Allows players to log in as a DM with the DM password",
+    "Keywords": "dm,player,login",
+    "FieldName": "PlayerDmEnabled",
+    "InputType": "checkbox",
+    "ParamFieldName": "PlayerDmEnabled",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Reload Module When Empty",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Resets the module state when the last player leaves",
+    "Keywords": "reload,empty,reloadwhenempty",
+    "FieldName": "reloadwhenempty",
+    "InputType": "checkbox",
+    "ParamFieldName": "reloadwhenempty",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "0",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    }
+  },
+  {
+    "DisplayName": "Autosave Interval",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "How often the server autosaves. 0 = autosave off",
+    "Keywords": "autosave,interval,autosaveinterval",
+    "FieldName": "autosaveinterval",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "30",
+    "ParamFieldName": "autosaveinterval",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "0",
+    "Placeholder": "0",
+    "Suffix": "minutes",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Show Player Join Messages",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Announces players joining the server to everyone",
+    "Keywords": "join,messages,player",
+    "FieldName": "ShowPlayerJoinMessages",
+    "InputType": "checkbox",
+    "ParamFieldName": "ShowPlayerJoinMessages",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Show DM Join Messages",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Announces DMs joining the server to everyone",
+    "Keywords": "join,messages,dm",
+    "FieldName": "ShowDmJoinMessages",
+    "InputType": "checkbox",
+    "ParamFieldName": "ShowDmJoinMessages",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Disallow Shouting",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Stops players using the shout chat channel",
+    "Keywords": "shout,chat",
+    "FieldName": "DisallowShouting",
+    "InputType": "checkbox",
+    "ParamFieldName": "DisallowShouting",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Difficulty",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Game difficulty",
+    "Keywords": "difficulty",
+    "FieldName": "difficulty",
+    "InputType": "enum",
+    "ParamFieldName": "difficulty",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "3",
+    "EnumValues": {
+      "1": "Easy",
+      "2": "Normal",
+      "3": "D&D Hardcore",
+      "4": "Very Difficult"
+    }
+  },
+  {
+    "DisplayName": "PvP Mode",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Player versus player mode",
+    "Keywords": "pvp,player,versus",
+    "FieldName": "pvp",
+    "InputType": "enum",
+    "ParamFieldName": "pvp",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "2",
+    "EnumValues": {
+      "0": "None",
+      "1": "Party",
+      "2": "Full"
+    }
+  },
+  {
+    "DisplayName": "Minimum Character Level",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Minimum character level allowed to join",
+    "Keywords": "min,level,minlevel",
+    "FieldName": "minlevel",
+    "InputType": "number",
+    "MinValue": "1",
+    "MaxValue": "40",
+    "ParamFieldName": "minlevel",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "1",
+    "Placeholder": "1",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Maximum Character Level",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Maximum character level allowed to join",
+    "Keywords": "max,level,maxlevel",
+    "FieldName": "maxlevel",
+    "InputType": "number",
+    "MinValue": "1",
+    "MaxValue": "40",
+    "ParamFieldName": "maxlevel",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "40",
+    "Placeholder": "40",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Players Can Pause",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Lets players pause the game. When off, only a DM can pause",
+    "Keywords": "pause,play,pauseandplay",
+    "FieldName": "pauseandplay",
+    "InputType": "checkbox",
+    "ParamFieldName": "pauseandplay",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "1",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    }
+  },
+  {
+    "DisplayName": "One Party Only",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Restricts players to a single party",
+    "Keywords": "oneparty,party",
+    "FieldName": "oneparty",
+    "InputType": "checkbox",
+    "ParamFieldName": "oneparty",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "0",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    }
+  },
+  {
+    "DisplayName": "Party Leader Control",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Lets players control the party leader and party membership",
+    "Keywords": "party,control,leader",
+    "FieldName": "PlayerPartyControl",
+    "InputType": "checkbox",
+    "ParamFieldName": "PlayerPartyControl",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Enforce Legal Characters",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Rejects characters that break the character creation rules",
+    "Keywords": "elc,enforce,legal,characters",
+    "FieldName": "elc",
+    "InputType": "checkbox",
+    "ParamFieldName": "elc",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "1",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    }
+  },
+  {
+    "DisplayName": "Item Level Restrictions",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Stops characters using items above their level",
+    "Keywords": "ilr,item,level,restrictions",
+    "FieldName": "ilr",
+    "InputType": "checkbox",
+    "ParamFieldName": "ilr",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "1",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    }
+  },
+  {
+    "DisplayName": "Validate Spells",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Checks that characters only have spells they can legally know",
+    "Keywords": "spells,validate",
+    "FieldName": "ValidateSpells",
+    "InputType": "checkbox",
+    "ParamFieldName": "ValidateSpells",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Max Hit Points On Level Up",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Characters always get maximum hit points when they level up",
+    "Keywords": "hitpoints,hp,level",
+    "FieldName": "AlwaysRollMaxHitpoints",
+    "InputType": "checkbox",
+    "ParamFieldName": "AlwaysRollMaxHitpoints",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Hide Hit Points Gained",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Hides the hit points gained on level up",
+    "Keywords": "hitpoints,hp,level,hide",
+    "FieldName": "HideHitpointsGained",
+    "InputType": "checkbox",
+    "ParamFieldName": "HideHitpointsGained",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Natural 1 Fails Saving Throws",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "A roll of 1 always fails a saving throw",
+    "Keywords": "saving,throw,natural,one",
+    "FieldName": "NaturalOnesFailSaves",
+    "InputType": "checkbox",
+    "ParamFieldName": "NaturalOnesFailSaves",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Examine Effects On Creatures",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Shows active effects when examining creatures",
+    "Keywords": "examine,effects",
+    "FieldName": "ShowActiveEffects",
+    "InputType": "checkbox",
+    "ParamFieldName": "ShowActiveEffects",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Examine Challenge Ratings",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Shows challenge ratings when examining creatures",
+    "Keywords": "examine,challenge,rating,cr",
+    "FieldName": "ShowChallengeRatings",
+    "InputType": "checkbox",
+    "ParamFieldName": "ShowChallengeRatings",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Always Reset Encounters",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Encounter spawns always reset",
+    "Keywords": "encounter,spawn,reset",
+    "FieldName": "EncountersAlwaysReset",
+    "InputType": "checkbox",
+    "ParamFieldName": "EncountersAlwaysReset",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Restore Spell Uses On Login",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Game Rules:casino:2",
+    "Description": "Restores spell uses when a player logs in",
+    "Keywords": "spell,uses,restore,login",
+    "FieldName": "RestoreSpellUsesOnLogin",
+    "InputType": "checkbox",
+    "ParamFieldName": "RestoreSpellUsesOnLogin",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Max Ability Bonus",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Combat Limits:swords:3",
+    "Description": "Highest ability score bonus effects can give",
+    "Keywords": "ability,bonus,limit",
+    "FieldName": "MaxAbilityBonus",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "255",
+    "ParamFieldName": "MaxAbilityBonus",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "12",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Max Ability Penalty",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Combat Limits:swords:3",
+    "Description": "Highest ability score penalty effects can give",
+    "Keywords": "ability,penalty,limit",
+    "FieldName": "MaxAbilityPenalty",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "255",
+    "ParamFieldName": "MaxAbilityPenalty",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "30",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Max Attack Bonus",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Combat Limits:swords:3",
+    "Description": "Highest attack bonus effects can give",
+    "Keywords": "attack,bonus,limit",
+    "FieldName": "MaxAttackBonus",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "255",
+    "ParamFieldName": "MaxAttackBonus",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "20",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Max Damage Bonus",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Combat Limits:swords:3",
+    "Description": "Highest damage bonus effects can give",
+    "Keywords": "damage,bonus,limit",
+    "FieldName": "MaxDamageBonus",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "255",
+    "ParamFieldName": "MaxDamageBonus",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "100",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Max Saving Throw Bonus",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Combat Limits:swords:3",
+    "Description": "Highest saving throw bonus effects can give",
+    "Keywords": "saving,throw,bonus,limit",
+    "FieldName": "MaxSavingThrowBonus",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "255",
+    "ParamFieldName": "MaxSavingThrowBonus",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "20",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Max Skill Bonus",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Combat Limits:swords:3",
+    "Description": "Highest skill bonus effects can give",
+    "Keywords": "skill,bonus,limit",
+    "FieldName": "MaxSkillBonus",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "255",
+    "ParamFieldName": "MaxSkillBonus",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "50",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Sticky Combat Modes",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Combat Limits:swords:3",
+    "Description": "Combat modes stay on between rounds",
+    "Keywords": "combat,modes,sticky",
+    "FieldName": "StickyCombatModes",
+    "InputType": "checkbox",
+    "ParamFieldName": "StickyCombatModes",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Server Vault Mode",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Characters and Vault:person:4",
+    "Description": "Where player characters are stored",
+    "Keywords": "vault,servervault",
+    "FieldName": "servervault",
+    "InputType": "enum",
+    "ParamFieldName": "servervault",
+    "IncludeInCommandLine": true,
+    "DefaultValue": "0",
+    "EnumValues": {
+      "0": "Local characters",
+      "1": "Server vault characters only"
+    }
+  },
+  {
+    "DisplayName": "Vault By Player Name",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Characters and Vault:person:4",
+    "Description": "Stores server vault characters by player name instead of public CD key",
+    "Keywords": "vault,player,name",
+    "FieldName": "VaultByPlayerName",
+    "InputType": "checkbox",
+    "ParamFieldName": "VaultByPlayerName",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Sticky Player Names",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Characters and Vault:person:4",
+    "Description": "Locks a public CD key to the player name it first used",
+    "Keywords": "sticky,player,names",
+    "FieldName": "StickyPlayerNames",
+    "InputType": "checkbox",
+    "ParamFieldName": "StickyPlayerNames",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Back Up Server Characters",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Characters and Vault:person:4",
+    "Description": "Keeps a backup copy of server vault characters when they are saved",
+    "Keywords": "backup,characters,vault",
+    "FieldName": "BackupServerCharacters",
+    "InputType": "checkbox",
+    "ParamFieldName": "BackupServerCharacters",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Suppress Base Server Vault",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Characters and Vault:person:4",
+    "Description": "Hides the pre-made characters in the base server vault",
+    "Keywords": "suppress,base,vault",
+    "FieldName": "SuppressBaseVault",
+    "InputType": "checkbox",
+    "ParamFieldName": "SuppressBaseVault",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Store Characters In Saved Games",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Characters and Vault:person:4",
+    "Description": "Saves player characters inside saved games",
+    "Keywords": "save,characters",
+    "FieldName": "SavegamesStoreCharacters",
+    "InputType": "checkbox",
+    "ParamFieldName": "SavegamesStoreCharacters",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Saved Games Use Vault Characters Only",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Characters and Vault:person:4",
+    "Description": "Saved games only accept characters from the vault",
+    "Keywords": "save,vault,characters",
+    "FieldName": "SavegamesVaultCharsOnly",
+    "InputType": "checkbox",
+    "ParamFieldName": "SavegamesVaultCharsOnly",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "NWSync URL",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "NWSync:sync:5",
+    "Description": "NWSync repository URL the server advertises to clients, so they can download the module's custom content",
+    "Keywords": "nwsync,url,hakpacks,sync,nwsyncurl",
+    "FieldName": "nwsyncurl",
+    "InputType": "text",
+    "ParamFieldName": "nwsyncurl",
+    "IncludeInCommandLine": true,
+    "SkipIfEmpty": true,
+    "DefaultValue": "",
+    "Placeholder": "https://example.com/nwsync",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "NWSync Manifest Hash",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "NWSync:sync:5",
+    "Description": "NWSync manifest hash the server advertises. Empty = fetch /latest from the NWSync URL",
+    "Keywords": "nwsync,hash,manifest,nwsynchash",
+    "FieldName": "nwsynchash",
+    "InputType": "text",
+    "ParamFieldName": "nwsynchash",
+    "IncludeInCommandLine": true,
+    "SkipIfEmpty": true,
+    "DefaultValue": "",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "NWSync Publish Haks",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "NWSync:sync:5",
+    "Description": "Advertises the hak list even when an NWSync manifest is set",
+    "Keywords": "nwsync,publish,haks,hakpacks,nwsyncpublishhaks",
+    "FieldName": "nwsyncpublishhaks",
+    "InputType": "checkbox",
+    "ParamFieldName": "nwsyncpublishhaks",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "",
+    "EnumValues": {
+      "False": "",
+      "True": "-nwsyncpublishhaks"
+    }
+  },
+  {
+    "DisplayName": "Master Server Key Authentication",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "When player CD keys are checked with the master server",
+    "Keywords": "master,server,authentication,key",
+    "FieldName": "KeyAuthMode",
+    "InputType": "enum",
+    "ParamFieldName": "KeyAuthMode",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "always",
+    "EnumValues": {
+      "always": "Always (default)",
+      "last-known": "Last known (allow if the master server is down)",
+      "if-reachable": "Only if the master server is reachable"
+    }
+  },
+  {
+    "DisplayName": "Key Authentication On Private Networks",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "Also checks CD keys of players connecting from private networks",
+    "Keywords": "master,authentication,private,lan",
+    "FieldName": "KeyAuthPrivateNetworks",
+    "InputType": "checkbox",
+    "ParamFieldName": "KeyAuthPrivateNetworks",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Accept Relayed Connections",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "Accepts players connecting through the master server relay",
+    "Keywords": "relay,network,connections",
+    "FieldName": "AcceptRelayedConnections",
+    "InputType": "checkbox",
+    "ParamFieldName": "AcceptRelayedConnections",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Player Connection Timeout",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "How long the server waits before dropping an unresponsive player",
+    "Keywords": "timeout,connection,udp",
+    "FieldName": "UdpWindowTimeout",
+    "InputType": "number",
+    "MinValue": "30000",
+    "MaxValue": "300000",
+    "ParamFieldName": "UdpWindowTimeout",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "60000",
+    "Suffix": "ms",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Max HTTP Connections",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "Maximum concurrent HTTP connections (NWSync and other downloads)",
+    "Keywords": "http,connections",
+    "FieldName": "HttpMaxConnections",
+    "InputType": "number",
+    "MinValue": "1",
+    "MaxValue": "100",
+    "ParamFieldName": "HttpMaxConnections",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "20",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "HTTP Disk Cache",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "Caches HTTP downloads on disk",
+    "Keywords": "http,cache,disk",
+    "FieldName": "HttpDiskCacheEnabled",
+    "InputType": "checkbox",
+    "ParamFieldName": "HttpDiskCacheEnabled",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "HTTP Disk Cache Size",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "Size of the HTTP disk cache",
+    "Keywords": "http,cache,size",
+    "FieldName": "HttpDiskCacheSize",
+    "InputType": "number",
+    "MinValue": "10",
+    "MaxValue": "1024",
+    "ParamFieldName": "HttpDiskCacheSize",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "100",
+    "Suffix": "MB",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Compress HTTP Disk Cache",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "Compresses the HTTP disk cache",
+    "Keywords": "http,cache,compression",
+    "FieldName": "HttpDiskCacheCompression",
+    "InputType": "checkbox",
+    "ParamFieldName": "HttpDiskCacheCompression",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Require SSL",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Network and Master Server:lan:6",
+    "Description": "Only allows HTTPS for outgoing HTTP requests",
+    "Keywords": "ssl,https,require",
+    "FieldName": "HttpSslRequire",
+    "InputType": "checkbox",
+    "ParamFieldName": "HttpSslRequire",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Log Creature Deaths",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Writes creature deaths to the server log",
+    "Keywords": "log,death,creature",
+    "FieldName": "LogCreatureDeaths",
+    "InputType": "checkbox",
+    "ParamFieldName": "LogCreatureDeaths",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Rotate Server Log",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Starts a new server log file on each start",
+    "Keywords": "log,rotate,rotation",
+    "FieldName": "LogRotation",
+    "InputType": "checkbox",
+    "ParamFieldName": "LogRotation",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Debug Mode Messages To Players",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Sends debug-mode script messages to players",
+    "Keywords": "debug,messages,players",
+    "FieldName": "DebugModeSendsToPlayers",
+    "InputType": "checkbox",
+    "ParamFieldName": "DebugModeSendsToPlayers",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Debug Log: Asserts",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Logs engine assertion messages",
+    "Keywords": "debug,log,assert",
+    "FieldName": "LogDebugAssert",
+    "InputType": "checkbox",
+    "ParamFieldName": "LogDebugAssert",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Debug Log: Network",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Logs network debug messages",
+    "Keywords": "debug,log,network",
+    "FieldName": "LogDebugNetwork",
+    "InputType": "checkbox",
+    "ParamFieldName": "LogDebugNetwork",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Debug Log: NUI",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Logs NUI (scripted UI) debug messages",
+    "Keywords": "debug,log,nui",
+    "FieldName": "LogDebugNui",
+    "InputType": "checkbox",
+    "ParamFieldName": "LogDebugNui",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Debug Log: Script VM",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Logs NWScript virtual machine debug messages",
+    "Keywords": "debug,log,script,vm",
+    "FieldName": "LogDebugScriptVm",
+    "InputType": "checkbox",
+    "ParamFieldName": "LogDebugScriptVm",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "SQLite Slow Query Logging",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Logs SQLite queries slower than the threshold below",
+    "Keywords": "sqlite,profile,slow,query",
+    "FieldName": "SqliteTraceProfile",
+    "InputType": "checkbox",
+    "ParamFieldName": "SqliteTraceProfile",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "SQLite Slow Query Threshold",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Queries slower than this are logged when slow query logging is on",
+    "Keywords": "sqlite,threshold",
+    "FieldName": "SqliteTraceThreshold",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "60000",
+    "ParamFieldName": "SqliteTraceThreshold",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "800",
+    "Suffix": "ms",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "SQLite Statement Logging",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Logging:description:7",
+    "Description": "Logs every SQLite statement",
+    "Keywords": "sqlite,trace,statement",
+    "FieldName": "SqliteTraceStmt",
+    "InputType": "checkbox",
+    "ParamFieldName": "SqliteTraceStmt",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Clients Required To Disable CPU Sleep",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Number of connected players needed before the server stops idling the CPU",
+    "Keywords": "cpu,sleep,power,saving",
+    "FieldName": "PowerSavingClients",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "255",
+    "ParamFieldName": "PowerSavingClients",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "1",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Game Object Update Interval",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Game object update interval",
+    "Keywords": "update,interval,object",
+    "FieldName": "GameObjUpdateInterval",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "500000",
+    "ParamFieldName": "GameObjUpdateInterval",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "200000",
+    "Suffix": "µs",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Game Object Update Interval While Loading",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Game object update interval while a player is loading",
+    "Keywords": "update,interval,loading",
+    "FieldName": "GameObjUpdateIntervalLoading",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "500000",
+    "ParamFieldName": "GameObjUpdateIntervalLoading",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "20000",
+    "Suffix": "µs",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Message Limit",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Network message limit per player",
+    "Keywords": "message,limit",
+    "FieldName": "MessageLimit",
+    "InputType": "number",
+    "MinValue": "400",
+    "MaxValue": "65535",
+    "ParamFieldName": "MessageLimit",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "400",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Message Limit While Loading",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Network message limit per player while loading",
+    "Keywords": "message,limit,loading",
+    "FieldName": "MessageLimitLoading",
+    "InputType": "number",
+    "MinValue": "400",
+    "MaxValue": "65535",
+    "ParamFieldName": "MessageLimitLoading",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "2000",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Game Object Cache Size",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Game object cache size",
+    "Keywords": "cache,object",
+    "FieldName": "GameObjectCacheSize",
+    "InputType": "number",
+    "MinValue": "12",
+    "MaxValue": "20",
+    "ParamFieldName": "GameObjectCacheSize",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "16",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "2DA Engine Cache Size",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Number of engine 2DA files kept in memory",
+    "Keywords": "2da,cache,engine",
+    "FieldName": "TwoDaEngineCache",
+    "InputType": "number",
+    "MinValue": "1",
+    "MaxValue": "1000",
+    "ParamFieldName": "TwoDaEngineCache",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "11",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "2DA User Cache Size",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Number of script-loaded 2DA files kept in memory",
+    "Keywords": "2da,cache,user",
+    "FieldName": "TwoDaUserCache",
+    "InputType": "number",
+    "MinValue": "1",
+    "MaxValue": "1000",
+    "ParamFieldName": "TwoDaUserCache",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "10",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Resource Memory Share",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Share of system memory the resource manager may use (0.01 to 0.8)",
+    "Keywords": "memory,resman,resource",
+    "FieldName": "ResmanMaxMemory",
+    "InputType": "number",
+    "MinValue": "0.01",
+    "MaxValue": "0.8",
+    "ParamFieldName": "ResmanMaxMemory",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "0.125",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Threaded Timers",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Uses threaded timers",
+    "Keywords": "timers,threaded",
+    "FieldName": "UseThreadedTimers",
+    "InputType": "checkbox",
+    "ParamFieldName": "UseThreadedTimers",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Threaded Timers Resolution",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Resolution of threaded timers",
+    "Keywords": "timers,resolution",
+    "FieldName": "ThreadedTimersResolution",
+    "InputType": "number",
+    "MinValue": "1",
+    "MaxValue": "1000",
+    "ParamFieldName": "ThreadedTimersResolution",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "100",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Thread Pool Size",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Maximum worker threads. 0 = automatic",
+    "Keywords": "thread,pool,size",
+    "FieldName": "ThreadPoolMaxSize",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "128",
+    "ParamFieldName": "ThreadPoolMaxSize",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "0",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Max Thread Mutex Wait",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Maximum time a worker thread waits for a lock",
+    "Keywords": "thread,mutex,wait",
+    "FieldName": "ThreadPoolMutexWait",
+    "InputType": "number",
+    "MinValue": "100",
+    "MaxValue": "100000",
+    "ParamFieldName": "ThreadPoolMutexWait",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "5000",
+    "Suffix": "ms",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "SQLite Busy Timeout",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "How long SQLite waits for a locked database",
+    "Keywords": "sqlite,busy,timeout",
+    "FieldName": "SqliteBusyTimeout",
+    "InputType": "number",
+    "MinValue": "0",
+    "MaxValue": "60000",
+    "ParamFieldName": "SqliteBusyTimeout",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "3000",
+    "Suffix": "ms",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Compress Campaign Database",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Compresses data stored in the campaign database",
+    "Keywords": "campaign,database,compression",
+    "FieldName": "CampaignDbCompression",
+    "InputType": "checkbox",
+    "ParamFieldName": "CampaignDbCompression",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Abort Scripts Without NWNX",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Aborts scripts that call NWNX functions when NWNX isn't loaded",
+    "Keywords": "nwnx,scripts,abort",
+    "FieldName": "AbortScriptWithoutNwnx",
+    "InputType": "checkbox",
+    "ParamFieldName": "AbortScriptWithoutNwnx",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "true",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  },
+  {
+    "DisplayName": "Language Override",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Overrides the server language. Empty = default",
+    "Keywords": "language,override",
+    "FieldName": "LanguageOverride",
+    "InputType": "enum",
+    "ParamFieldName": "LanguageOverride",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "",
+    "EnumValues": {
+      "": "Default",
+      "en": "English",
+      "fr": "French",
+      "de": "German",
+      "es": "Spanish",
+      "it": "Italian",
+      "pl": "Polish"
+    }
+  },
+  {
+    "DisplayName": "Code Page",
+    "Category": "Neverwinter Nights:stadia_controller",
+    "Subcategory": "Performance:speed:8",
+    "Description": "Text code page. Empty = default",
+    "Keywords": "codepage,language,encoding",
+    "FieldName": "CodePage",
+    "InputType": "enum",
+    "ParamFieldName": "CodePage",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "",
+    "EnumValues": {
+      "": "Default",
+      "cp1250": "cp1250",
+      "cp1251": "cp1251",
+      "cp1252": "cp1252"
+    }
+  },
+  {
+    "DisplayName": "Server Version",
+    "Category": "Updates",
+    "Subcategory": "Server Updates:build:-1",
+    "Description": "Dedicated server version to install from the Beamdog downloads page, e.g. 8193.37-17. Empty = latest",
+    "Keywords": "server,version,release",
+    "FieldName": "ReleaseVersion",
+    "InputType": "text",
+    "ParamFieldName": "ReleaseVersion",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "",
+    "Placeholder": "8193.37-17",
+    "EnumValues": {}
+  },
+  {
+    "DisplayName": "Download Official Game Files",
+    "Category": "Updates",
+    "Subcategory": "Server Updates:build:-1",
+    "Description": "Downloads the full game from Steam on update (about 9 GB) and copies its data into the server, which adds the official campaign modules. Needs a Steam login that owns Neverwinter Nights: Enhanced Edition. Not needed for custom modules",
+    "Keywords": "client,files,download,steam,official,modules",
+    "FieldName": "DownloadGameFiles",
+    "InputType": "checkbox",
+    "ParamFieldName": "DownloadGameFiles",
+    "IncludeInCommandLine": false,
+    "DefaultValue": "false",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+    {
+        "UpdateStageName": "Create Virtual Environment",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"/usr/bin/python{{PythonVersion}} -u -m venv --clear --upgrade-deps \\\"{{$FullRootDir}}venv\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Install Synapse",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"SynapseVersion=\\\"{{SynapseVersion}}\\\"; source \\\"{{$FullRootDir}}venv/bin/activate\\\" && python3 -u -m pip install -U pip setuptools wheel && python3 -u -m pip install -U \\\"matrix-synapse[postgres]${SynapseVersion:+==$SynapseVersion}\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Generate Configuration",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && if [[ ! -f homeserver.yaml ]]; then if [[ -z \\\"{{server_name}}\\\" ]]; then echo \\\"Set Server Name in the Synapse settings, then run Update again.\\\"; exit 1; fi; source \\\"{{$FullRootDir}}venv/bin/activate\\\" && python3 -u -m synapse.app.homeserver --server-name \\\"{{server_name}}\\\" --config-path homeserver.yaml --data-directory \\\"{{$FullBaseDir}}\\\" --generate-config --report-stats=no; fi\"",
+        "SkipOnFailure": false
+    }
+]

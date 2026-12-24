@@ -49,5 +49,14 @@
         "UpdateSourceData": "/bin/ln",
         "UpdateSourceArgs": "-sf /usr/lib/x86_64-linux-gnu/libc++.so.1 \"{{$FullBaseDir}}linux64/libc++.so\"",
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Box64 Library Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"mkdir -p pavlovserver/622970/linux64 && cd pavlovserver/622970/linux64 && . /etc/os-release && R=$([[ $ID == debian ]] && echo $VERSION_CODENAME || echo trixie) && M=http://deb.debian.org/debian && wget -qO- $M/dists/$R/main/binary-amd64/Packages.xz | xz -dc > Packages && for N in libc++1-19 libc++abi1-19 libunwind-19; do F=$(awk -v p=$N '$1==\\\"Package:\\\"{f=($2==p)} f&&$1==\\\"Filename:\\\"{print $2; exit}' Packages) && [[ -n \\\"$F\\\" ]] && wget -qO x86lib.deb $M/$F && rm -rf x86lib && dpkg-deb -x x86lib.deb x86lib && cp -L x86lib/usr/lib/llvm-19/lib/*.so.1 . || { echo \\\"Failed to download $N\\\"; exit 1; }; done; rm -rf x86lib x86lib.deb Packages; ln -sf libc++.so.1 libc++.so && echo \\\"x86_64 libc++ added for box64\\\"\"",
+        "SkipOnFailure": false
     }
 ]

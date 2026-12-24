@@ -25,11 +25,33 @@
         "UpdateStageName": "Server Binary Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "x86_64",
         "UpdateSourceData": "https://github.com/nzp-team/fteqw/releases/download/bleeding-edge/pc-nzp-linux64-nosdl.zip",
         "UpdateSourceTarget": "./",
         "UnzipUpdateSource": true,
         "OverwriteExistingFiles": true,
         "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Binary Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "https://github.com/nzp-team/fteqw/releases/download/bleeding-edge/pc-nzp-linux_arm64-nosdl.zip",
+        "UpdateSourceTarget": "./",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Link ARM64 Binary",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd '{{$FullBaseDir}}' && chmod +x nzportablearm64 && ln -sfn nzportablearm64 nzportable64\"",
         "SkipOnFailure": false
     },
     {

@@ -1,0 +1,1090 @@
+[
+    {
+        "DisplayName": "Public Address",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the public IP address or hostname that the login server gives players for connecting to this server (the IpAddress column of GameServerList.csv). Automatic uses the address AMP detects. Use Manual if that is not the address players should connect to",
+        "Keywords": "public,ip,address,external,host",
+        "FieldName": "PublicAddress",
+        "InputType": "enum",
+        "ParamFieldName": "PublicAddress",
+        "DefaultValue": "{{$ExternalIP}}",
+        "EnumValues": {
+            "{{$ExternalIP}}": "Automatic (default)",
+            "{{ManualPublicAddress}}": "Manual"
+        }
+    },
+    {
+        "DisplayName": "Manual Public Address",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the public IP address or hostname given to players. Only used if Public Address is set to Manual",
+        "Keywords": "manual,public,ip,address,host",
+        "FieldName": "ManualPublicAddress",
+        "InputType": "text",
+        "ParamFieldName": "ManualPublicAddress",
+        "DefaultValue": "",
+        "Placeholder": "203.0.113.10",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Channel Name",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the name of the server channel shown in the in-game channel list. Do not use commas",
+        "Keywords": "channel,server,name",
+        "FieldName": "ChannelName",
+        "InputType": "text",
+        "ParamFieldName": "ChannelName",
+        "DefaultValue": "AMP Channel",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Channel Description",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the short description of the server channel shown in the in-game channel list. Do not use commas",
+        "Keywords": "channel,brief,description",
+        "FieldName": "ChannelBrief",
+        "InputType": "text",
+        "ParamFieldName": "ChannelBrief",
+        "DefaultValue": "Brief",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Max Players",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the maximum number of players that can be logged in to the channel, and the maximum connections the game and login servers accept",
+        "Keywords": "max,players,users,login,connections",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "10000",
+        "ParamFieldName": "ChannelMaxLoginNum",
+        "DefaultValue": "100",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Server Max Connections",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$MaxUsers",
+        "InputType": "text",
+        "Hidden": true,
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.TcpServerSettings.MaxConnections",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Server Max Connections",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$MaxUsers",
+        "InputType": "text",
+        "Hidden": true,
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.TcpServerSettings.MaxConnections",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "RPC Auth Token",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the token the server uses to authenticate its internal RPC calls on the web port. Change this from the default on a public server. Do not use commas",
+        "Keywords": "rpc,auth,token,security",
+        "FieldName": "RpcAuthToken",
+        "InputType": "password",
+        "ParamFieldName": "RpcAuthToken",
+        "DefaultValue": "AuthToken",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public Web Endpoint Address",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the IP address the web server advertises for itself in the links it generates. Must be an IP address, not a hostname",
+        "Keywords": "web,public,endpoint,address,ip",
+        "FieldName": "PublicWebIpAddress",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.PublicWebEndPoint.IpAddress",
+        "DefaultValue": "127.0.0.1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public Web Endpoint Domain Name",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the domain name the web server advertises for itself, if any",
+        "Keywords": "web,public,endpoint,domain",
+        "FieldName": "PublicWebDomainName",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.PublicWebEndPoint.DomainName",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Web HTTPS",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "If enabled, the web server serves HTTPS and advertises https links. Requires Web HTTPS Certificate Path",
+        "Keywords": "web,https,ssl,tls",
+        "FieldName": "WebIsHttps",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.WebServerSetting.WebSetting.WebEndpoints[0].IsHttps",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Public Web HTTPS",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "WebIsHttps",
+        "InputType": "checkbox",
+        "Hidden": true,
+        "ParamFieldName": "$.WebServerSetting.PublicWebEndPoint.IsHttps",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Web HTTPS Certificate Path",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the path of the PFX certificate file used when Web HTTPS is enabled",
+        "Keywords": "web,https,certificate,path,pfx",
+        "FieldName": "WebHttpsCertPath",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.WebSetting.WebEndpoints[0].HttpsCertPath",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Web HTTPS Certificate Password",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the password of the certificate file used when Web HTTPS is enabled",
+        "Keywords": "web,https,certificate,password",
+        "FieldName": "WebHttpsCertPw",
+        "InputType": "password",
+        "ParamFieldName": "$.WebServerSetting.WebSetting.WebEndpoints[0].HttpsCertPw",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Web Server Header",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the value of the Server header sent in web server responses. Empty = none",
+        "Keywords": "web,server,header",
+        "FieldName": "WebServerHeader",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.WebSetting.ServerHeader",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Server Settings Scripts",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Gameplay settings such as EXP and drop multipliers, chat commands and seasonal events are set by C# script files in Server/Files/Assets/scripts/settings. On first start the server writes templates of every available setting to Server/Files/Assets/scripts/settings/templates. See the [settings README](https://github.com/sebastian-heinz/Arrowgene.DragonsDogmaOnline/blob/develop/Arrowgene.Ddon.Scripts/scripts/settings/README.md). Updating the server overwrites the files it ships, so keep custom settings in new files",
+        "Keywords": "gameplay,settings,scripts,exp,multiplier",
+        "FieldName": "",
+        "InputType": "hidden",
+        "ParamFieldName": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Client Connection",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Players add the server in a DDON launcher using the Public Address and the Login Server Port and Web Port shown in the Network and Ports settings. See the [FAQ](https://github.com/sebastian-heinz/Arrowgene.DragonsDogmaOnline/blob/develop/docs/faq.md)",
+        "Keywords": "client,launcher,connect",
+        "FieldName": "",
+        "InputType": "hidden",
+        "ParamFieldName": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Server Port",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$GameServerPort",
+        "InputType": "number",
+        "Hidden": true,
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.ServerPort",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Server Port",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$LoginServerPort",
+        "InputType": "number",
+        "Hidden": true,
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.ServerPort",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Web Port",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$WebPort",
+        "InputType": "number",
+        "Hidden": true,
+        "ParamFieldName": "$.WebServerSetting.WebSetting.WebEndpoints[0].Port",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public Web Port",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$WebPort",
+        "InputType": "number",
+        "Hidden": true,
+        "ParamFieldName": "$.WebServerSetting.PublicWebEndPoint.Port",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Server IP Binding",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$ApplicationIPBinding",
+        "InputType": "text",
+        "Hidden": true,
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.ListenIpAddress",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Server IP Binding",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$ApplicationIPBinding",
+        "InputType": "text",
+        "Hidden": true,
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.ListenIpAddress",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Web IP Binding",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$ApplicationIPBinding",
+        "InputType": "text",
+        "Hidden": true,
+        "ParamFieldName": "$.WebServerSetting.WebSetting.WebEndpoints[0].IpAddress",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Account Required",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Login Server:login:2",
+        "Description": "If enabled, players must use an existing account to log in. If disabled, an account is created automatically on first login",
+        "Keywords": "account,required,register",
+        "FieldName": "AccountRequired",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.AccountRequired",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Idle Timeout",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Login Server:login:2",
+        "Description": "Sets how long a client can stay idle before it is disconnected",
+        "Keywords": "idle,timeout,no,operation",
+        "FieldName": "NoOperationTimeOutTime",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "$.LoginServerSetting.NoOperationTimeOutTime",
+        "DefaultValue": "14400",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Kick on Multiple Login",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Login Server:login:2",
+        "Description": "If enabled, an account that is already logged in is kicked when it logs in again",
+        "Keywords": "kick,multiple,login,duplicate",
+        "FieldName": "KickOnMultipleLogin",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.KickOnMultipleLogin",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Kick on Multiple Login Tries",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Login Server:login:2",
+        "Description": "Sets how many times the server checks for the previous session to end when Kick on Multiple Login is enabled",
+        "Keywords": "kick,multiple,login,tries",
+        "FieldName": "KickOnMultipleLoginTries",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "$.LoginServerSetting.KickOnMultipleLoginTries",
+        "DefaultValue": "3",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Kick on Multiple Login Timer",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Login Server:login:2",
+        "Description": "Sets the wait between those checks when Kick on Multiple Login is enabled",
+        "Keywords": "kick,multiple,login,timer",
+        "FieldName": "KickOnMultipleLoginTimer",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "$.LoginServerSetting.KickOnMultipleLoginTimer",
+        "DefaultValue": "5000",
+        "Suffix": "ms",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Database Type",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "Sets the database the server uses. SQLite stores the database in Server/Files/Database/db.sqlite. SQLite In Memory keeps it in memory and backs it up to that file on start and stop. PostgreSQL connects to the external server set below",
+        "Keywords": "database,type,sqlite,postgresql",
+        "FieldName": "DatabaseType",
+        "InputType": "enum",
+        "ParamFieldName": "$.DatabaseSetting.Type",
+        "DefaultValue": "sqlite",
+        "EnumValues": {
+            "sqlite": "SQLite (default)",
+            "SQLiteInMemory": "SQLite In Memory",
+            "PostgreSQL": "PostgreSQL"
+        }
+    },
+    {
+        "DisplayName": "Database Host",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "Sets the PostgreSQL server host. Only used if Database Type is PostgreSQL",
+        "Keywords": "database,host,postgresql",
+        "FieldName": "DatabaseHost",
+        "InputType": "text",
+        "ParamFieldName": "$.DatabaseSetting.Host",
+        "DefaultValue": "localhost",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Database Port",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "Sets the PostgreSQL server port. Only used if Database Type is PostgreSQL",
+        "Keywords": "database,port,postgresql",
+        "FieldName": "DatabasePort",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "32767",
+        "ParamFieldName": "$.DatabaseSetting.Port",
+        "DefaultValue": "5432",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Database User",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "Sets the PostgreSQL user. Only used if Database Type is PostgreSQL",
+        "Keywords": "database,user,postgresql",
+        "FieldName": "DatabaseUser",
+        "InputType": "text",
+        "ParamFieldName": "$.DatabaseSetting.User",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Database Password",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "Sets the PostgreSQL password. Only used if Database Type is PostgreSQL",
+        "Keywords": "database,password,postgresql",
+        "FieldName": "DatabasePassword",
+        "InputType": "password",
+        "ParamFieldName": "$.DatabaseSetting.Password",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Database Name",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "Sets the PostgreSQL database name. Only used if Database Type is PostgreSQL",
+        "Keywords": "database,name,postgresql",
+        "FieldName": "DatabaseName",
+        "InputType": "text",
+        "ParamFieldName": "$.DatabaseSetting.Database",
+        "DefaultValue": "Ddon",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Wipe Database on Startup",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "If enabled, the database is wiped every time the server starts. All accounts and characters are lost",
+        "Keywords": "database,wipe,startup,reset",
+        "FieldName": "WipeOnStartup",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.DatabaseSetting.WipeOnStartup",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Database Tracing",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "If enabled, SQLite logs extra trace output and PostgreSQL includes error details",
+        "Keywords": "database,tracing,debug",
+        "FieldName": "EnableTracing",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.DatabaseSetting.EnableTracing",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Database Buffer Size",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "Sets the SQLite cache size in KiB, or the PostgreSQL read, write and socket buffer sizes in bytes",
+        "Keywords": "database,buffer,cache,size",
+        "FieldName": "DatabaseBufferSize",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "$.DatabaseSetting.BufferSize",
+        "DefaultValue": "32768",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Database Connection Pooling",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "If enabled, the database driver pools connections. Disable when an external pool such as PgBouncer is used",
+        "Keywords": "database,pooling,connection",
+        "FieldName": "EnablePooling",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.DatabaseSetting.EnablePooling",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "No Reset on Close",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "PostgreSQL only. If enabled, pooled connections are not reset when closed. Enable when using PgBouncer",
+        "Keywords": "database,reset,close,pgbouncer,postgresql",
+        "FieldName": "NoResetOnClose",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.DatabaseSetting.NoResetOnClose",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Max Auto Prepare",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Database:database:3",
+        "Description": "PostgreSQL only. Sets how many statements are automatically prepared and kept at most",
+        "Keywords": "database,prepare,statements,postgresql",
+        "FieldName": "MaxAutoPrepare",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "$.DatabaseSetting.MaxAutoPrepare",
+        "DefaultValue": "200",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Mail Required",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "If enabled, new accounts must verify an email address",
+        "Keywords": "mail,email,required,verify",
+        "FieldName": "MailRequired",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.MailRequired",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Mail Links Use HTTPS",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "If enabled, links in emails use https",
+        "Keywords": "mail,https,links",
+        "FieldName": "MailIsHttps",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.IsHttps",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Mail Domain URL",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the domain used in links in emails",
+        "Keywords": "mail,domain,url",
+        "FieldName": "MailDomainUrl",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.DomainUrl",
+        "DefaultValue": "www.dd.on",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "SMTP Server",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the SMTP server used to send emails",
+        "Keywords": "mail,smtp,server,host",
+        "FieldName": "SmtpServer",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.SmtpServer",
+        "DefaultValue": "smtp.dd.on",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "SMTP Port",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the SMTP server port",
+        "Keywords": "mail,smtp,port",
+        "FieldName": "SmtpPort",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "65535",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.SmtpPort",
+        "DefaultValue": "587",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "SMTP User",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the SMTP user",
+        "Keywords": "mail,smtp,user",
+        "FieldName": "SmtpUser",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.SmtpUser",
+        "DefaultValue": "no-reply@dd.on",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "SMTP Password",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the SMTP password",
+        "Keywords": "mail,smtp,password",
+        "FieldName": "SmtpPassword",
+        "InputType": "password",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.SmtpPassword",
+        "DefaultValue": "p@55VV0rD",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "From Address",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the address emails are sent from",
+        "Keywords": "mail,from,address,sender",
+        "FieldName": "MailFromAddress",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.FromAddress",
+        "DefaultValue": "no-reply@dd.on",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Logo Link",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the URL of the logo image shown in emails",
+        "Keywords": "mail,logo,link,image",
+        "FieldName": "MailLogoLink",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.LogoLink",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "New Account Subject",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the subject of the new account email",
+        "Keywords": "mail,subject,new,account",
+        "FieldName": "SubjectNewAccount",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.SubjectNewAccount",
+        "DefaultValue": "DDON - Welcome to Ddon!",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Verify Email Subject",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the subject of the email verification email",
+        "Keywords": "mail,subject,verify",
+        "FieldName": "SubjectVerifyEmail",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.SubjectVerifyEmail",
+        "DefaultValue": "DDON - Verify your email address",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Password Reset Subject",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Mail:mail:4",
+        "Description": "Sets the subject of the password reset email",
+        "Keywords": "mail,subject,password,reset",
+        "FieldName": "SubjectPasswordReset",
+        "InputType": "text",
+        "ParamFieldName": "$.WebServerSetting.MailSetting.SubjectPasswordReset",
+        "DefaultValue": "DDON - Password reset request",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Server Log Level",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "Sets the game server log verbosity. 0 = default; higher values log more",
+        "Keywords": "game,log,level,verbosity",
+        "FieldName": "GameLogLevel",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogLevel",
+        "DefaultValue": "0",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Server Log Unknown Packets",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the game server logs packets it has no handler for",
+        "Keywords": "game,log,unknown,packets",
+        "FieldName": "GameLogUnknownPackets",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogUnknownPackets",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Server Log Incoming Packets",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the game server logs the headers of packets it receives",
+        "Keywords": "game,log,incoming,packets",
+        "FieldName": "GameLogIncomingPackets",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogIncomingPackets",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Server Log Incoming Packet Payload",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the game server logs the full payload of packets it receives",
+        "Keywords": "game,log,incoming,payload",
+        "FieldName": "GameLogIncomingPacketPayload",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogIncomingPacketPayload",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Server Log Incoming Packet Structure",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the game server logs the decoded fields of packets it receives",
+        "Keywords": "game,log,incoming,structure",
+        "FieldName": "GameLogIncomingPacketStructure",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogIncomingPacketStructure",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Server Log Outgoing Packets",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the game server logs the headers of packets it sends",
+        "Keywords": "game,log,outgoing,packets",
+        "FieldName": "GameLogOutgoingPackets",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogOutgoingPackets",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Server Log Outgoing Packet Payload",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the game server logs the full payload of packets it sends",
+        "Keywords": "game,log,outgoing,payload",
+        "FieldName": "GameLogOutgoingPacketPayload",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogOutgoingPacketPayload",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Server Log Outgoing Packet Structure",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the game server logs the decoded fields of packets it sends",
+        "Keywords": "game,log,outgoing,structure",
+        "FieldName": "GameLogOutgoingPacketStructure",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.LogOutgoingPacketStructure",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Server Queue Capacity Per Lane",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "Sets how many network events the game server can queue per lane before networking stalls",
+        "Keywords": "game,queue,capacity,lane",
+        "FieldName": "GameConsumerQueueCapacityPerLane",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "$.GameServerSetting.ServerSetting.ConsumerQueueCapacityPerLane",
+        "DefaultValue": "100000",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Server Log Level",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "Sets the login server log verbosity. 0 = default; higher values log more",
+        "Keywords": "login,log,level,verbosity",
+        "FieldName": "LoginLogLevel",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogLevel",
+        "DefaultValue": "0",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Server Log Unknown Packets",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the login server logs packets it has no handler for",
+        "Keywords": "login,log,unknown,packets",
+        "FieldName": "LoginLogUnknownPackets",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogUnknownPackets",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Server Log Incoming Packets",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the login server logs the headers of packets it receives",
+        "Keywords": "login,log,incoming,packets",
+        "FieldName": "LoginLogIncomingPackets",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogIncomingPackets",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Server Log Incoming Packet Payload",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the login server logs the full payload of packets it receives",
+        "Keywords": "login,log,incoming,payload",
+        "FieldName": "LoginLogIncomingPacketPayload",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogIncomingPacketPayload",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Server Log Incoming Packet Structure",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the login server logs the decoded fields of packets it receives",
+        "Keywords": "login,log,incoming,structure",
+        "FieldName": "LoginLogIncomingPacketStructure",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogIncomingPacketStructure",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Server Log Outgoing Packets",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the login server logs the headers of packets it sends",
+        "Keywords": "login,log,outgoing,packets",
+        "FieldName": "LoginLogOutgoingPackets",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogOutgoingPackets",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Server Log Outgoing Packet Payload",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the login server logs the full payload of packets it sends",
+        "Keywords": "login,log,outgoing,payload",
+        "FieldName": "LoginLogOutgoingPacketPayload",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogOutgoingPacketPayload",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Server Log Outgoing Packet Structure",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "If enabled, the login server logs the decoded fields of packets it sends",
+        "Keywords": "login,log,outgoing,structure",
+        "FieldName": "LoginLogOutgoingPacketStructure",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.LogOutgoingPacketStructure",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Server Queue Capacity Per Lane",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Logging:receipt_long:5",
+        "Description": "Sets how many network events the login server can queue per lane before networking stalls",
+        "Keywords": "login,queue,capacity,lane",
+        "FieldName": "LoginConsumerQueueCapacityPerLane",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "$.LoginServerSetting.ServerSetting.ConsumerQueueCapacityPerLane",
+        "DefaultValue": "100000",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Server Metrics",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "If enabled, the game server records metrics snapshots to files under Server/Files/www/metrics",
+        "Keywords": "game,metrics,enabled",
+        "FieldName": "GameMetricsEnabled",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.GameMetricSettings.Enabled",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Game Metrics Sampling Interval",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "Sets how often game server metrics are sampled",
+        "Keywords": "game,metrics,sampling,interval",
+        "FieldName": "GameMetricsSamplingIntervalMs",
+        "InputType": "number",
+        "MinValue": "100",
+        "ParamFieldName": "$.GameMetricSettings.SamplingIntervalMs",
+        "DefaultValue": "1000",
+        "Suffix": "ms",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Metrics Retention",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "Sets how long game server metrics are kept",
+        "Keywords": "game,metrics,retention",
+        "FieldName": "GameMetricsRetentionMin",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "$.GameMetricSettings.FileMetricsSinkRetentionMin",
+        "DefaultValue": "1440",
+        "Suffix": "minutes",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Metrics Export Interval",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "Sets how often game server metrics are written to file",
+        "Keywords": "game,metrics,export,interval",
+        "FieldName": "GameMetricsExportIntervalMs",
+        "InputType": "number",
+        "MinValue": "1000",
+        "ParamFieldName": "$.GameMetricSettings.FileMetricsExportIntervalMs",
+        "DefaultValue": "30000",
+        "Suffix": "ms",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Server Metrics",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "If enabled, the login server records metrics snapshots to files under Server/Files/www/metrics",
+        "Keywords": "login,metrics,enabled",
+        "FieldName": "LoginMetricsEnabled",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.LoginMetricSettings.Enabled",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Login Metrics Sampling Interval",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "Sets how often login server metrics are sampled",
+        "Keywords": "login,metrics,sampling,interval",
+        "FieldName": "LoginMetricsSamplingIntervalMs",
+        "InputType": "number",
+        "MinValue": "100",
+        "ParamFieldName": "$.LoginMetricSettings.SamplingIntervalMs",
+        "DefaultValue": "1000",
+        "Suffix": "ms",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Metrics Retention",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "Sets how long login server metrics are kept",
+        "Keywords": "login,metrics,retention",
+        "FieldName": "LoginMetricsRetentionMin",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "$.LoginMetricSettings.FileMetricsSinkRetentionMin",
+        "DefaultValue": "1440",
+        "Suffix": "minutes",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Login Metrics Export Interval",
+        "Category": "Dragons Dogma Online:stadia_controller",
+        "Subcategory": "Metrics:monitoring:6",
+        "Description": "Sets how often login server metrics are written to file",
+        "Keywords": "login,metrics,export,interval",
+        "FieldName": "LoginMetricsExportIntervalMs",
+        "InputType": "number",
+        "MinValue": "1000",
+        "ParamFieldName": "$.LoginMetricSettings.FileMetricsExportIntervalMs",
+        "DefaultValue": "30000",
+        "Suffix": "ms",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Release",
+        "Category": "Updates",
+        "Subcategory": "Server Updates:build:-1",
+        "Description": "Sets the [Arrowgene server release](https://github.com/sebastian-heinz/Arrowgene.DragonsDogmaOnline/releases) tag to install. Empty = latest. Update the server after changing this setting",
+        "Keywords": "server,release,version,tag",
+        "FieldName": "ServerReleaseTag",
+        "InputType": "text",
+        "ParamFieldName": "ServerReleaseTag",
+        "DefaultValue": "",
+        "Placeholder": "release-1.0.0.0-730f439b",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Dotnet Version",
+        "Category": "Updates",
+        "Subcategory": "Server Updates:build:-1",
+        "Description": "Sets the [ASP.NET Core Runtime 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) version to install. Empty = latest. Update the server after changing this setting",
+        "Keywords": "dotnet,version",
+        "FieldName": "DotnetVersion",
+        "InputType": "text",
+        "ParamFieldName": "DotnetVersion",
+        "DefaultValue": "",
+        "Placeholder": "10.0.0",
+        "EnumValues": {}
+    }
+]

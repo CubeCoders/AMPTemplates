@@ -25,7 +25,7 @@ _dune_sweep() {
   local _keep=$1 _p _c
   for _p in $(ls /proc 2>/dev/null | grep -E '^[0-9]+$'); do
     case "$_p" in 1|"$_keep") continue;; esac
-    _c=$(cat "/proc/$_p/comm" 2>/dev/null)
+    _c=$(cat "/proc/$_p/comm" 2>/dev/null) || true
     case "$_c" in AMP_Linux_x86*|tini) continue;; esac
     kill -KILL "$_p" 2>/dev/null || true
   done
@@ -70,7 +70,7 @@ shutdown_all() {
 
   # SIGTERM a service's process group. Reads only the pidfile, never /proc.
   _term() {
-    local p; p=$(cat "$RUNTIME/pids/$1.pid" 2>/dev/null)
+    local p; p=$(cat "$RUNTIME/pids/$1.pid" 2>/dev/null) || true
     case "$p" in ''|*[!0-9]*) return;; esac
     log "  SIGTERM $1 pgid $p"
     kill -TERM -- -"$p" 2>/dev/null || true

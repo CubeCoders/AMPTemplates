@@ -1,0 +1,23 @@
+[
+    {
+        "UpdateStageName": "HKMP Server Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURLfromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/Extremelyd1/HKMP/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^HKMPServer\\.zip$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Default Server Settings",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\n  \"IsPvpEnabled\": false,\n  \"IsBodyDamageEnabled\": true,\n  \"AlwaysShowMapIcons\": false,\n  \"OnlyBroadcastMapIconWithWaywardCompass\": true,\n  \"DisplayNames\": true,\n  \"TeamsEnabled\": false,\n  \"AllowSkins\": true,\n  \"AllowParries\": true,\n  \"NailDamage\": 1,\n  \"GrubberflyElegyDamage\": 1,\n  \"VengefulSpiritDamage\": 1,\n  \"ShadeSoulDamage\": 2,\n  \"DesolateDiveDamage\": 1,\n  \"DescendingDarkDamage\": 2,\n  \"HowlingWraithDamage\": 1,\n  \"AbyssShriekDamage\": 2,\n  \"GreatSlashDamage\": 2,\n  \"DashSlashDamage\": 2,\n  \"CycloneSlashDamage\": 1,\n  \"SporeShroomDamage\": 1,\n  \"SporeDungShroomDamage\": 1,\n  \"ThornOfAgonyDamage\": 1,\n  \"SharpShadowDamage\": 1\n}",
+        "UpdateSourceArgs": "{{$FullBaseDir}}serversettings.json",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    }
+]

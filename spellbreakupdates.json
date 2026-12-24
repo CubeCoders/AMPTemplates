@@ -1,0 +1,54 @@
+[
+    {
+        "UpdateStageName": "Spellbreak Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn.elefrac.com/game/server.zip",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Balance Patch Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn.elefrac.com/patch/latest.zip",
+        "UpdateSourceTarget": "{{$FullBaseDir}}g3/Content/Paks",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "UpdateSourceConditionSetting": "BalancePatch",
+        "UpdateSourceConditionValue": "true",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Remove Balance Patch",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"Remove-Item 'spellbreak/server/g3/Content/Paks/ElefracBalance_P.*' -Force -ErrorAction SilentlyContinue *> $null\"",
+        "UpdateSourceConditionSetting": "BalancePatch",
+        "UpdateSourceConditionValue": "false",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Remove Balance Patch",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"rm -f ./spellbreak/server/g3/Content/Paks/ElefracBalance_P.* >/dev/null 2>&1\"",
+        "UpdateSourceConditionSetting": "BalancePatch",
+        "UpdateSourceConditionValue": "false",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Initialise Wine",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"rm -rf \\\"{{$FullRootDir}}.wine\\\" >/dev/null 2>&1; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init\"",
+        "SkipOnFailure": false
+    }
+]

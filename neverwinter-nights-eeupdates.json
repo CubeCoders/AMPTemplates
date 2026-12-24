@@ -1,0 +1,65 @@
+[
+  {
+    "UpdateStageName": "Server Download",
+    "UpdateSourcePlatform": "Linux",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "/bin/bash",
+    "UpdateSourceArgs": "-c \"cd nwnee/server && ReleaseVersion=\\\"{{ReleaseVersion}}\\\"; [[ -z \\\"$ReleaseVersion\\\" ]] && ReleaseVersion=$(wget -qO- https://nwn.beamdog.net/downloads/ | sed -n \\\"s/^.*nwnee-dedicated-\\([0-9.-]*\\)\\.zip.*/\\1/p\\\" | sort -V | tail -1); if [[ ! \\\"$ReleaseVersion\\\" =~ ^[0-9]+([.-][0-9]+){0,2}$ ]]; then echo \\\"Invalid server version format specified\\\" && exit 1; else [[ -f nwnee.zip ]] && rm -f nwnee.zip >/dev/null 2>&1; wget -qO nwnee.zip https://nwn.beamdog.net/downloads/nwnee-dedicated-$ReleaseVersion.zip || { echo \\\"Download failed from the Beamdog website. Aborting\\\"; exit 1; }; unzip -oq nwnee.zip -d . >/dev/null 2>&1 && rm -f nwnee.zip >/dev/null 2>&1 && chmod +x bin/linux-x86/nwserver-linux && echo \\\"Server v$ReleaseVersion downloaded\\\"; fi\"",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Server Download",
+    "UpdateSourcePlatform": "Windows",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "powershell.exe",
+    "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $ReleaseVersion='{{ReleaseVersion}}'; Set-Location -Path 'nwnee/server'; if ([string]::IsNullOrWhiteSpace($ReleaseVersion)) { $html = (Invoke-WebRequest -UseBasicParsing 'https://nwn.beamdog.net/downloads/').Content; $versions = [regex]::Matches($html,'nwnee-dedicated-([0-9.\\-]+)\\.zip') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique; $ReleaseVersion = $versions | Sort-Object { $parts = ($_ -split '[^0-9]+' | Where-Object { $_ }); $p0 = if($parts.Count -gt 0){[int]$parts[0]}else{0}; $p1 = if($parts.Count -gt 1){[int]$parts[1]}else{0}; $p2 = if($parts.Count -gt 2){[int]$parts[2]}else{0}; $p3 = if($parts.Count -gt 3){[int]$parts[3]}else{0}; '{0:D5}.{1:D5}.{2:D5}.{3:D5}' -f $p0,$p1,$p2,$p3 } | Select-Object -Last 1; }; if ($ReleaseVersion -notmatch '^\\d+([.-]\\d+){0,2}$') { Write-Output 'Invalid server version format specified'; exit 1; }; if (Test-Path 'nwnee.zip') { Remove-Item 'nwnee.zip' -Force -ErrorAction SilentlyContinue *> $null }; try { Invoke-WebRequest -UseBasicParsing \\\"https://nwn.beamdog.net/downloads/nwnee-dedicated-$ReleaseVersion.zip\\\" -OutFile 'nwnee.zip' -ErrorAction Stop } catch { Write-Output 'Download failed from the Beamdog website. Aborting'; exit 1; }; Expand-Archive -Path 'nwnee.zip' -DestinationPath '.' -Force *> $null; if (Test-Path 'nwnee.zip') { Remove-Item 'nwnee.zip' -Force -ErrorAction SilentlyContinue *> $null }; Write-Output \\\"Server v$ReleaseVersion downloaded\\\"\"",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Modules Directory Creation",
+    "UpdateSourcePlatform": "All",
+    "UpdateSource": "CreateDirectory",
+    "UpdateSourceArgs": "{{$FullBaseDir}}user/modules",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Game Files Download",
+    "UpdateSourcePlatform": "All",
+    "UpdateSource": "SteamCMD",
+    "UpdateSourceData": "704450",
+    "UpdateSourceArgs": "704450",
+    "UpdateSourceConditionSetting": "DownloadGameFiles",
+    "UpdateSourceConditionValue": "true",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Game Data Copy",
+    "UpdateSourcePlatform": "Linux",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "/bin/bash",
+    "UpdateSourceArgs": "-c \"\\cp -rf ./nwnee/704450/data/. ./nwnee/server/data >/dev/null 2>&1\"",
+    "UpdateSourceConditionSetting": "DownloadGameFiles",
+    "UpdateSourceConditionValue": "true",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Game Data Copy",
+    "UpdateSourcePlatform": "Windows",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "powershell.exe",
+    "UpdateSourceArgs": "-NoProfile -Command \"Copy-Item -Path './nwnee/704450/data/*' -Destination './nwnee/server/data' -Recurse -Force -ErrorAction SilentlyContinue | Out-Null\"",
+    "UpdateSourceConditionSetting": "DownloadGameFiles",
+    "UpdateSourceConditionValue": "true",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Settings Template Download",
+    "UpdateSourcePlatform": "All",
+    "UpdateSource": "FetchURL",
+    "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/neverwinter-nights-eesettings.tml",
+    "UpdateSourceArgs": "AMP_settings.tml",
+    "UpdateSourceTarget": "{{$FullRootDir}}",
+    "OverwriteExistingFiles": true,
+    "SkipOnFailure": false
+  }
+]

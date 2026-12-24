@@ -1,0 +1,372 @@
+[
+    {
+        "DisplayName": "RCON Password",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "$RemoteAdminPassword",
+        "InputType": "text",
+        "Hidden": true,
+        "ParamFieldName": "rcon_password",
+        "ExcludeFromImport": true,
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Log File Mode",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "",
+        "FieldName": "logfile",
+        "InputType": "text",
+        "Hidden": true,
+        "ParamFieldName": "logfile",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "2",
+        "ExcludeFromImport": true,
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Mode",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the game mode and the config file the server loads from 'UnrankedServer/zone/': 'server.cfg' for Multiplayer, 'server_zm.cfg' for Zombies, 'server_cp.cfg' for Campaign. Map rotation and the Multiplayer game type are edited in that file. The Unranked Server only ships Multiplayer maps: Zombies and Campaign need extra zone files copied from the full game, [listed here](https://github.com/Dss0/t7-server-config#additional-steps-required-for-hosting-zombies-dedicated-servers)",
+        "Keywords": "game,mode,gamemode,zombies,multiplayer,campaign,exec",
+        "FieldName": "GameMode",
+        "InputType": "enum",
+        "ParamFieldName": "GameMode",
+        "DefaultValue": "+exec server.cfg",
+        "EnumValues": {
+            "+exec server.cfg": "Multiplayer",
+            "+exec server_zm.cfg": "Zombies",
+            "+exec server_cp.cfg": "Campaign"
+        }
+    },
+    {
+        "DisplayName": "Server Name",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the server name as it appears on the server list. Supports colour codes (^1 to ^9, ^0)",
+        "Keywords": "server,name,hostname,live_steam_server_name",
+        "FieldName": "live_steam_server_name",
+        "InputType": "text",
+        "ParamFieldName": "live_steam_server_name",
+        "DefaultValue": "AMP Powered BOIII Server",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Description",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the server description as it appears on the server list",
+        "Keywords": "server,description,live_steam_server_description",
+        "FieldName": "live_steam_server_description",
+        "InputType": "text",
+        "ParamFieldName": "live_steam_server_description",
+        "DefaultValue": "Hosted with AMP",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Password",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the password required to join the server. Empty = no password",
+        "Keywords": "server,password,g_password",
+        "FieldName": "g_password",
+        "InputType": "password",
+        "ParamFieldName": "g_password",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Player Limit",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the maximum number of players allowed on the server at one time. Applies to all three game mode config files: up to 18 for Multiplayer, set 4 or fewer for Zombies and Campaign",
+        "Keywords": "max,players,limit,com_maxclients",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "18",
+        "ParamFieldName": "com_maxclients",
+        "DefaultValue": "18",
+        "Placeholder": "18",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Private Slots",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the number of player slots reserved for private clients",
+        "Keywords": "private,clients,slots,reserved,sv_privateClients",
+        "FieldName": "sv_privateClients",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "18",
+        "ParamFieldName": "sv_privateClients",
+        "DefaultValue": "0",
+        "Placeholder": "0",
+        "Suffix": "slots",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Minimum Players To Start",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the number of players needed before a Zombies or Campaign match starts",
+        "Keywords": "lobby,minimum,players,start,lobby_min_players",
+        "FieldName": "lobby_min_players",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "4",
+        "ParamFieldName": "lobby_min_players",
+        "DefaultValue": "1",
+        "Placeholder": "1",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Mod",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the mod the server loads, by its Steam Workshop ID (folder name in 'UnrankedServer/mods'). Empty = no mod",
+        "Keywords": "mod,workshop,fs_game",
+        "FieldName": "fs_game",
+        "InputType": "text",
+        "ParamFieldName": "fs_game",
+        "IncludeInCommandLine": true,
+        "SkipIfEmpty": true,
+        "DefaultValue": "",
+        "Placeholder": "2833912385",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Skip Lobby",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "If enabled, the server loads the map straight away instead of waiting in the lobby. Disable to use playlists (currently needed for custom maps)",
+        "Keywords": "skip,lobby,sv_skip_lobby",
+        "FieldName": "sv_skip_lobby",
+        "InputType": "checkbox",
+        "ParamFieldName": "sv_skip_lobby",
+        "DefaultValue": "1",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "LAN Only",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Connection:lan:2",
+        "Description": "If enabled, the server is not listed on the public server list and only accepts LAN players",
+        "Keywords": "lan,only,public,list,sv_lanonly",
+        "FieldName": "sv_lanonly",
+        "InputType": "checkbox",
+        "ParamFieldName": "sv_lanonly",
+        "DefaultValue": "0",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "Connection Timeout",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Connection:lan:2",
+        "Description": "Sets how long a client can stop responding before it is disconnected",
+        "Keywords": "timeout,sv_timeout",
+        "FieldName": "sv_timeout",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "sv_timeout",
+        "DefaultValue": "30",
+        "Placeholder": "30",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Reconnect Limit",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Connection:lan:2",
+        "Description": "Sets how many times a client can try to reconnect",
+        "Keywords": "reconnect,limit,sv_reconnectlimit",
+        "FieldName": "sv_reconnectlimit",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "sv_reconnectlimit",
+        "DefaultValue": "3",
+        "Placeholder": "3",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Pure Server",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Connection:lan:2",
+        "Description": "If enabled, the server verifies clients' game files",
+        "Keywords": "pure,verify,files,sv_pure",
+        "FieldName": "sv_pure",
+        "InputType": "checkbox",
+        "ParamFieldName": "sv_pure",
+        "DefaultValue": "0",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "Chat Flood Protection",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Connection:lan:2",
+        "Description": "If enabled, players are stopped from spamming chat",
+        "Keywords": "flood,spam,chat,protection,sv_floodProtect",
+        "FieldName": "sv_floodProtect",
+        "InputType": "checkbox",
+        "ParamFieldName": "sv_floodProtect",
+        "DefaultValue": "1",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "Team Balance",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:3",
+        "Description": "If enabled, teams are auto-balanced (Multiplayer)",
+        "Keywords": "team,balance,auto,scr_teambalance",
+        "FieldName": "scr_teambalance",
+        "InputType": "checkbox",
+        "ParamFieldName": "scr_teambalance",
+        "DefaultValue": "1",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "Third Person",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:3",
+        "Description": "If enabled, players use a third-person camera",
+        "Keywords": "third,person,camera,cg_thirdPerson",
+        "FieldName": "cg_thirdPerson",
+        "InputType": "checkbox",
+        "ParamFieldName": "cg_thirdPerson",
+        "DefaultValue": "0",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "Dead Chat Visible",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:3",
+        "Description": "If enabled, dead players' chat messages can be seen by everyone",
+        "Keywords": "dead,chat,g_deadChat",
+        "FieldName": "g_deadChat",
+        "InputType": "checkbox",
+        "ParamFieldName": "g_deadChat",
+        "DefaultValue": "0",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "First Gobblegum Free",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:3",
+        "Description": "If enabled, the first Gobblegum costs nothing instead of 500 points (Zombies)",
+        "Keywords": "gobblegum,gum,free,scr_firstGumFree",
+        "FieldName": "scr_firstGumFree",
+        "InputType": "checkbox",
+        "ParamFieldName": "scr_firstGumFree",
+        "DefaultValue": "1",
+        "EnumValues": {
+            "False": "0",
+            "True": "1"
+        }
+    },
+    {
+        "DisplayName": "Allied Bots",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Sets the number of bots on the friendly team (Multiplayer)",
+        "Keywords": "bots,allies,friendly,bot_maxallies",
+        "FieldName": "bot_maxallies",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "18",
+        "ParamFieldName": "bot_maxallies",
+        "DefaultValue": "0",
+        "Placeholder": "0",
+        "Suffix": "bots",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Axis Bots",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Sets the number of bots on the enemy team (Multiplayer)",
+        "Keywords": "bots,axis,enemy,bot_maxAxis",
+        "FieldName": "bot_maxAxis",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "18",
+        "ParamFieldName": "bot_maxAxis",
+        "DefaultValue": "0",
+        "Placeholder": "0",
+        "Suffix": "bots",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Free-For-All Bots",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Sets the number of bots in free-for-all modes (Multiplayer)",
+        "Keywords": "bots,free,for,all,ffa,bot_maxFree",
+        "FieldName": "bot_maxFree",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "18",
+        "ParamFieldName": "bot_maxFree",
+        "DefaultValue": "0",
+        "Placeholder": "0",
+        "Suffix": "bots",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Bot Difficulty",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Sets the skill level of bots",
+        "Keywords": "bots,difficulty,skill,bot_difficulty",
+        "FieldName": "bot_difficulty",
+        "InputType": "enum",
+        "ParamFieldName": "bot_difficulty",
+        "DefaultValue": "1",
+        "EnumValues": {
+            "0": "Easy",
+            "1": "Normal",
+            "2": "Hard",
+            "3": "Veteran"
+        }
+    },
+    {
+        "DisplayName": "Additional Command Line Parameters",
+        "Category": "Call of Duty Black Ops III:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Specifies additional command line parameters that are not otherwise set by AMP, e.g. +set dvar_name \"value\". Values also set in the game mode config file are overridden by that file, so change those in the file instead. ONE LINE ONLY! Use with care",
+        "Keywords": "custom,server,arguments,variables,cvars,dvars,parameters",
+        "FieldName": "CustomArgs",
+        "InputType": "Textarea",
+        "ParamFieldName": "CustomArgs",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    }
+]
