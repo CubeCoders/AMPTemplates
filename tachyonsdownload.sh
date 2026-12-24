@@ -23,9 +23,11 @@ dlpage=$(wget -q --keep-session-cookies --load-cookies "$cookies" --save-cookies
 [[ -n "$dlpage" ]] || fail "itch.io did not return a download page"
 wget -q --keep-session-cookies --load-cookies "$cookies" --save-cookies "$cookies" -O "$work/downloads.html" "$dlpage" || fail "could not open the download page"
 
-upload=$(grep -o 'data-upload_id="[0-9]*"[^<]*</a><div class="info_column"><div class="upload_name"><strong title="Tachyons [^"]*\.zip"' "$work/downloads.html" | head -n1)
+# One line per upload, so the id and file name come from the same upload
+# whatever order itch.io writes the tag attributes in.
+upload=$(sed 's/data-upload_id=/\ndata-upload_id=/g' "$work/downloads.html" | grep '^data-upload_id="[0-9]*"' | grep -m1 'title="Tachyons [^"]*\.zip"')
 uploadid=$(sed -n 's/^data-upload_id="\([0-9]*\)".*/\1/p' <<< "$upload")
-version=$(sed -n 's/.*<strong title="\([^"]*\)"$/\1/p' <<< "$upload")
+version=$(grep -o 'title="Tachyons [^"]*\.zip"' <<< "$upload" | head -n1 | sed 's/^title="//; s/"$//')
 [[ -n "$uploadid" && -n "$version" ]] || fail "could not find the Tachyons zip on the itch.io download page"
 
 if [[ -f TachyonsServer.jar && -f tachyons_version.txt && "$(tr -d '\r\n' < tachyons_version.txt)" == "$version" ]]; then
