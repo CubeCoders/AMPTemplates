@@ -4,7 +4,17 @@
         "Port": 7777,
         "Ref": "ServerPort",
         "Name": "Server Port",
-        "Description": "Port for main game traffic"
+        "Description": "Port for main game traffic",
+        "ChildPorts": [
+            {
+                "Protocol": "UDP",
+                "Port": 7778,
+                "Ref": "ServerInfoPort",
+                "Offset": 1,
+                "Name": "Server Info Port",
+                "Description": "Port the server list queries for server name, player count and map (always the server port + 1)"
+            }
+        ]
     },
     {
         "Protocol": "Both",
