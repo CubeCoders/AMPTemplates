@@ -104,6 +104,968 @@
         "EnumValues": {}
     },
     {
+        "DisplayName": "Hit Detection Mode",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "How projectile weapon hits are registered",
+        "Keywords": "hit,detection,network,weapons",
+        "FieldName": "NetHitDetectMode",
+        "InputType": "enum",
+        "ParamFieldName": "NetHitDetectMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "ServerAuthoritative",
+        "EnumValues": {
+            "ServerAuthoritative": "Server Authoritative",
+            "ReceiverTrusted": "Receiver Trusted",
+            "SenderTrusted": "Sender Trusted"
+        }
+    },
+    {
+        "DisplayName": "Default Gamemode",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Gamemode the server uses by default. The game falls back to Race when it cannot use the chosen gamemode at startup; players can still vote for other gamemodes",
+        "Keywords": "gamemode,mode",
+        "FieldName": "Gamemode",
+        "InputType": "enum",
+        "ParamFieldName": "Gamemode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Race",
+        "EnumValues": {
+            "Race": "Race",
+            "Online Team Race": "Team Race",
+            "Knockout": "Knockout",
+            "Eliminator": "Eliminator",
+            "Rush Hour": "Rush Hour",
+            "Upsurge": "Upsurge"
+        }
+    },
+    {
+        "DisplayName": "Results Screen Time",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Lobby:groups:2",
+        "Description": "How long result screens are shown",
+        "Keywords": "results,screen,time,lobby",
+        "FieldName": "LobbyResultsScreenTime",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyResultsScreenTime",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "10",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Race Finished Countdown",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Lobby:groups:2",
+        "Description": "How long the server waits before forcing the race to finish once the first player is done",
+        "Keywords": "race,finish,countdown,lobby",
+        "FieldName": "LobbyRaceFinishedCountdownTime",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyRaceFinishedCountdownTime",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "30",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Lobby Countdown",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Lobby:groups:2",
+        "Description": "Wait time between races. A negative number disables the countdown, so players need to votestart to begin the race",
+        "Keywords": "lobby,countdown,time",
+        "FieldName": "LobbyCountdownTime",
+        "InputType": "number",
+        "ParamFieldName": "LobbyCountdownTime",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "60",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Lobby Report Rate",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Lobby:groups:2",
+        "Description": "How often event progress is reported to players in the lobby. A negative number disables reporting",
+        "Keywords": "lobby,report,rate",
+        "FieldName": "LobbyReportRate",
+        "InputType": "number",
+        "ParamFieldName": "LobbyReportRate",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "5",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Allow Shield Bar",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Lobby:groups:2",
+        "Description": "Lets clients show the contender shield bar HUD",
+        "Keywords": "shield,bar,hud",
+        "FieldName": "LobbyAllowShieldBar",
+        "InputType": "checkbox",
+        "ParamFieldName": "LobbyAllowShieldBar",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Pause Autopilot",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Lobby:groups:2",
+        "Description": "Turns on the autopilot when a player pauses the game",
+        "Keywords": "pause,autopilot",
+        "FieldName": "LobbyPauseAutopilot",
+        "InputType": "checkbox",
+        "ParamFieldName": "LobbyPauseAutopilot",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Vote Time",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "How long votes run for",
+        "Keywords": "vote,time",
+        "FieldName": "LobbyVoteTime",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "LobbyVoteTime",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "20",
+        "Suffix": "seconds",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Vote Kick Percentage",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "Percentage of players that must vote to kick a player. Set above 100 to disable this vote",
+        "Keywords": "vote,kick,percent",
+        "FieldName": "LobbyVoteKickPercent",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyVoteKickPercent",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "50",
+        "Suffix": "%",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Vote Skip Percentage",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "Percentage of players that must vote to skip the current track. Set above 100 to disable this vote",
+        "Keywords": "vote,skip,percent",
+        "FieldName": "LobbyVoteSkipPercent",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyVoteSkipPercent",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "50",
+        "Suffix": "%",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Vote Track Percentage",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "Percentage of players that must vote to change the track. Set above 100 to disable this vote",
+        "Keywords": "vote,track,percent",
+        "FieldName": "LobbyVoteTrackPercent",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyVoteTrackPercent",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "50",
+        "Suffix": "%",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Vote Gamemode Percentage",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "Percentage of players that must vote to change the gamemode. Set above 100 to disable this vote",
+        "Keywords": "vote,gamemode,percent",
+        "FieldName": "LobbyVoteGamemodePercent",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyVoteGamemodePercent",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "50",
+        "Suffix": "%",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Vote Start Percentage",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "Percentage of players that must vote to start the game. Set above 100 to disable this vote",
+        "Keywords": "vote,start,percent",
+        "FieldName": "LobbyVoteStartPercent",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyVoteStartPercent",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "50",
+        "Suffix": "%",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Vote End Percentage",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "Percentage of players that must vote to end the current race. Set above 100 to disable this vote",
+        "Keywords": "vote,end,percent",
+        "FieldName": "LobbyVoteEndPercent",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "LobbyVoteEndPercent",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "50",
+        "Suffix": "%",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Lock Track Votes To Roster",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Votes:how_to_vote:3",
+        "Description": "Only allows track votes for tracks in the server's track list",
+        "Keywords": "vote,track,lock,roster",
+        "FieldName": "LobbyLockVoteTrack",
+        "InputType": "checkbox",
+        "ParamFieldName": "LobbyLockVoteTrack",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Bots Enabled",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Fills empty grid slots with bots",
+        "Keywords": "bots,ai,enabled",
+        "FieldName": "LobbyBotsEnabled",
+        "InputType": "checkbox",
+        "ParamFieldName": "LobbyBotsEnabled",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Bot Difficulty",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Difficulty of the bots",
+        "Keywords": "bots,ai,difficulty",
+        "FieldName": "LobbyBotsDifficulty",
+        "InputType": "enum",
+        "ParamFieldName": "LobbyBotsDifficulty",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "novice",
+        "EnumValues": {
+            "novice": "Novice",
+            "experienced": "Experienced",
+            "expert": "Expert",
+            "elite": "Elite",
+            "hardcore": "Hardcore"
+        }
+    },
+    {
+        "DisplayName": "Bot Count",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Number of bots",
+        "Keywords": "bots,ai,count",
+        "FieldName": "LobbyBotsCount",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "15",
+        "ParamFieldName": "LobbyBotsCount",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "15",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Bot Roster",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Ship whose roster the bots use. Case sensitive; invalid names fall back to gtek. The in-game content explorer (F9) lists valid ships",
+        "Keywords": "bots,ai,roster,ship",
+        "FieldName": "LobbyBotRoster",
+        "InputType": "text",
+        "ParamFieldName": "LobbyBotRoster",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "gtek",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Bot Roster From Players",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Bases the bot roster on the ships of connected players instead of the Bot Roster setting",
+        "Keywords": "bots,ai,roster,peers",
+        "FieldName": "LobbyBotRosterPeers",
+        "InputType": "checkbox",
+        "ParamFieldName": "LobbyBotRosterPeers",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Mingle Bot Roster",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Picks bot ships at random from the categories players are using. Needs Bot Roster From Players",
+        "Keywords": "bots,ai,roster,mingle",
+        "FieldName": "LobbyMingleBotRoster",
+        "InputType": "checkbox",
+        "ParamFieldName": "LobbyMingleBotRoster",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Bot Speed Multiplier",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Speed multiplier for bots",
+        "Keywords": "bots,ai,speed,multiplier",
+        "FieldName": "AiSpeedMultiplier",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "AiSpeedMultiplier",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Bot Names File",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Bots:smart_toy:4",
+        "Description": "Path to a plain text file with one bot name per line, absolute or relative to the game folder. Leave blank for the default names",
+        "Keywords": "bots,ai,names,file",
+        "FieldName": "BotNamesFile",
+        "InputType": "text",
+        "ParamFieldName": "BotNamesFile",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Physics Model",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Ship physics model",
+        "Keywords": "physics,model",
+        "FieldName": "PhysicsModel",
+        "InputType": "enum",
+        "ParamFieldName": "PhysicsModel",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Classic",
+        "EnumValues": {
+            "Classic": "Classic",
+            "Modern": "Modern",
+            "Floorhugger": "Floorhugger"
+        }
+    },
+    {
+        "DisplayName": "Boost Mechanic",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Boost mechanic",
+        "Keywords": "boost,mechanic",
+        "FieldName": "BoostMechanic",
+        "InputType": "enum",
+        "ParamFieldName": "BoostMechanic",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Afterburner",
+        "EnumValues": {
+            "None": "None",
+            "Afterburner": "Afterburner",
+            "Turbo": "Turbo",
+            "Mixed": "Mixed"
+        }
+    },
+    {
+        "DisplayName": "Recovery Mechanic",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Shield recovery mechanic",
+        "Keywords": "recovery,mechanic,pitlane",
+        "FieldName": "RecoveryMechanic",
+        "InputType": "enum",
+        "ParamFieldName": "RecoveryMechanic",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Pitlane",
+        "EnumValues": {
+            "None": "None",
+            "Pitlane": "Pitlane",
+            "Absorb": "Absorb",
+            "Mixed": "Mixed"
+        }
+    },
+    {
+        "DisplayName": "Speed Class",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Speed class",
+        "Keywords": "speed,class",
+        "FieldName": "SpeedClass",
+        "InputType": "enum",
+        "ParamFieldName": "SpeedClass",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Toxic",
+        "EnumValues": {
+            "Toxic": "Toxic",
+            "Apex": "Apex",
+            "Halberd": "Halberd",
+            "Spectre": "Spectre",
+            "Zen": "Zen"
+        }
+    },
+    {
+        "DisplayName": "Hyper Speed",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Ships fly at 1.3x top speed",
+        "Keywords": "hyper,speed",
+        "FieldName": "HyperSpeed",
+        "InputType": "checkbox",
+        "ParamFieldName": "HyperSpeed",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Drag Mode",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Turns on drag mode physics",
+        "Keywords": "drag,mode",
+        "FieldName": "DragMode",
+        "InputType": "checkbox",
+        "ParamFieldName": "DragMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Speed Multiplier",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Speed multiplier for all ships",
+        "Keywords": "speed,multiplier",
+        "FieldName": "SpeedMultiplier",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "SpeedMultiplier",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Glide Mode",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Turns on the glide mode physics cheat",
+        "Keywords": "glide,cheat",
+        "FieldName": "GlideMode",
+        "InputType": "checkbox",
+        "ParamFieldName": "GlideMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Ballistic64",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Turns on the Ballistic64 physics cheat",
+        "Keywords": "ballistic64,cheat",
+        "FieldName": "Ballistic64",
+        "InputType": "checkbox",
+        "ParamFieldName": "Ballistic64",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Extra Laps",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Number of laps added to the speed class",
+        "Keywords": "laps,extra",
+        "FieldName": "ExtraLaps",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "ExtraLaps",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Mirror Mode",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Mirrors the tracks",
+        "Keywords": "mirror,mode",
+        "FieldName": "MirrorMode",
+        "InputType": "checkbox",
+        "ParamFieldName": "MirrorMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Virtual Mode",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Turns on the virtual environment",
+        "Keywords": "virtual,mode",
+        "FieldName": "VirtualMode",
+        "InputType": "checkbox",
+        "ParamFieldName": "VirtualMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Speed Pads",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Turns on speed pads",
+        "Keywords": "speed,pads",
+        "FieldName": "Speedpads",
+        "InputType": "checkbox",
+        "ParamFieldName": "Speedpads",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Ship Collisions",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Ships collide with each other. Not recommended",
+        "Keywords": "ship,collisions",
+        "FieldName": "ShipCollisions",
+        "InputType": "checkbox",
+        "ParamFieldName": "ShipCollisions",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Respawns",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Destroyed ships respawn",
+        "Keywords": "respawn",
+        "FieldName": "Respawns",
+        "InputType": "checkbox",
+        "ParamFieldName": "Respawns",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Instant Track Recovery",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Recovers ships to the track instantly instead of using the rescue droid",
+        "Keywords": "track,recovery,instant",
+        "FieldName": "InstantTrackRecovery",
+        "InputType": "checkbox",
+        "ParamFieldName": "InstantTrackRecovery",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Barrel Rolls",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Turns on barrel rolls in 2159",
+        "Keywords": "barrel,rolls",
+        "FieldName": "BarrelRolls",
+        "InputType": "checkbox",
+        "ParamFieldName": "BarrelRolls",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Sideshifts",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Turns on side shifts in 2159",
+        "Keywords": "sideshifts,side,shift",
+        "FieldName": "Sideshifts",
+        "InputType": "checkbox",
+        "ParamFieldName": "Sideshifts",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Eliminator Target Score",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Score needed to win in Eliminator",
+        "Keywords": "eliminator,score,target",
+        "FieldName": "EliminatorTargetScore",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "EliminatorTargetScore",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "550",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Upsurge Target Zone",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Race:sports_score:5",
+        "Description": "Zone needed to win in Upsurge",
+        "Keywords": "upsurge,zone,target",
+        "FieldName": "UpsurgeTargetZone",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "UpsurgeTargetZone",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "40",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Weapons",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Weapons and Damage:bolt:6",
+        "Description": "Turns on weapons",
+        "Keywords": "weapons",
+        "FieldName": "Weapons",
+        "InputType": "checkbox",
+        "ParamFieldName": "Weapons",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Force Weapons",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Weapons and Damage:bolt:6",
+        "Description": "Gives weapons to all ships",
+        "Keywords": "weapons,force",
+        "FieldName": "ForceWeapons",
+        "InputType": "checkbox",
+        "ParamFieldName": "ForceWeapons",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Weapon Blacklist",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Weapons and Damage:bolt:6",
+        "Description": "Comma-separated list of weapon names to disable",
+        "Keywords": "weapons,blacklist",
+        "FieldName": "WeaponBlacklists",
+        "InputType": "text",
+        "ParamFieldName": "WeaponBlacklists",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Weapon Pad Cooldown Multiplier",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Weapons and Damage:bolt:6",
+        "Description": "Multiplier for the weapon pad cooldown",
+        "Keywords": "weapons,pad,cooldown",
+        "FieldName": "WeaponPadTime",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "WeaponPadTime",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Damage Mode",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Weapons and Damage:bolt:6",
+        "Description": "Damage mode",
+        "Keywords": "damage,mode",
+        "FieldName": "DamageMode",
+        "InputType": "enum",
+        "ParamFieldName": "DamageMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "normal",
+        "EnumValues": {
+            "none": "None",
+            "normal": "Normal",
+            "double": "Double"
+        }
+    },
+    {
+        "DisplayName": "Weapon Damage Multiplier",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Weapons and Damage:bolt:6",
+        "Description": "Multiplier for damage dealt by weapons",
+        "Keywords": "weapons,damage,multiplier",
+        "FieldName": "WeaponDamageMultiplier",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "WeaponDamageMultiplier",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Collision Damage Multiplier",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Weapons and Damage:bolt:6",
+        "Description": "Multiplier for damage dealt by wall collisions",
+        "Keywords": "collision,damage,multiplier",
+        "FieldName": "CollisionDamageMultiplier",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "CollisionDamageMultiplier",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Standard Ships",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Allows standard ships in the selection roster",
+        "Keywords": "ships,standard,roster",
+        "FieldName": "StandardShips",
+        "InputType": "checkbox",
+        "ParamFieldName": "StandardShips",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Prototype Ships",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Allows prototype ships in the selection roster",
+        "Keywords": "ships,prototype,roster",
+        "FieldName": "PrototypeShips",
+        "InputType": "checkbox",
+        "ParamFieldName": "PrototypeShips",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "High-end Ships",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Allows high-end ships in the selection roster",
+        "Keywords": "ships,highend,roster",
+        "FieldName": "HighendShips",
+        "InputType": "checkbox",
+        "ParamFieldName": "HighendShips",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Custom Ships",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Allows custom ships in the selection roster",
+        "Keywords": "ships,custom,roster",
+        "FieldName": "CustomShips",
+        "InputType": "checkbox",
+        "ParamFieldName": "CustomShips",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Tracks",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Comma-separated list of tracks for the server roster, for example \"Cassandra\", \"Zephyr Ridge\". Names are case sensitive. Leave blank to use all tracks",
+        "Keywords": "tracks,roster",
+        "FieldName": "Tracks",
+        "InputType": "text",
+        "ParamFieldName": "Tracks",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Random Tracks",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Picks tracks at random. Turn off to play the track list in order",
+        "Keywords": "tracks,random",
+        "FieldName": "RandomTracks",
+        "InputType": "checkbox",
+        "ParamFieldName": "RandomTracks",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Lua Modules",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Comma-separated list of Lua script paths to load, absolute or relative to the game folder, for example \"SvrScripts/RandomLobby.lua\"",
+        "Keywords": "lua,modules,scripts",
+        "FieldName": "LuaModules",
+        "InputType": "text",
+        "ParamFieldName": "LuaModules",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Allow Lua Lobby Config",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Lets Lua scripts change lobby settings",
+        "Keywords": "lua,lobby,config",
+        "FieldName": "AllowLuaLobbyConfig",
+        "InputType": "checkbox",
+        "ParamFieldName": "AllowLuaLobbyConfig",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Code Mods",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Comma-separated list of code mod folder names to load. Case sensitive",
+        "Keywords": "codemods,mods",
+        "FieldName": "Codemods",
+        "InputType": "text",
+        "ParamFieldName": "Codemods",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Allow Code Mods",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "Allows code mods on the server. Always off on Steam servers",
+        "Keywords": "codemods,mods,allow",
+        "FieldName": "AllowCodemods",
+        "InputType": "checkbox",
+        "ParamFieldName": "AllowCodemods",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Code Mod Policy",
+        "Category": "BallisticNG:stadia_controller",
+        "Subcategory": "Content and Mods:extension:7",
+        "Description": "How the server handles client code mods",
+        "Keywords": "codemods,mods,policy",
+        "FieldName": "CodeModPolicy",
+        "InputType": "enum",
+        "ParamFieldName": "CodeModPolicy",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "AllowMatching",
+        "EnumValues": {
+            "AllowMatching": "Allow Matching",
+            "MustMatch": "Must Match",
+            "AllowAll": "Allow All"
+        }
+    },
+    {
         "DisplayName": "Server Branch",
         "Category": "Updates",
         "Subcategory": "Steam Downloads:download",
