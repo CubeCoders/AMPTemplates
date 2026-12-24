@@ -1,6 +1,6 @@
 Meta.DisplayName=BattleBit Remastered
 Meta.Description=BattleBit Remastered Dedicated Server
-Meta.OS=Windows
+Meta.OS=Windows, Linux
 Meta.AarchSupport=NotSupported
 Meta.Arch=x86_64
 Meta.Author=Greelan
@@ -11,10 +11,10 @@ Meta.ConfigManifest=battlebit-remasteredconfig.json
 Meta.MetaConfigManifest=battlebit-remasteredmetaconfig.json
 Meta.ConfigRoot=battlebit-remastered.kvp
 Meta.MinAMPVersion=2.6.0.4
-Meta.SpecificDockerImage=cubecoders/ampbase:wine-stable
+Meta.SpecificDockerImage=cubecoders/ampbase:wine-staging
 Meta.DockerRequired=False
-Meta.ContainerPolicy=NotSupported
-Meta.ContainerPolicyReason=Windows only. Under Wine (Linux, or a container on Windows) the server hosts, but its console output stops after the engine loads, so AMP cannot detect when it is ready or read its console.
+Meta.ContainerPolicy=SupportedOnWindows, RecommendedOnLinux
+Meta.ContainerPolicyReason=The server is Windows-only and runs under Wine (staging) and Xvfb on Linux. Using a container avoids the need for you to install these dependencies on the host.
 Meta.ExtraSetupStepsURI=
 Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=[]
@@ -32,7 +32,7 @@ App.SteamWorkshopDownloadLocation=
 App.ExecutableWin=671860\BattleBit.exe
 App.ExecutableLinux=/usr/bin/xvfb-run
 App.WorkingDir=671860
-App.LinuxCommandLineArgs=-a wine "./BattleBit.exe"
+App.LinuxCommandLineArgs=-a /bin/bash -c "s=$(date +%s); (until f=$(ls -t log_*.txt 2>/dev/null | head -n 1); [[ -n $f && $(stat -c %Y \"$f\") -ge $s ]] || ! kill -0 $$ 2>/dev/null; do sleep 1; done; [[ -n $f ]] && exec tail -n +1 -F --pid=$$ \"$f\") & exec wine ./BattleBit.exe \"$@\"" amp-launch -logFile -
 App.WindowsCommandLineArgs=
 App.CommandLineArgs={{$PlatformArgs}} -batchmode -nographics "-Port={{$GamePort}}" "-LocalIP={{$ApplicationIPBinding}}" {{$FormattedArgs}} {{CustomArgs}}
 App.UseLinuxIOREDIR=False
