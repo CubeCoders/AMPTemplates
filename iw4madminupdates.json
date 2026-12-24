@@ -1,0 +1,111 @@
+[
+    {
+        "UpdateStageName": "IW4MAdmin Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURLFromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/RaidMax/IW4M-Admin/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^IW4MAdmin-.*\\.zip$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "ServerVersion",
+        "UpdateSourceConditionValue": "latest"
+    },
+    {
+        "UpdateStageName": "IW4MAdmin Pre-release Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"V=\\\"{{ServerPrereleaseVersion}}\\\"; V=\\\"${V// /}\\\"; V=\\\"${V#IW4MAdmin-}\\\"; V=\\\"${V%.zip}\\\"; V=\\\"${V%-prerelease}\\\"; Api=https://api.github.com/repos/RaidMax/IW4M-Admin/releases; if [[ -z \\\"$V\\\" ]]; then Tag=$(wget -qO- \\\"$Api?per_page=100\\\" | jq -r '[.[] | select(.tag_name | endswith(\\\"-prerelease\\\"))][0].tag_name // empty'); [[ -z \\\"$Tag\\\" ]] && { echo \\\"Could not find an IW4MAdmin pre-release on GitHub\\\"; exit 1; }; else Tag=\\\"$V-prerelease\\\"; fi; Url=$(wget -qO- \\\"$Api/tags/$Tag\\\" | jq -r '[.assets[] | select(.name | test(\\\"^IW4MAdmin-.*\\\\.zip$\\\")) | .browser_download_url][0] // empty'); if [[ -z \\\"$Url\\\" ]]; then echo \\\"IW4MAdmin pre-release $Tag was not found on GitHub. Check Server Pre-release Version\\\"; exit 1; fi; rm -f iw4madmin-prerelease.zip; wget -qO iw4madmin-prerelease.zip \\\"$Url\\\" || { echo \\\"Download failed from $Url\\\"; exit 1; }; echo \\\"IW4MAdmin pre-release $Tag downloaded\\\"\"",
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "ServerVersion",
+        "UpdateSourceConditionValue": "prerelease"
+    },
+    {
+        "UpdateStageName": "IW4MAdmin Pre-release Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $V = '{{ServerPrereleaseVersion}}'.Trim() -replace '^IW4MAdmin-','' -replace '\\.zip$','' -replace '-prerelease$',''; $Api = 'https://api.github.com/repos/RaidMax/IW4M-Admin/releases'; $Tag = $V + '-prerelease'; try { if ([string]::IsNullOrWhiteSpace($V)) { $Releases = Invoke-RestMethod -UseBasicParsing -Uri ($Api + '?per_page=100'); $Tag = ($Releases | Where-Object { $_.tag_name -like '*-prerelease' } | Select-Object -First 1).tag_name; if (-not $Tag) { Write-Output 'Could not find an IW4MAdmin pre-release on GitHub'; exit 1 } }; $Release = Invoke-RestMethod -UseBasicParsing -Uri ($Api + '/tags/' + $Tag) } catch { Write-Output ('IW4MAdmin pre-release ' + $Tag + ' was not found on GitHub. Check Server Pre-release Version'); exit 1 }; $Url = ($Release.assets | Where-Object { $_.name -match '^IW4MAdmin-.*\\.zip$' } | Select-Object -First 1).browser_download_url; if (-not $Url) { Write-Output ('IW4MAdmin pre-release ' + $Tag + ' has no IW4MAdmin zip asset'); exit 1 }; Remove-Item 'iw4madmin-prerelease.zip' -Force -ErrorAction SilentlyContinue; try { Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile 'iw4madmin-prerelease.zip' -ErrorAction Stop } catch { Write-Output ('Download failed from ' + $Url); exit 1 }; Write-Output ('IW4MAdmin pre-release ' + $Tag + ' downloaded')\"",
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "ServerVersion",
+        "UpdateSourceConditionValue": "prerelease"
+    },
+    {
+        "UpdateStageName": "IW4MAdmin Pre-release Extract",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "ExtractArchive",
+        "UpdateSourceData": "iw4madmin-prerelease.zip",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "ServerVersion",
+        "UpdateSourceConditionValue": "prerelease"
+    },
+    {
+        "UpdateStageName": "IW4MAdminSettings.json Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/iw4madminsettings.json",
+        "UpdateSourceArgs": "IW4MAdminSettings.json",
+        "UpdateSourceTarget": "{{$FullBaseDir}}Configuration",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "StatsPluginSettings.json Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/iw4madminstatspluginsettings.json",
+        "UpdateSourceArgs": "StatsPluginSettings.json",
+        "UpdateSourceTarget": "{{$FullBaseDir}}Configuration",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "ProfanityDetermentSettings.json Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/iw4madminprofanitydetermentsettings.json",
+        "UpdateSourceArgs": "ProfanityDetermentSettings.json",
+        "UpdateSourceTarget": "{{$FullBaseDir}}Configuration",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Dotnet Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}dotnet",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "ASP.NET Core Runtime Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"DotnetVersion=\\\"{{DotnetVersion}}\\\"; cd \\\"{{$FullBaseDir}}\\\" && Channel=$(sed -n 's/.*\\\"tfm\\\": *\\\"net\\([0-9]*\\.[0-9]*\\)\\\".*/\\1/p' Lib/IW4MAdmin.runtimeconfig.json | head -n1); [[ -z \\\"$Channel\\\" ]] && Channel=10.0; if [[ -x dotnet/dotnet ]]; then InstalledVersion=$(dotnet/dotnet --list-runtimes | sed -n \\\"s/^Microsoft\\.AspNetCore\\.App \\([0-9.]*\\) .*/\\1/p\\\" | head -n1); else InstalledVersion=\\\"\\\"; fi; if [[ -z \\\"$DotnetVersion\\\" ]]; then DotnetVersion=$(wget -qO- https://builds.dotnet.microsoft.com/dotnet/release-metadata/$Channel/releases.json | jq -r \\\".[\\\\\\\"latest-runtime\\\\\\\"]\\\"); fi; if [[ ! \\\"$DotnetVersion\\\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then echo \\\"Invalid ASP.NET Core Runtime version format specified\\\" && exit 1; elif [[ \\\"$InstalledVersion\\\" == \\\"$DotnetVersion\\\" ]]; then echo \\\"ASP.NET Core Runtime v$DotnetVersion already installed. Skipping\\\" && exit 0; else [[ -f dotnet.tar.gz ]] && rm -f dotnet.tar.gz >/dev/null 2>&1; wget -qO dotnet.tar.gz https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/$DotnetVersion/aspnetcore-runtime-$DotnetVersion-linux-x64.tar.gz || { echo \\\"Download failed from the Microsoft CDN. This is a fault with the CDN, not AMP. Aborting\\\"; exit 1; }; rm -rf dotnet/* >/dev/null 2>&1 && tar -xzf dotnet.tar.gz -C dotnet >/dev/null 2>&1 && rm -f dotnet.tar.gz >/dev/null 2>&1 && echo \\\"ASP.NET Core Runtime v$DotnetVersion downloaded\\\"; fi\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "ASP.NET Core Runtime Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"DotnetVersion=\\\"{{DotnetVersion}}\\\"; cd \\\"{{$FullBaseDir}}\\\" && Channel=$(sed -n 's/.*\\\"tfm\\\": *\\\"net\\([0-9]*\\.[0-9]*\\)\\\".*/\\1/p' Lib/IW4MAdmin.runtimeconfig.json | head -n1); [[ -z \\\"$Channel\\\" ]] && Channel=10.0; if [[ -x dotnet/dotnet ]]; then InstalledVersion=$(dotnet/dotnet --list-runtimes | sed -n \\\"s/^Microsoft\\.AspNetCore\\.App \\([0-9.]*\\) .*/\\1/p\\\" | head -n1); else InstalledVersion=\\\"\\\"; fi; if [[ -z \\\"$DotnetVersion\\\" ]]; then DotnetVersion=$(wget -qO- https://builds.dotnet.microsoft.com/dotnet/release-metadata/$Channel/releases.json | jq -r \\\".[\\\\\\\"latest-runtime\\\\\\\"]\\\"); fi; if [[ ! \\\"$DotnetVersion\\\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then echo \\\"Invalid ASP.NET Core Runtime version format specified\\\" && exit 1; elif [[ \\\"$InstalledVersion\\\" == \\\"$DotnetVersion\\\" ]]; then echo \\\"ASP.NET Core Runtime v$DotnetVersion already installed. Skipping\\\" && exit 0; else [[ -f dotnet.tar.gz ]] && rm -f dotnet.tar.gz >/dev/null 2>&1; wget -qO dotnet.tar.gz https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/$DotnetVersion/aspnetcore-runtime-$DotnetVersion-linux-arm64.tar.gz || { echo \\\"Download failed from the Microsoft CDN. This is a fault with the CDN, not AMP. Aborting\\\"; exit 1; }; rm -rf dotnet/* >/dev/null 2>&1 && tar -xzf dotnet.tar.gz -C dotnet >/dev/null 2>&1 && rm -f dotnet.tar.gz >/dev/null 2>&1 && echo \\\"ASP.NET Core Runtime v$DotnetVersion downloaded\\\"; fi\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "ASP.NET Core Runtime Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $DotnetVersion='{{DotnetVersion}}'; Set-Location -Path '{{$FullBaseDir}}'; $Channel = ((Get-Content -Raw 'Lib/IW4MAdmin.runtimeconfig.json' | ConvertFrom-Json).runtimeOptions.tfm -replace '^net',''); if ($Channel -notmatch '^\\d+\\.\\d+$') { $Channel = '10.0' }; if (Test-Path 'dotnet/dotnet.exe') { $InstalledVersion = (& dotnet/dotnet.exe --list-runtimes | Where-Object { $_ -like 'Microsoft.AspNetCore.App*' } | Select-Object -First 1).Split()[1] } else { $InstalledVersion = '' }; if ( [string]::IsNullOrWhiteSpace($DotnetVersion) ) { $DotnetVersion=(Invoke-RestMethod -UseBasicParsing -Uri https://builds.dotnet.microsoft.com/dotnet/release-metadata/$Channel/releases.json).\\\"latest-runtime\\\" }; if ($DotnetVersion -notmatch '^\\d+\\.\\d+\\.\\d+$') { Write-Output \\\"Invalid ASP.NET Core Runtime version format specified\\\"; exit 1 } elseif ( $InstalledVersion -eq $DotnetVersion ) { Write-Output \\\"ASP.NET Core Runtime v$DotnetVersion already installed. Skipping\\\"; exit 0 } else { if ( Test-Path dotnet.zip ) { Remove-Item dotnet.zip -Force -ErrorAction SilentlyContinue *> $null }; try { Invoke-WebRequest -UseBasicParsing -Uri https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/$DotnetVersion/aspnetcore-runtime-$DotnetVersion-win-x64.zip -OutFile dotnet.zip -ErrorAction Stop } catch { Write-Output \\\"Download failed from the Microsoft CDN. This is a fault with the CDN, not AMP. Aborting\\\"; exit 1; }; Remove-Item -Path 'dotnet/*' -Recurse -Force -ErrorAction SilentlyContinue; Expand-Archive -Path \\\"dotnet.zip\\\" -DestinationPath \\\"dotnet\\\" -Force *> $null; if ( Test-Path dotnet.zip ) { Remove-Item dotnet.zip -Force -ErrorAction SilentlyContinue *> $null }; Write-Output \\\"ASP.NET Core Runtime v$DotnetVersion downloaded\\\" }\"",
+        "SkipOnFailure": false
+    }
+]
