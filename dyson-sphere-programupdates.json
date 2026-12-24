@@ -12,7 +12,7 @@
         "UpdateStageName": "Steam Emulator Settings Directory Creation",
         "UpdateSourcePlatform": "All",
         "UpdateSource": "CreateDirectory",
-        "UpdateSourceArgs": "{{$FullBaseDir}}DSPGAME_Data/Plugins/steam_settings",
+        "UpdateSourceArgs": "{{$FullBaseDir}}DSPGAME_Data/Plugins/x86_64/steam_settings",
         "SkipOnFailure": false
     },
     {
@@ -20,7 +20,7 @@
         "UpdateSourcePlatform": "All",
         "UpdateSource": "FetchURL",
         "UpdateSourceData": "https://gitlab.com/Mr_Goldberg/goldberg_emulator/-/jobs/2987292049/artifacts/raw/steam_api64.dll",
-        "UpdateSourceTarget": "{{$FullBaseDir}}DSPGAME_Data/Plugins",
+        "UpdateSourceTarget": "{{$FullBaseDir}}DSPGAME_Data/Plugins/x86_64",
         "OverwriteExistingFiles": true,
         "SkipOnFailure": false
     },
@@ -29,7 +29,7 @@
         "UpdateSourcePlatform": "All",
         "UpdateSource": "CreateFile",
         "UpdateSourceData": "",
-        "UpdateSourceArgs": "{{$FullBaseDir}}DSPGAME_Data/Plugins/steam_settings/disable_networking.txt",
+        "UpdateSourceArgs": "{{$FullBaseDir}}DSPGAME_Data/Plugins/x86_64/steam_settings/disable_networking.txt",
         "OverwriteExistingFiles": true,
         "SkipOnFailure": false
     },
@@ -38,7 +38,7 @@
         "UpdateSourcePlatform": "All",
         "UpdateSource": "CreateFile",
         "UpdateSourceData": "1366540",
-        "UpdateSourceArgs": "{{$FullBaseDir}}DSPGAME_Data/Plugins/steam_appid.txt",
+        "UpdateSourceArgs": "{{$FullBaseDir}}DSPGAME_Data/Plugins/x86_64/steam_appid.txt",
         "OverwriteExistingFiles": true,
         "SkipOnFailure": false
     },
@@ -112,7 +112,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"tag=\\\"{{NebulaModVersion}}\\\"; if [[ -z \\\"$tag\\\" ]]; then api=\\\"https://api.github.com/repos/NebulaModTeam/nebula/releases/latest\\\"; else api=\\\"https://api.github.com/repos/NebulaModTeam/nebula/releases/tags/$tag\\\"; fi; rel=$(wget -qO- \\\"$api\\\") || { echo \\\"Nebula release $tag not found\\\"; exit 1; }; tag=$(jq -r \\\".tag_name\\\" <<< \\\"$rel\\\"); url=$(jq -r '.assets[] | select(.name | test(\\\"^Nebula_.*[.]zip$\\\")) | .browser_download_url' <<< \\\"$rel\\\" | head -n 1); [[ -n \\\"$url\\\" ]] || { echo \\\"No Nebula zip in release $tag\\\"; exit 1; }; wget -qO nebula.zip \\\"$url\\\" && unzip -qo nebula.zip -d \\\"{{$FullBaseDir}}BepInEx/plugins\\\" && rm -f nebula.zip || exit 1; echo \\\"Nebula $tag installed\\\"; deps=$(wget -qO- \\\"https://thunderstore.io/api/experimental/package/nebula/NebulaMultiplayerMod/${tag#v}/\\\" | jq -r \\\".dependencies[]\\\") || exit 1; [[ -n \\\"$deps\\\" ]] || { echo \\\"Could not read the dependency list of Nebula $tag\\\"; exit 1; }; for p in $deps; do case \\\"$p\\\" in xiaoye97-BepInEx-*|nebula-NebulaMultiplayerModApi-*) continue;; esac; n=\\\"${p%-*}\\\"; wget -qO \\\"$p.zip\\\" \\\"https://gcdn.thunderstore.io/live/repository/packages/$p.zip\\\" || exit 1; rm -rf \\\"{{$FullBaseDir}}BepInEx/plugins/$n\\\"; mkdir -p \\\"{{$FullBaseDir}}BepInEx/plugins/$n\\\"; unzip -qo \\\"$p.zip\\\" -d \\\"{{$FullBaseDir}}BepInEx/plugins/$n\\\" || exit 1; rm -f \\\"$p.zip\\\"; echo \\\"$p installed\\\"; done\"",
+        "UpdateSourceArgs": "-c \"tag=\\\"{{NebulaModVersion}}\\\"; if [[ -z \\\"$tag\\\" ]]; then api=\\\"https://api.github.com/repos/NebulaModTeam/nebula/releases/latest\\\"; else api=\\\"https://api.github.com/repos/NebulaModTeam/nebula/releases/tags/$tag\\\"; fi; rel=$(wget -qO- \\\"$api\\\") || { echo \\\"Nebula release $tag not found\\\"; exit 1; }; tag=$(jq -r \\\".tag_name\\\" <<< \\\"$rel\\\"); url=$(jq -r '.assets[] | select(.name | test(\\\"^Nebula_.*[.]zip$\\\")) | .browser_download_url' <<< \\\"$rel\\\" | head -n 1); [[ -n \\\"$url\\\" ]] || { echo \\\"No Nebula zip in release $tag\\\"; exit 1; }; wget -qO nebula.zip \\\"$url\\\" && unzip -qo nebula.zip -d \\\"{{$FullBaseDir}}BepInEx/plugins\\\" && rm -f nebula.zip || exit 1; echo \\\"Nebula $tag installed\\\"; deps=$(wget -qO- \\\"https://thunderstore.io/api/experimental/package/nebula/NebulaMultiplayerMod/${tag#v}/\\\" | jq -r \\\".dependencies[]\\\") || exit 1; [[ -n \\\"$deps\\\" ]] || { echo \\\"Could not read the dependency list of Nebula $tag\\\"; exit 1; }; queue=($deps); seen=\\\" \\\"; while ((${#queue[@]})); do p=\\\"${queue[0]}\\\"; queue=(\\\"${queue[@]:1}\\\"); case \\\"$p\\\" in xiaoye97-BepInEx-*|nebula-NebulaMultiplayerModApi-*|nebula-NebulaMultiplayerMod-*) continue;; esac; n=\\\"${p%-*}\\\"; [[ \\\"$seen\\\" == *\\\" $n \\\"* ]] && continue; seen=\\\"$seen$n \\\"; wget -qO \\\"$p.zip\\\" \\\"https://gcdn.thunderstore.io/live/repository/packages/$p.zip\\\" || exit 1; rm -rf \\\"{{$FullBaseDir}}BepInEx/plugins/$n\\\"; mkdir -p \\\"{{$FullBaseDir}}BepInEx/plugins/$n\\\"; unzip -qo \\\"$p.zip\\\" -d \\\"{{$FullBaseDir}}BepInEx/plugins/$n\\\" || exit 1; rm -f \\\"$p.zip\\\"; echo \\\"$p installed\\\"; o=\\\"${n%%-*}\\\"; m=\\\"${n#*-}\\\"; sub=$(wget -qO- \\\"https://thunderstore.io/api/experimental/package/$o/$m/${p##*-}/\\\" | jq -r \\\".dependencies[]\\\") || { echo \\\"Could not read the dependency list of $p\\\"; exit 1; }; queue+=($sub); done\"",
         "SkipOnFailure": false
     },
     {
@@ -120,7 +120,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "powershell.exe",
-        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $tag='{{NebulaModVersion}}'; $api = if ($tag) { 'https://api.github.com/repos/NebulaModTeam/nebula/releases/tags/' + $tag } else { 'https://api.github.com/repos/NebulaModTeam/nebula/releases/latest' }; try { $rel = Invoke-RestMethod -UseBasicParsing -Uri $api } catch { Write-Output \\\"Nebula release $tag not found\\\"; exit 1 }; $tag = $rel.tag_name; $asset = $rel.assets | Where-Object { $_.name -match '^Nebula_.*[.]zip$' } | Select-Object -First 1; if (-not $asset) { Write-Output \\\"No Nebula zip in release $tag\\\"; exit 1 }; Invoke-WebRequest -UseBasicParsing -Uri $asset.browser_download_url -OutFile 'nebula.zip'; if (-not $?) { exit 1 }; Expand-Archive -Force 'nebula.zip' '{{$FullBaseDir}}BepInEx\\plugins'; Remove-Item 'nebula.zip'; Write-Output \\\"Nebula $tag installed\\\"; $r = Invoke-RestMethod -UseBasicParsing -Uri ('https://thunderstore.io/api/experimental/package/nebula/NebulaMultiplayerMod/' + $tag.TrimStart('v') + '/'); $deps = $r.dependencies; if (-not $deps) { Write-Output \\\"Could not read the dependency list of Nebula $tag\\\"; exit 1 }; foreach ($p in $deps) { if ($p -match '^(xiaoye97-BepInEx|nebula-NebulaMultiplayerModApi)-') { continue }; $n = $p -replace '-[^-]+$',''; $d = '{{$FullBaseDir}}BepInEx\\plugins\\' + $n; Invoke-WebRequest -UseBasicParsing -Uri \\\"https://gcdn.thunderstore.io/live/repository/packages/$p.zip\\\" -OutFile \\\"$p.zip\\\"; if (-not $?) { exit 1 }; if (Test-Path $d) { Remove-Item -Recurse -Force $d }; Expand-Archive -Force \\\"$p.zip\\\" $d; Remove-Item \\\"$p.zip\\\"; Write-Output \\\"$p installed\\\" }\"",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $tag='{{NebulaModVersion}}'; $api = if ($tag) { 'https://api.github.com/repos/NebulaModTeam/nebula/releases/tags/' + $tag } else { 'https://api.github.com/repos/NebulaModTeam/nebula/releases/latest' }; try { $rel = Invoke-RestMethod -UseBasicParsing -Uri $api } catch { Write-Output \\\"Nebula release $tag not found\\\"; exit 1 }; $tag = $rel.tag_name; $asset = $rel.assets | Where-Object { $_.name -match '^Nebula_.*[.]zip$' } | Select-Object -First 1; if (-not $asset) { Write-Output \\\"No Nebula zip in release $tag\\\"; exit 1 }; Invoke-WebRequest -UseBasicParsing -Uri $asset.browser_download_url -OutFile 'nebula.zip'; if (-not $?) { exit 1 }; Expand-Archive -Force 'nebula.zip' '{{$FullBaseDir}}BepInEx\\plugins'; Remove-Item 'nebula.zip'; Write-Output \\\"Nebula $tag installed\\\"; $r = Invoke-RestMethod -UseBasicParsing -Uri ('https://thunderstore.io/api/experimental/package/nebula/NebulaMultiplayerMod/' + $tag.TrimStart('v') + '/'); $deps = $r.dependencies; if (-not $deps) { Write-Output \\\"Could not read the dependency list of Nebula $tag\\\"; exit 1 }; $queue = New-Object System.Collections.Queue; foreach ($x in $deps) { $queue.Enqueue($x) }; $seen = @{}; while ($queue.Count) { $p = $queue.Dequeue(); if ($p -match '^(xiaoye97-BepInEx|nebula-NebulaMultiplayerModApi|nebula-NebulaMultiplayerMod)-') { continue }; $n = $p -replace '-[^-]+$',''; if ($seen[$n]) { continue }; $seen[$n] = 1; $d = '{{$FullBaseDir}}BepInEx\\plugins\\' + $n; Invoke-WebRequest -UseBasicParsing -Uri \\\"https://gcdn.thunderstore.io/live/repository/packages/$p.zip\\\" -OutFile \\\"$p.zip\\\"; if (-not $?) { exit 1 }; if (Test-Path $d) { Remove-Item -Recurse -Force $d }; Expand-Archive -Force \\\"$p.zip\\\" $d; Remove-Item \\\"$p.zip\\\"; Write-Output \\\"$p installed\\\"; $o, $m, $v = $p -split '-'; try { $sub = (Invoke-RestMethod -UseBasicParsing -Uri \\\"https://thunderstore.io/api/experimental/package/$o/$m/$v/\\\").dependencies } catch { Write-Output \\\"Could not read the dependency list of $p\\\"; exit 1 }; foreach ($x in $sub) { $queue.Enqueue($x) } }\"",
         "SkipOnFailure": false
     },
     {
@@ -172,6 +172,15 @@
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
         "UpdateSourceArgs": "-c \"t=\\\"{{$FullBaseDir}}userprofile/Documents/Dyson Sphere Program\\\"; d=\\\"{{$FullRootDir}}.wine/drive_c/users/$(id -un)/Documents\\\"; mkdir -p \\\"$t/Save\\\"; [[ -L \\\"$d\\\" ]] && rm -f \\\"$d\\\"; mkdir -p \\\"$d\\\"; l=\\\"$d/Dyson Sphere Program\\\"; if [[ -d \\\"$l\\\" && ! -L \\\"$l\\\" ]]; then cp -an \\\"$l/.\\\" \\\"$t/\\\" && rm -rf \\\"$l\\\"; fi; ln -sfn \\\"$t\\\" \\\"$l\\\" && echo \\\"Save folder linked into the Wine prefix\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Game Options File Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "<Options>\n  <CurrentVersion>\n    <VersionNumber>6</VersionNumber>\n  </CurrentVersion>\n  <Miscellaneous>\n    <Language>1033</Language>\n  </Miscellaneous>\n</Options>\n",
+        "UpdateSourceArgs": "{{$FullBaseDir}}userprofile/Documents/Dyson Sphere Program/options.xml",
+        "OverwriteExistingFiles": false,
         "SkipOnFailure": false
     }
 ]
