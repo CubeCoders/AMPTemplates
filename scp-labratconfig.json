@@ -1,0 +1,299 @@
+[
+    {
+        "DisplayName": "Server Name",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the name of the server as shown in the server list",
+        "Keywords": "server,name,browser,list,servername",
+        "FieldName": "ServerName",
+        "InputType": "text",
+        "ParamFieldName": "$.ServerName",
+        "DefaultValue": "AMP Powered SCP: Labrat Server",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Make Server Public",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, the server is shown in the public server list",
+        "Keywords": "public,list,browser,visible",
+        "FieldName": "Public",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.Public",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Server Number",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the server number shown in the server list. Default is -1 (none)",
+        "Keywords": "server,number,servernumber",
+        "FieldName": "ServerNumber",
+        "InputType": "number",
+        "MinValue": "-1",
+        "MaxValue": "32767",
+        "ParamFieldName": "$.ServerNumber",
+        "DefaultValue": "-1",
+        "Placeholder": "-1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Region",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the region shown for the server in the server list",
+        "Keywords": "region,location,country",
+        "FieldName": "Region",
+        "InputType": "enum",
+        "ParamFieldName": "$.Region",
+        "DefaultValue": "World",
+        "EnumValues": {
+            "World": "World",
+            "Africa": "Africa",
+            "Asia": "Asia",
+            "Australia": "Australia",
+            "Canada": "Canada",
+            "China": "China",
+            "Europe": "Europe",
+            "Germany": "Germany",
+            "Japan": "Japan",
+            "Mexico": "Mexico",
+            "Russia": "Russia",
+            "UnitedKingdom": "United Kingdom",
+            "UnitedStates": "United States"
+        }
+    },
+    {
+        "DisplayName": "Region Direction",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the part of the region shown for the server in the server list",
+        "Keywords": "region,direction,regiondirection",
+        "FieldName": "RegionDirection",
+        "InputType": "enum",
+        "ParamFieldName": "$.RegionDirection",
+        "DefaultValue": "None",
+        "EnumValues": {
+            "None": "None",
+            "Central": "Central",
+            "North": "North",
+            "South": "South",
+            "East": "East",
+            "West": "West"
+        }
+    },
+    {
+        "DisplayName": "Owner Steam ID",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the [Steam64 ID](https://steamid.io/) of the server owner",
+        "Keywords": "owner,steamid,steam64,ownersteamid",
+        "FieldName": "OwnerSteamId",
+        "InputType": "text",
+        "ParamFieldName": "$.OwnerSteamId",
+        "DefaultValue": "",
+        "Placeholder": "76561198000000000",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Pastebin ID",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the ID of a Pastebin paste shown as the server info in the server list, e.g. rxgSXFfs for pastebin.com/raw/rxgSXFfs",
+        "Keywords": "pastebin,info,motd,pastebinid",
+        "FieldName": "PastebinId",
+        "InputType": "text",
+        "ParamFieldName": "$.PastebinId",
+        "DefaultValue": "",
+        "Placeholder": "rxgSXFfs",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "RCON Key",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the key needed to connect to the server's RCON from the game. Default is a strong random key",
+        "Keywords": "rcon,key,password,admin,rconkey",
+        "FieldName": "rconkey",
+        "InputType": "password",
+        "ParamFieldName": "rconkey",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "{{newguid()}}",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public IP Selection Mode",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets whether AMP automatically selects the public IP advertised for the server, or uses the IP set under Public IP",
+        "Keywords": "public,ip,publicip",
+        "FieldName": "PublicIP",
+        "InputType": "enum",
+        "ParamFieldName": "PublicIP",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "{{$ExternalIP}}",
+        "EnumValues": {
+            "{{$ExternalIP}}": "Automatic (default)",
+            "{{ManualPublicIP}}": "Manual"
+        }
+    },
+    {
+        "DisplayName": "Public IP",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the public IP advertised for the server, if \"Manual\" is selected as the Public IP Selection Mode. Useful if the host has several public IPs, or the server is behind a public proxy",
+        "Keywords": "manual,public,ip,publicip",
+        "FieldName": "ManualPublicIP",
+        "InputType": "text",
+        "ParamFieldName": "ManualPublicIP",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "Placeholder": "203.0.113.10",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public Port Selection Mode",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets whether AMP automatically advertises the Game Port as the server's public port, or uses the port set under Public Port",
+        "Keywords": "public,port,publicport",
+        "FieldName": "PublicPort",
+        "InputType": "enum",
+        "ParamFieldName": "PublicPort",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "{{$GamePort}}",
+        "EnumValues": {
+            "{{$GamePort}}": "Automatic (default)",
+            "{{ManualPublicPort}}": "Manual"
+        }
+    },
+    {
+        "DisplayName": "Public Port",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets the public port advertised for the server, if \"Manual\" is selected as the Public Port Selection Mode. Useful if the public port differs from the Game Port, such as behind port forwarding",
+        "Keywords": "manual,public,port,publicport",
+        "FieldName": "ManualPublicPort",
+        "InputType": "number",
+        "MinValue": "1024",
+        "MaxValue": "65535",
+        "ParamFieldName": "ManualPublicPort",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "27015",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Custom Command Line Arguments",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Sets extra command line arguments to start the server with. Don't repeat options already set in AMP's settings",
+        "Keywords": "custom,command,line,arguments,args",
+        "FieldName": "CustomArgs",
+        "InputType": "text",
+        "ParamFieldName": "CustomArgs",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Player Limit",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:2",
+        "Description": "Sets the maximum number of players that may connect to the server at one time",
+        "Keywords": "max,maximum,players,limit,maxplayers",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "65535",
+        "ParamFieldName": "$.MaxPlayers",
+        "DefaultValue": "5",
+        "Placeholder": "5",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Minimum Players",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:2",
+        "Description": "Sets the number of players needed before a round starts",
+        "Keywords": "min,minimum,players,minplayers",
+        "FieldName": "MinPlayers",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "65535",
+        "ParamFieldName": "$.MinPlayers",
+        "DefaultValue": "2",
+        "Placeholder": "2",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Mode",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:2",
+        "Description": "Sets the game mode. Breach is the multiplayer mode tested on the Breach beta server branch",
+        "Keywords": "game,mode,gamemode,breach",
+        "FieldName": "GameMode",
+        "InputType": "enum",
+        "ParamFieldName": "$.GameMode",
+        "DefaultValue": "Normal",
+        "EnumValues": {
+            "Normal": "Normal",
+            "Breach": "Breach"
+        }
+    },
+    {
+        "DisplayName": "Respawn Type",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:2",
+        "Description": "Sets where and whether players respawn after dying",
+        "Keywords": "respawn,death,respawntype",
+        "FieldName": "RespawnType",
+        "InputType": "enum",
+        "ParamFieldName": "$.RespawnType",
+        "DefaultValue": "0",
+        "EnumValues": {
+            "0": "Start Room (default)",
+            "1": "Checkpoint",
+            "2": "Random Player",
+            "3": "Load Save",
+            "4": "Spectate Until Checkpoint",
+            "5": "Permanent Death"
+        }
+    },
+    {
+        "DisplayName": "Friendly Fire",
+        "Category": "SCP Labrat:stadia_controller",
+        "Subcategory": "Gameplay:sports_esports:2",
+        "Description": "If set, players can damage their teammates",
+        "Keywords": "friendly,fire,friendlyfire,teamkill",
+        "FieldName": "FriendlyFire",
+        "InputType": "checkbox",
+        "ParamFieldName": "$.FriendlyFire",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Server Branch",
+        "Category": "Updates",
+        "Subcategory": "Steam Downloads:download",
+        "Description": "Sets the server branch to install. Update the server after switching branches",
+        "Keywords": "server,branch,depot,beta",
+        "FieldName": "ServerBranch",
+        "InputType": "enum",
+        "ParamFieldName": "ServerBranch",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "public",
+        "EnumValues": {
+            "public": "Public (default)",
+            "breach-beta": "Breach beta"
+        }
+    }
+]
