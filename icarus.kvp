@@ -1,7 +1,8 @@
 Meta.DisplayName=Icarus
 Meta.Description=Icarus Dedicated Server
 Meta.OS=Windows, Linux
-Meta.Arch=x86_64
+Meta.AarchSupport=Emulated
+Meta.Arch=All
 Meta.Author=Greelan
 Meta.URL=https://surviveicarus.com/
 Meta.DisplayImageSource=steam:1149460
@@ -16,7 +17,7 @@ Meta.ContainerPolicyReason=The server requires Wine (ideally latest stable from 
 Meta.ExtraSetupStepsURI=
 Meta.Prerequisites=[]
 Meta.ConfigReleaseState=NotSpecified
-Meta.ConfigVersion=8
+Meta.ConfigVersion=9
 Meta.BreakingReleaseNotes=Linux now uses Wine instead of Proton GE. Existing container instances: change the image to cubecoders/ampbase:wine-stable. Native hosts: install Wine. Until then the old Proton GE install keeps working but is no longer updated. Proton saves are copied into the Wine prefix; .proton/compatdata is kept.
 Meta.AppConfigId=630a4794-6466-4de6-956d-91393d6f48e1
 Meta.AppIsMultiIPAware=False
@@ -72,7 +73,7 @@ App.ApplicationReadyMode=RegexMatch
 Console.FilterMatchRegex=(\e\[(\d+;)*(\d+)?[ABCDHJKfmsu]|\e\[?[?\>\=\da-z]+|ProtonFixes\[\d+\] WARN: Skipping fix execution\. We are probably running a unit test\.)
 Console.FilterMatchReplacement=
 Console.ThrowawayMessageRegex=^((WARNING|ERROR): Shader.+|Could not find Wine Gecko.*)$
-Console.AppReadyRegex=^\[[\d\.]+-[\d\.:]+\]\[[\d ]+\]LogInit: Display: Game Engine Initialized\.$
+Console.AppReadyRegex=^(?:\[[\d\.]+-[\d\.:]+\]\[[\d ]+\])?LogInit: Display: Game Engine Initialized\.$
 Console.UserJoinRegex=^\[[\d\.]+-[\d\.:]+\]\[[\d ]+\]LogConnectedPlayers: Display: AddConnectedPlayer - UserId: (?<userid>.+?) \| PlayerName: (?<username>.+)$
 Console.UserLeaveRegex=^\[[\d\.]+-[\d\.:]+\]\[[\d ]+\]LogOnline: STEAM: (?<userid>.+?) has been removed\.$
 Console.UserChatRegex=^$

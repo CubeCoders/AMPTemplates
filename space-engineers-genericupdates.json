@@ -59,7 +59,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\\\"mscoree,mshtml=\\\" /usr/bin/wineboot --init --update || { echo \\\"wineboot was interrupted, retrying\\\"; rm -f \\\"{{$FullRootDir}}.wine/.update-timestamp\\\"; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\\\"mscoree,mshtml=\\\" /usr/bin/wineboot --init --update; }\"",
+        "UpdateSourceArgs": "-c \"WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\\\"mscoree,mshtml=\\\" /usr/bin/wineboot --init --update || { WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" /usr/bin/wineserver -w; [[ -s \\\"{{$FullRootDir}}.wine/system.reg\\\" && -s \\\"{{$FullRootDir}}.wine/user.reg\\\" ]] && echo \\\"wineboot was killed after creating the prefix, keeping it\\\"; } || { echo \\\"wineboot was interrupted, retrying\\\"; rm -f \\\"{{$FullRootDir}}.wine/.update-timestamp\\\"; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\\\"mscoree,mshtml=\\\" /usr/bin/wineboot --init --update; }\"",
         "SkipOnFailure": false
     },
     {

@@ -18,8 +18,18 @@
         "UpdateStageName": "7-Zip Installation",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
+        "UpdateSourceArch": "x86_64",
         "UpdateSourceData": "/bin/bash",
         "UpdateSourceArgs": "-c \"cd ut-server/7-Zip && [[ -x 7zzs ]] && exit 0 || { wget -qO 7z.tar.xz https://github.com/ip7z/7zip/releases/download/26.00/7z2600-linux-x64.tar.xz && tar -xf 7z.tar.xz >/dev/null 2>&1 && rm -f 7z.tar.xz >/dev/null 2>&1; }\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "7-Zip Installation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd ut-server/7-Zip && [[ -x 7zzs ]] && exit 0 || { wget -qO 7z.tar.xz https://github.com/ip7z/7zip/releases/download/26.00/7z2600-linux-arm64.tar.xz && tar -xf 7z.tar.xz >/dev/null 2>&1 && rm -f 7z.tar.xz >/dev/null 2>&1; }\"",
         "SkipOnFailure": false
     },
     {
@@ -144,7 +154,22 @@
         "UpdateStageName": "OldUnreal Patch Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "x86_64",
         "UpdateSourceData": "https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469d/OldUnreal-UTPatch469d-Linux-amd64.tar.bz2",
+        "UpdateSourceTarget": "{{$FullRootDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "UpdateSourceConditionSetting": "PatchVersion",
+        "UpdateSourceConditionValue": "469d",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "OldUnreal Patch Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469d/OldUnreal-UTPatch469d-Linux-arm64.tar.bz2",
         "UpdateSourceTarget": "{{$FullRootDir}}",
         "UnzipUpdateSource": true,
         "OverwriteExistingFiles": true,
@@ -170,7 +195,22 @@
         "UpdateStageName": "OldUnreal Patch Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "x86_64",
         "UpdateSourceData": "https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e/OldUnreal-UTPatch469e-Linux-amd64.tar.bz2",
+        "UpdateSourceTarget": "{{$FullRootDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "UpdateSourceConditionSetting": "PatchVersion",
+        "UpdateSourceConditionValue": "469e",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "OldUnreal Patch Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e/OldUnreal-UTPatch469e-Linux-arm64.tar.bz2",
         "UpdateSourceTarget": "{{$FullRootDir}}",
         "UnzipUpdateSource": true,
         "OverwriteExistingFiles": true,
@@ -190,6 +230,15 @@
         "DeleteAfterExtract": true,
         "UpdateSourceConditionSetting": "PatchVersion",
         "UpdateSourceConditionValue": "469e32",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Link ARM64 System Directory",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd ut-server && [ -d SystemARM64 ] || exit 0; if [ -d System64 ] && [ ! -L System64 ]; then rm -rf System64; fi && ln -sfn SystemARM64 System64\"",
         "SkipOnFailure": false
     },
     {

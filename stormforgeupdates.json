@@ -13,7 +13,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init || { echo \\\"wineboot was interrupted, retrying\\\"; rm -f \\\"{{$FullRootDir}}.wine/.update-timestamp\\\"; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init; }\"",
+        "UpdateSourceArgs": "-c \"export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all; /usr/bin/wineboot --init && exit 0; /usr/bin/wineserver -w; [[ -s \\\"$WINEPREFIX/system.reg\\\" && -s \\\"$WINEPREFIX/user.reg\\\" ]] && { echo \\\"wineboot was killed after creating the prefix, keeping it\\\"; exit 0; }; echo \\\"wineboot was interrupted, retrying\\\"; rm -f \\\"$WINEPREFIX/.update-timestamp\\\"; /usr/bin/wineboot --init\"",
         "SkipOnFailure": false
     },
     {

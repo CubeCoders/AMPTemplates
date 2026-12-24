@@ -15,6 +15,16 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "Native ARM64 Server Build",
+        "UpdateStageDescription": "Building the DDNet server from source for aarch64",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"set -eo pipefail; f=$(wget -qO- https://ddnet.org/downloads/ | grep -oE 'DDNet-[0-9][0-9.]*-linux_x86_64\\.tar\\.xz' | head -n1); v=${f#DDNet-}; v=${v%-linux_x86_64.tar.xz}; if [ x$v = x ]; then echo Could not find the latest DDNet release; exit 1; fi; c='{{$FullRootDir}}.ddnet-arm64'; if [ \\\"$(cat $c/version 2>/dev/null)\\\" != $v ]; then b='{{$FullRootDir}}.ddnet-build'; rm -rf $b; mkdir -p $b $c; cd $b; wget -qO src.tar.xz https://ddnet.org/downloads/DDNet-$v.tar.xz; tar -xJf src.tar.xz --strip-components=1; cmake -S . -B out -DCLIENT=OFF -DCMAKE_BUILD_TYPE=Release -DAUTOUPDATE=OFF -DVIDEORECORDER=OFF -DUPNP=OFF -DMYSQL=OFF -DWEBSOCKETS=OFF -DANTIBOT=OFF -DTOOLS=OFF | tail -n 3; make -C out -j$(nproc) game-server | tail -n 3; cp out/DDNet-Server $c/DDNet-Server; echo $v > $c/version; cd /; rm -rf $b; fi; cp $c/DDNet-Server '{{$FullBaseDir}}DDNet-Server'; echo Installed the native ARM64 DDNet $v server\"",
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "Server Download",
         "UpdateStageDescription": "Downloading the latest DDNet release from ddnet.org",
         "UpdateSourcePlatform": "Windows",

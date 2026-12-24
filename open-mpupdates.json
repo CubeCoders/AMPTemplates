@@ -30,6 +30,15 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "Box86 Library Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd openmp/server && . /etc/os-release && R=$([[ $ID == debian ]] && echo $VERSION_CODENAME || echo trixie) && M=http://deb.debian.org/debian && wget -qO- $M/dists/$R/main/binary-i386/Packages.xz | xz -dc > Packages && for N in libatomic1; do F=$(awk -v p=$N '$1==\\\"Package:\\\"{f=($2==p)} f&&$1==\\\"Filename:\\\"{print $2; exit}' Packages) && [[ -n \\\"$F\\\" ]] && wget -qO x86lib.deb $M/$F && rm -rf x86lib && dpkg-deb -x x86lib.deb x86lib && cp -L x86lib/usr/lib/i386-linux-gnu/libatomic.so.1 . || { echo \\\"Failed to download $N\\\"; exit 1; }; done; rm -rf x86lib x86lib.deb Packages; echo \\\"i386 libatomic added for box86\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "open.mp Installation",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
