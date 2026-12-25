@@ -1,0 +1,26 @@
+[
+    {
+        "UpdateStageName": "Initialise Wine",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"unset DISPLAY WAYLAND_DISPLAY; export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\\\"mscoree,mshtml,winemenubuilder.exe=\\\"; if [[ -f \\\"$WINEPREFIX/system.reg\\\" ]]; then echo \\\"Wine prefix already initialised\\\"; exit 0; fi; /usr/bin/wineboot --init && /usr/bin/wineboot --shutdown; echo \\\"Wine prefix initialised\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "R5Reloaded Server Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Set-Location -LiteralPath '{{$FullBaseDir}}'; New-Item -ItemType Directory -Force -Path 'server','7-Zip' | Out-Null; $url = curl.exe -fsSIL --retry 3 -o NUL -w '%{url_effective}' 'https://r5reloaded.com/server-download'; if ($LASTEXITCODE -ne 0 -or $url -notmatch '/([^/?]+\\.7z)$') { Write-Output 'Could not find the current R5Reloaded server build. Try again later'; exit 1 }; $build = $Matches[1]; $have = Test-Path -LiteralPath 'server/r5apex_ds.exe'; if ($have -and (Test-Path 'installed-build.txt') -and ((Get-Content 'installed-build.txt' -TotalCount 1) -eq $build)) { Write-Output ($build + ' is already installed'); exit 0 }; if (-not (Test-Path '7-Zip/7zr.exe')) { curl.exe -fsSL --retry 3 -o '7-Zip/7zr.exe' 'https://github.com/ip7z/7zip/releases/download/26.00/7zr.exe'; if ($LASTEXITCODE -ne 0) { Remove-Item '7-Zip/7zr.exe' -Force -ErrorAction SilentlyContinue; Write-Output 'Could not download 7-Zip'; exit 1 } }; Write-Output ('Downloading ' + $build); curl.exe -fsSL --retry 3 -o 'server.7z' $url; if ($LASTEXITCODE -ne 0) { Remove-Item 'server.7z' -Force -ErrorAction SilentlyContinue; Write-Output 'Download failed'; exit 1 }; Remove-Item 'installed-build.txt' -Force -ErrorAction SilentlyContinue; if (Test-Path 'server/platform/playlists_r5_patch.txt') { Copy-Item 'server/platform/playlists_r5_patch.txt' 'server/platform/playlists_r5_patch.txt.previous' -Force }; Write-Output ('Extracting ' + $build); & ./7-Zip/7zr.exe x -y -aoa -oserver server.7z '-x!platform/cfg' '-x!mods/mods.vdf' | Out-Null; $code = $LASTEXITCODE; if ($code -eq 0) { & ./7-Zip/7zr.exe x -y -aos -oserver server.7z 'platform/cfg' 'mods/mods.vdf' | Out-Null; $code = $LASTEXITCODE }; Remove-Item 'server.7z' -Force; if ($code -ne 0 -or -not (Test-Path 'server/r5apex_ds.exe')) { Write-Output 'Could not extract the server files'; exit 1 }; Set-Content 'installed-build.txt' $build; Write-Output ($build + ' installed')\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "R5Reloaded Server Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" || exit 1; mkdir -p server 7-Zip; url=$(curl -fsSIL --retry 3 -o /dev/null -w '%{url_effective}' 'https://r5reloaded.com/server-download'); build=${url##*/}; if [[ $build != *.7z ]]; then echo 'Could not find the current R5Reloaded server build. Try again later'; exit 1; fi; if [[ -f server/r5apex_ds.exe && $(cat installed-build.txt 2>/dev/null) == $build ]]; then echo $build is already installed; exit 0; fi; if [[ ! -x 7-Zip/7zzs ]]; then curl -fsSL --retry 3 -o 7-Zip/7z.tar.xz 'https://github.com/ip7z/7zip/releases/download/26.00/7z2600-linux-x64.tar.xz' && tar -xf 7-Zip/7z.tar.xz -C 7-Zip || { echo 'Could not download 7-Zip'; exit 1; }; rm -f 7-Zip/7z.tar.xz; fi; echo Downloading $build; curl -fsSL --retry 3 -o server.7z $url || { rm -f server.7z; echo 'Download failed'; exit 1; }; rm -f installed-build.txt; if [[ -f server/platform/playlists_r5_patch.txt ]]; then cp -f server/platform/playlists_r5_patch.txt server/platform/playlists_r5_patch.txt.previous; fi; echo Extracting $build; 7-Zip/7zzs x -y -aoa -oserver server.7z '-x!platform/cfg' '-x!mods/mods.vdf' >/dev/null && 7-Zip/7zzs x -y -aos -oserver server.7z platform/cfg mods/mods.vdf >/dev/null; code=$?; rm -f server.7z; if [[ $code -ne 0 || ! -f server/r5apex_ds.exe ]]; then echo 'Could not extract the server files'; exit 1; fi; echo $build > installed-build.txt; echo $build installed\"",
+        "SkipOnFailure": false
+    }
+]
