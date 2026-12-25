@@ -1,0 +1,18 @@
+[
+  {
+    "UpdateStageName": "HogWarp Server Files Check",
+    "UpdateSourcePlatform": "Windows",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "powershell.exe",
+    "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path -LiteralPath '{{$FullBaseDir}}server\\Server.Loader.dll') { exit 0 }; if (Get-ChildItem -Path '{{$FullBaseDir}}upload' -Filter '*.zip' -File -ErrorAction SilentlyContinue) { Write-Output 'A HogWarp zip is waiting in the upload folder. Click Update to install it, then start the server again' } else { Write-Output 'HogWarp server files not found. Download the HogWarp release zip from https://www.nexusmods.com/hogwartslegacy/mods/1378, upload it to the upload folder with the File Manager, click Update, then start the server again' }; exit 1\"",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "HogWarp Server Files Check",
+    "UpdateSourcePlatform": "Linux",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "/bin/bash",
+    "UpdateSourceArgs": "-c \"if [[ -f \\\"{{$FullBaseDir}}server/Server.Loader.dll\\\" ]]; then exit 0; fi; if ls \\\"{{$FullBaseDir}}upload/\\\"*.zip >/dev/null 2>&1; then echo 'A HogWarp zip is waiting in the upload folder. Click Update to install it, then start the server again'; else echo 'HogWarp server files not found. Download the HogWarp release zip from https://www.nexusmods.com/hogwartslegacy/mods/1378, upload it to the upload folder with the File Manager, click Update, then start the server again'; fi; exit 1\"",
+    "SkipOnFailure": false
+  }
+]
