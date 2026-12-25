@@ -37,12 +37,12 @@ if ! wget -q https://raw.githubusercontent.com/Winetricks/winetricks/refs/tags/2
 fi
 chmod +x winetricks
 
-PACKAGES="corefonts vcrun2012 dotnet48 sound=disabled"
+PACKAGES="corefonts dotnet48 sound=disabled"
 echo "" > winescript_log.txt 2>&1
 for PACKAGE in $PACKAGES; do
   echo "Installing $PACKAGE"
-  if ! timeout 3600 ./winetricks -q $PACKAGE >> winescript_log.txt 2>&1; then
-    echo "Failed to install $PACKAGE (or it took over an hour). Last lines of winescript_log.txt:"
+  if ! timeout 10800 ./winetricks -q $PACKAGE >> winescript_log.txt 2>&1; then
+    echo "Failed to install $PACKAGE (or it took over 3 hours). Last lines of winescript_log.txt:"
     tail -n 100 winescript_log.txt
     cleanup
     exit 1
