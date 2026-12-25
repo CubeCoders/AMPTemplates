@@ -1,0 +1,66 @@
+[
+    {
+        "UpdateStageName": "JMusicBot Download",
+        "UpdateStageDescription": "Downloads the latest JMusicBot release from GitHub",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURLfromJQ",
+        "UpdateSourceData": "https://api.github.com/repos/jagrosh/MusicBot/releases/latest",
+        "UpdateSourceArgs": "$.assets[?(@.name =~ /^JMusicBot-.*\\.jar$/)].browser_download_url",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "JMusicBot Rename",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd jmusicbot && f=$(ls -t JMusicBot-*.jar 2>/dev/null | head -n1); if [[ -z \\\"$f\\\" ]]; then echo \\\"No JMusicBot jar found. Aborting\\\"; exit 1; fi; mv -f \\\"$f\\\" JMusicBot.jar && rm -f JMusicBot-*.jar && echo \\\"Installed $f as JMusicBot.jar\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "JMusicBot Rename",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"Set-Location -Path 'jmusicbot'; $f = Get-ChildItem -File -Filter 'JMusicBot-*.jar' | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $f) { Write-Output 'No JMusicBot jar found. Aborting'; exit 1 }; Move-Item -Force -LiteralPath $f.FullName -Destination 'JMusicBot.jar'; Get-ChildItem -File -Filter 'JMusicBot-*.jar' | Remove-Item -Force; Write-Output \\\"Installed $($f.Name) as JMusicBot.jar\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Config Template Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/jmusicbot-config.txt",
+        "UpdateSourceArgs": "AMP_config.txt",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Java Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd jmusicbot || exit 1; if [[ -x java/bin/java ]]; then InstalledVersion=$(java/bin/java --version | grep -o 'Temurin-[^ ]*' | head -n1 | sed 's/^Temurin-//'); else InstalledVersion=''; fi; Release=$(wget -qO- https://api.github.com/repos/adoptium/temurin{{JavaVersion}}-binaries/releases/latest); LatestVersionBuild=$(echo \\\"$Release\\\" | jq -r '.tag_name // empty' 2>/dev/null | sed 's/^jdk-//'); Url=$(echo \\\"$Release\\\" | jq -r '.assets[] | select(.name | startswith(\\\"OpenJDK\\\") and contains(\\\"-jdk_x64_linux_hotspot_\\\") and endswith(\\\".tar.gz\\\")) | .browser_download_url' 2>/dev/null | head -n1); if [[ -z \\\"$LatestVersionBuild\\\" || -z \\\"$Url\\\" ]]; then if [[ -n \\\"$InstalledVersion\\\" ]]; then echo \\\"Could not check for Java updates. Keeping installed Eclipse Temurin Java $InstalledVersion\\\"; exit 0; fi; echo 'Could not get the Eclipse Temurin Java download from GitHub. Aborting'; exit 1; fi; if [[ \\\"$InstalledVersion\\\" == \\\"$LatestVersionBuild\\\" ]]; then echo \\\"Eclipse Temurin Java $LatestVersionBuild already installed. Skipping\\\"; exit 0; fi; rm -f java.tar.gz; wget -qO java.tar.gz \\\"$Url\\\" || { echo 'Java download from GitHub failed. Aborting'; exit 1; }; rm -rf java && mkdir -p java && tar -xzf java.tar.gz -C java --strip-components=1 && rm -f java.tar.gz && chmod +x java/bin/java || { echo 'Java archive could not be extracted. Aborting'; exit 1; }; echo \\\"Eclipse Temurin Java $LatestVersionBuild downloaded\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Java Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd jmusicbot || exit 1; if [[ -x java/bin/java ]]; then InstalledVersion=$(java/bin/java --version | grep -o 'Temurin-[^ ]*' | head -n1 | sed 's/^Temurin-//'); else InstalledVersion=''; fi; Release=$(wget -qO- https://api.github.com/repos/adoptium/temurin{{JavaVersion}}-binaries/releases/latest); LatestVersionBuild=$(echo \\\"$Release\\\" | jq -r '.tag_name // empty' 2>/dev/null | sed 's/^jdk-//'); Url=$(echo \\\"$Release\\\" | jq -r '.assets[] | select(.name | startswith(\\\"OpenJDK\\\") and contains(\\\"-jdk_aarch64_linux_hotspot_\\\") and endswith(\\\".tar.gz\\\")) | .browser_download_url' 2>/dev/null | head -n1); if [[ -z \\\"$LatestVersionBuild\\\" || -z \\\"$Url\\\" ]]; then if [[ -n \\\"$InstalledVersion\\\" ]]; then echo \\\"Could not check for Java updates. Keeping installed Eclipse Temurin Java $InstalledVersion\\\"; exit 0; fi; echo 'Could not get the Eclipse Temurin Java download from GitHub. Aborting'; exit 1; fi; if [[ \\\"$InstalledVersion\\\" == \\\"$LatestVersionBuild\\\" ]]; then echo \\\"Eclipse Temurin Java $LatestVersionBuild already installed. Skipping\\\"; exit 0; fi; rm -f java.tar.gz; wget -qO java.tar.gz \\\"$Url\\\" || { echo 'Java download from GitHub failed. Aborting'; exit 1; }; rm -rf java && mkdir -p java && tar -xzf java.tar.gz -C java --strip-components=1 && rm -f java.tar.gz && chmod +x java/bin/java || { echo 'Java archive could not be extracted. Aborting'; exit 1; }; echo \\\"Eclipse Temurin Java $LatestVersionBuild downloaded\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Java Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Set-Location -Path 'jmusicbot'; if (Test-Path 'java/bin/java.exe') { $InstalledVersion = (& java/bin/java.exe --version | Select-String -Pattern 'Temurin-(\\S+)' | Select-Object -First 1 | ForEach-Object { $_.Matches[0].Groups[1].Value }) } else { $InstalledVersion = '' }; try { $Release = Invoke-RestMethod -UseBasicParsing -Uri 'https://api.github.com/repos/adoptium/temurin{{JavaVersion}}-binaries/releases/latest' -ErrorAction Stop } catch { $Release = $null }; $LatestVersionBuild = ''; $Url = ''; if ($Release) { $LatestVersionBuild = $Release.tag_name -replace '^jdk-', ''; $Url = ($Release.assets | Where-Object { $_.name -like 'OpenJDK*-jdk_x64_windows_hotspot_*.zip' } | Select-Object -First 1).browser_download_url }; if (-not $LatestVersionBuild -or -not $Url) { if ($InstalledVersion) { Write-Output ('Could not check for Java updates. Keeping installed Eclipse Temurin Java ' + $InstalledVersion); exit 0 }; Write-Output 'Could not get the Eclipse Temurin Java download from GitHub. Aborting'; exit 1 }; if ($InstalledVersion -eq $LatestVersionBuild) { Write-Output ('Eclipse Temurin Java ' + $LatestVersionBuild + ' already installed. Skipping'); exit 0 }; Remove-Item java.zip -Force -ErrorAction SilentlyContinue; try { Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile java.zip -ErrorAction Stop } catch { Write-Output 'Java download from GitHub failed. Aborting'; exit 1 }; Get-ChildItem -Directory -Filter 'jdk-*' | Remove-Item -Recurse -Force; Expand-Archive -Path java.zip -DestinationPath . -Force; Remove-Item java.zip -Force -ErrorAction SilentlyContinue; $Jdk = Get-ChildItem -Directory -Filter 'jdk-*' | Select-Object -First 1; if (-not $Jdk) { Write-Output 'Java archive could not be extracted. Aborting'; exit 1 }; Remove-Item -Recurse -Force java -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; Rename-Item -Path $Jdk.FullName -NewName java; Write-Output ('Eclipse Temurin Java ' + $LatestVersionBuild + ' downloaded')\"",
+        "SkipOnFailure": false
+    }
+]
