@@ -1,0 +1,18 @@
+[
+    {
+        "UpdateStageName": "Check Battlefield 3 Files",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"if (Test-Path -LiteralPath '{{$FullBaseDir}}bf3\bf3.exe') { exit 0 }; Write-Host 'ERROR: The Battlefield 3 game files were not found (bf3\bf3.exe is missing).'; if ('{{BF3Source}}' -eq 'Steam') { Write-Host 'Battlefield 3 Source is set to Steam download: update this instance to download them. The Steam login used by AMP must own Battlefield 3.' } else { Write-Host 'Battlefield 3 Source is set to Manual upload: upload a full Battlefield 3 installation into the bf3 folder of this instance, or set Battlefield 3 Source to Steam download and update the instance.' }; exit 1\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Check Battlefield 3 Files",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"[ -n \\\"$(find \\\"{{$FullBaseDir}}bf3\\\" -maxdepth 1 -iname bf3.exe -type f 2>/dev/null)\\\" ] && exit 0; echo 'ERROR: The Battlefield 3 game files were not found (bf3/bf3.exe is missing).'; if [ '{{BF3Source}}' = 'Steam' ]; then echo 'Battlefield 3 Source is set to Steam download: update this instance to download them. The Steam login used by AMP must own Battlefield 3.'; else echo 'Battlefield 3 Source is set to Manual upload: upload a full Battlefield 3 installation into the bf3 folder of this instance, or set Battlefield 3 Source to Steam download and update the instance.'; fi; exit 1\"",
+        "SkipOnFailure": false
+    }
+]
