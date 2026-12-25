@@ -1,0 +1,10 @@
+[
+    {
+        "UpdateStageName": "Prepare Server Files",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}server\\\" || exit 1; s=$PWD; d=/tmp/r5reloaded; rm -rf $d; if [[ $(stat -f -c %T .) != v9fs ]]; then ln -s \\\"$s\\\" $d; exit $?; fi; echo 'Copying large server files into the container'; mkdir -p platform/logs; cp -rs \\\"$s\\\" $d && rm -rf $d/platform/logs && ln -s \\\"$s/platform/logs\\\" $d/platform/logs && find . -path ./platform/logs -prune -o -type f -size +63k -print0 | xargs -0 cp --parents --remove-destination -t $d || { echo 'Could not copy the server files'; exit 1; }; [[ -e platform/banlist.json ]] || ln -s \\\"$s/platform/banlist.json\\\" $d/platform/banlist.json; echo 'Server files ready'\"",
+        "SkipOnFailure": false
+    }
+]
