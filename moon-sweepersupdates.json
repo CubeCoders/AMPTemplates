@@ -1,0 +1,129 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "5335510",
+        "UpdateSourceArgs": "5335510",
+        "UpdateSourceConditionSetting": "GameSource",
+        "UpdateSourceConditionValue": "steam",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steamworks Redistributable Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "1007",
+        "UpdateSourceTarget": "steamworks",
+        "UpdateSourceArgs": "1007",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Game Folder Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Kit Folder Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}moon-ds",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Nexus Uploads Folder Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}nexus-uploads",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Kit Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceData": "moon-ds-windows-x86_64.zip",
+        "UpdateSourceArgs": "MystifiedSky/moon-sweepers-dedicated-server",
+        "UpdateSourceTarget": "moon-ds",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Kit Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceData": "moon-ds-linux-x86_64.zip",
+        "UpdateSourceArgs": "MystifiedSky/moon-sweepers-dedicated-server",
+        "UpdateSourceTarget": "moon-ds",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Kit Executable Flag",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "SetExecutableFlag",
+        "UpdateSourceArgs": "{{$FullRootDir}}moon-ds/moon-ds",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "BepInEx Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "{{BepInExUrl}}",
+        "UpdateSourceArgs": "BepInEx.zip",
+        "UpdateSourceTarget": "5335510",
+        "UpdateSourceConditionSetting": "InstallBepInEx",
+        "UpdateSourceConditionValue": "true",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": false,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Nexus Uploads Install",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ProgressPreference='SilentlyContinue'; $up='{{$FullBaseDir}}nexus-uploads'; $game='{{$FullBaseDir}}.'; New-Item -ItemType Directory -Force $up | Out-Null; $files=@(Get-ChildItem -LiteralPath $up -File | Where-Object { $_.Extension -match '^[.](zip|7z|rar)$' }); if (-not $files) { Write-Output 'No archives in nexus-uploads; upload the Moon Sweepers BepInEx Patcher archive there, or put its files into the game folder yourself'; exit 0 }; foreach ($f in $files) { $t='{{$FullRootDir}}nexus-tmp'; if (Test-Path -LiteralPath $t) { Remove-Item -LiteralPath $t -Recurse -Force }; New-Item -ItemType Directory $t | Out-Null; & tar.exe -xf $f.FullName -C $t; if ($LASTEXITCODE) { Write-Output ('Could not extract ' + $f.Name); exit 1 }; $r=$t; $e=@(Get-ChildItem -LiteralPath $r -Force); if (-not (Test-Path -LiteralPath (Join-Path $r 'BepInEx')) -and $e.Count -eq 1 -and $e[0].PSIsContainer) { $r=$e[0].FullName }; if ((Test-Path -LiteralPath (Join-Path $r 'BepInEx')) -or (Test-Path -LiteralPath (Join-Path $r 'winhttp.dll')) -or (Test-Path -LiteralPath (Join-Path $r 'doorstop_config.ini'))) { $dest=$game } elseif (Get-ChildItem -LiteralPath $r -Filter *.dll) { $dest=Join-Path $game ('BepInEx\\patchers\\' + $f.BaseName) } else { Write-Output ('Unrecognised layout in ' + $f.Name + ': extract it into the game folder yourself'); exit 1 }; robocopy $r $dest /E /NFL /NDL /NJH /NJS /NP | Out-Null; if ($LASTEXITCODE -ge 8) { Write-Output ('Could not copy ' + $f.Name); exit 1 }; Remove-Item -LiteralPath $t -Recurse -Force; Write-Output ('Installed ' + $f.Name + ' into the game folder') }; exit 0\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Nexus Uploads Install",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"up='{{$FullBaseDir}}nexus-uploads'; game='{{$FullBaseDir}}'; mkdir -p \\\"$up\\\"; shopt -s nullglob nocaseglob; files=(\\\"$up\\\"/*.zip \\\"$up\\\"/*.7z \\\"$up\\\"/*.rar); if ((${#files[@]} == 0)); then echo 'No archives in nexus-uploads; upload the Moon Sweepers BepInEx Patcher archive there, or put its files into the game folder yourself'; exit 0; fi; for f in \\\"${files[@]}\\\"; do n=\\\"${f##*/}\\\"; t='{{$FullRootDir}}nexus-tmp'; rm -rf \\\"$t\\\"; mkdir -p \\\"$t\\\"; case \\\"${f,,}\\\" in *.zip) unzip -qo \\\"$f\\\" -d \\\"$t\\\";; *) if command -v 7z >/dev/null; then 7z x -y -o\\\"$t\\\" \\\"$f\\\" >/dev/null; elif command -v bsdtar >/dev/null; then bsdtar -xf \\\"$f\\\" -C \\\"$t\\\"; else echo \\\"Cannot open $n here: upload it as a .zip, or extract it into the game folder yourself\\\"; exit 1; fi;; esac || { echo \\\"Could not extract $n\\\"; exit 1; }; r=\\\"$t\\\"; e=(\\\"$r\\\"/*); if [[ ! -e \\\"$r/BepInEx\\\" && ${#e[@]} -eq 1 && -d \\\"${e[0]}\\\" ]]; then r=\\\"${e[0]}\\\"; fi; d=(\\\"$r\\\"/*.dll); if [[ -e \\\"$r/BepInEx\\\" || -e \\\"$r/winhttp.dll\\\" || -e \\\"$r/doorstop_config.ini\\\" ]]; then cp -rf \\\"$r/.\\\" \\\"$game\\\" || exit 1; elif ((${#d[@]})); then p=\\\"$game/BepInEx/patchers/${n%.*}\\\"; mkdir -p \\\"$p\\\" && cp -rf \\\"$r/.\\\" \\\"$p\\\" || exit 1; else echo \\\"Unrecognised layout in $n: extract it into the game folder yourself\\\"; exit 1; fi; rm -rf \\\"$t\\\"; echo \\\"Installed $n into the game folder\\\"; done\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Initialise Wine",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"mkdir -p \\\"{{$FullBaseDir}}moon-data\\\" && WINEPREFIX=\\\"{{$FullBaseDir}}moon-data/wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init && echo 'Wine prefix ready'\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "BepInEx and Patcher Check",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$g='{{$FullBaseDir}}'; if (-not (Test-Path -LiteralPath ($g + 'BepInEx\\core'))) { Write-Output 'BepInEx is not installed in the game folder. Turn on Install BepInEx, or upload it with the Moon Sweepers BepInEx Patcher.'; exit 1 }; if (-not (Get-ChildItem -LiteralPath ($g + 'BepInEx\\patchers') -Recurse -Filter *.dll -ErrorAction SilentlyContinue | Where-Object { $_.Directory.Name -ne 'MoonDedicated' })) { Write-Output 'No BepInEx patcher found besides the server kit. Upload the Moon Sweepers BepInEx Patcher from Nexus Mods to nexus-uploads and update again.'; exit 1 }; Write-Output 'BepInEx and a patcher are installed'\"",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "BepInEx and Patcher Check",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"g='{{$FullBaseDir}}'; if [[ ! -d \\\"${g}BepInEx/core\\\" ]]; then echo 'BepInEx is not installed in the game folder. Turn on Install BepInEx, or upload it with the Moon Sweepers BepInEx Patcher.'; exit 1; fi; if [[ -z \\\"$(find \\\"${g}BepInEx/patchers\\\" -iname '*.dll' -not -path '*/MoonDedicated/*' 2>/dev/null | head -n 1)\\\" ]]; then echo 'No BepInEx patcher found besides the server kit. Upload the Moon Sweepers BepInEx Patcher from Nexus Mods to nexus-uploads and update again.'; exit 1; fi; echo 'BepInEx and a patcher are installed'\"",
+        "SkipOnFailure": true
+    }
+]
