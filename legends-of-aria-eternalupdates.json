@@ -1,0 +1,117 @@
+[
+    {
+        "UpdateStageName": "Create Dotnet Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}dotnet",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": ".NET Runtime Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}\\\" && if [[ -x dotnet/dotnet ]]; then InstalledVersion=$(dotnet/dotnet --list-runtimes | sed -n \\\"s/^Microsoft\\.NETCore\\.App \\(8\\.[0-9.]*\\) .*/\\1/p\\\" | tail -n1); else InstalledVersion=\\\"\\\"; fi; DotnetVersion=$(wget -qO- https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json | jq -r \\\".[\\\\\\\"latest-runtime\\\\\\\"]\\\"); if [[ ! \\\"$DotnetVersion\\\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then if [[ -n \\\"$InstalledVersion\\\" ]]; then echo \\\".NET Runtime version lookup failed. Keeping v$InstalledVersion\\\"; exit 0; fi; echo \\\".NET Runtime version lookup failed from the Microsoft CDN. Aborting\\\"; exit 1; elif [[ \\\"$InstalledVersion\\\" == \\\"$DotnetVersion\\\" ]]; then echo \\\".NET Runtime v$DotnetVersion already installed. Skipping\\\"; exit 0; else rm -f dotnet.tar.gz >/dev/null 2>&1; wget -qO dotnet.tar.gz https://builds.dotnet.microsoft.com/dotnet/Runtime/$DotnetVersion/dotnet-runtime-$DotnetVersion-linux-x64.tar.gz || { echo \\\"Download failed from the Microsoft CDN. This is a fault with the CDN, not AMP. Aborting\\\"; exit 1; }; rm -rf dotnet/* >/dev/null 2>&1 && tar -xzf dotnet.tar.gz -C dotnet >/dev/null 2>&1 && rm -f dotnet.tar.gz >/dev/null 2>&1 && echo \\\".NET Runtime v$DotnetVersion downloaded\\\"; fi\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": ".NET Runtime Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Set-Location -Path '{{$FullRootDir}}'; $InstalledVersion = ''; if (Test-Path 'dotnet/dotnet.exe') { $r = & dotnet/dotnet.exe --list-runtimes | Where-Object { $_ -like 'Microsoft.NETCore.App 8.*' } | Select-Object -Last 1; if ($r) { $InstalledVersion = $r.Split()[1] } }; try { $DotnetVersion = (Invoke-RestMethod -UseBasicParsing -Uri https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json).'latest-runtime' } catch { $DotnetVersion = '' }; if ($DotnetVersion -notmatch '^\\d+\\.\\d+\\.\\d+$') { if ($InstalledVersion) { Write-Output \\\".NET Runtime version lookup failed. Keeping v$InstalledVersion\\\"; exit 0 }; Write-Output '.NET Runtime version lookup failed from the Microsoft CDN. Aborting'; exit 1 } elseif ($InstalledVersion -eq $DotnetVersion) { Write-Output \\\".NET Runtime v$DotnetVersion already installed. Skipping\\\"; exit 0 } else { if (Test-Path dotnet.zip) { Remove-Item dotnet.zip -Force -ErrorAction SilentlyContinue }; try { Invoke-WebRequest -UseBasicParsing -Uri https://builds.dotnet.microsoft.com/dotnet/Runtime/$DotnetVersion/dotnet-runtime-$DotnetVersion-win-x64.zip -OutFile dotnet.zip -ErrorAction Stop } catch { Write-Output 'Download failed from the Microsoft CDN. This is a fault with the CDN, not AMP. Aborting'; exit 1 }; Remove-Item -Path 'dotnet/*' -Recurse -Force -ErrorAction SilentlyContinue; Expand-Archive -Path 'dotnet.zip' -DestinationPath 'dotnet' -Force; Remove-Item dotnet.zip -Force -ErrorAction SilentlyContinue; Write-Output \\\".NET Runtime v$DotnetVersion downloaded\\\" }\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "SteamCMD Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "3976640",
+        "UpdateSourceArgs": "3944440",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steamworks SDK Redist Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "1007",
+        "UpdateSourceArgs": "1007",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Set Server Permissions",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"chmod +x \\\"{{$FullRootDir}}3976640/server/ShardsServer\\\" \\\"{{$FullRootDir}}3976640/server/ClusterServer\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Server Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}Server",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Mods Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}mods",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "ClusterConfig.xml Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/legends-of-aria-eternalclusterconfig.xml",
+        "UpdateSourceArgs": "ClusterConfig.xml",
+        "UpdateSourceTarget": "{{$FullRootDir}}Server",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Steam SDK64 Directory",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}.steam/sdk64",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Copy SteamClient Library",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullRootDir}}.steam/sdk64/steamclient.so",
+        "UpdateSourceArgs": "{{$FullRootDir}}1007/linux64/steamclient.so",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Copy steamclient64.dll",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullRootDir}}3976640/server/steamclient64.dll",
+        "UpdateSourceArgs": "{{$FullRootDir}}1007/steamclient64.dll",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Copy tier0_s64.dll",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullRootDir}}3976640/server/tier0_s64.dll",
+        "UpdateSourceArgs": "{{$FullRootDir}}1007/tier0_s64.dll",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Copy vstdlib_s64.dll",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "CopyFilePath",
+        "UpdateSourceData": "{{$FullRootDir}}3976640/server/vstdlib_s64.dll",
+        "UpdateSourceArgs": "{{$FullRootDir}}1007/vstdlib_s64.dll",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    }
+]

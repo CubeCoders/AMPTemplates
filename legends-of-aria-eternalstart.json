@@ -1,0 +1,18 @@
+[
+    {
+        "UpdateStageName": "Clear Empty Config Values",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"sed -z -i -E \\\"s#<([A-Za-z]+)>[[:space:]]+</\\1>#<\\1></\\1>#g\\\" \\\"{{$FullRootDir}}Server/ClusterConfig.xml\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Clear Empty Config Values",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$p = '{{$FullRootDir}}Server\\ClusterConfig.xml'; if (Test-Path $p) { $x = [IO.File]::ReadAllText($p); [IO.File]::WriteAllText($p, [regex]::Replace($x, '<(\\w+)>\\s+</\\1>', '<$1></$1>'), (New-Object Text.UTF8Encoding $true)) }\"",
+        "SkipOnFailure": false
+    }
+]
