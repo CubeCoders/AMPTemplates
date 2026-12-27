@@ -1,0 +1,285 @@
+[
+    {
+        "DisplayName": "Accept EULA",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Agree to Minecraft's EULA (https://aka.ms/MinecraftEULA) so the server can start. When checked, AMP writes eula.txt with eula=true before every start. While unchecked, Calcite writes eula.txt with eula=false on first start and stops there, as vanilla does.",
+        "Keywords": "eula,accept,license,agreement,microsoft",
+        "FieldName": "eula_accepted",
+        "InputType": "checkbox",
+        "ParamFieldName": "eula_accepted",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Message of the Day",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "The server message shown in the Minecraft server list (motd in server.properties).",
+        "Keywords": "motd,message,server list,description",
+        "FieldName": "motd",
+        "InputType": "text",
+        "ParamFieldName": "motd",
+        "DefaultValue": "A Minecraft Server",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Player Limit",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Maximum number of players online at once (max-players in server.properties).",
+        "Keywords": "max,players,limit,slots",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "MinValue": "1",
+        "ParamFieldName": "max-players",
+        "DefaultValue": "20",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Game Mode",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "The game mode for new players (gamemode in server.properties).",
+        "Keywords": "game,mode,gamemode,survival,creative,adventure,spectator",
+        "FieldName": "gamemode",
+        "InputType": "enum",
+        "ParamFieldName": "gamemode",
+        "DefaultValue": "survival",
+        "EnumValues": {
+            "survival": "Survival (default)",
+            "creative": "Creative",
+            "adventure": "Adventure",
+            "spectator": "Spectator"
+        }
+    },
+    {
+        "DisplayName": "Difficulty",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Server difficulty (difficulty in server.properties).",
+        "Keywords": "difficulty,peaceful,easy,normal,hard,mobs",
+        "FieldName": "difficulty",
+        "InputType": "enum",
+        "ParamFieldName": "difficulty",
+        "DefaultValue": "easy",
+        "EnumValues": {
+            "peaceful": "Peaceful",
+            "easy": "Easy",
+            "normal": "Normal",
+            "hard": "Hard"
+        }
+    },
+    {
+        "DisplayName": "Hardcore",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "One life for everyone; the world spawns at its center (hardcore in server.properties).",
+        "Keywords": "hardcore,one life,ironman",
+        "FieldName": "hardcore",
+        "InputType": "checkbox",
+        "ParamFieldName": "hardcore",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Online Mode",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "When on, the server checks players' accounts with Mojang's session server (vanilla default). Turn it off only if you want players to join without Mojang authentication.",
+        "Keywords": "online,mojang,auth,authentication,session,offline-mode",
+        "FieldName": "online-mode",
+        "InputType": "checkbox",
+        "ParamFieldName": "online-mode",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Whitelist",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Only lets in players on whitelist.json and operators (white-list in server.properties). Calcite defaults this off, unlike vanilla. Add players with the whitelist command in the console.",
+        "Keywords": "whitelist,allow,list,players,ops",
+        "FieldName": "white-list",
+        "InputType": "checkbox",
+        "ParamFieldName": "white-list",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Allow Flight",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Doesn't kick players for flying in survival mode (allow-flight in server.properties).",
+        "Keywords": "flight,fly,kick,survival",
+        "FieldName": "allow-flight",
+        "InputType": "checkbox",
+        "ParamFieldName": "allow-flight",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Spawn Protection",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "How far from spawn only operators can build, in blocks, while there are any operators (spawn-protection in server.properties). 0 turns it off.",
+        "Keywords": "spawn,protection,blocks",
+        "FieldName": "spawn-protection",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "spawn-protection",
+        "DefaultValue": "16",
+        "Suffix": "blocks",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "World Type",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "How a new world is generated (level-type in server.properties). For a flat world's layers and biome, also set generator-settings in server.properties by hand. Only affects worlds that don't exist yet.",
+        "Keywords": "world,type,level,flat,amplified,biomes",
+        "FieldName": "level-type",
+        "InputType": "enum",
+        "ParamFieldName": "level-type",
+        "DefaultValue": "minecraft:normal",
+        "EnumValues": {
+            "minecraft:normal": "Normal",
+            "minecraft:flat": "Flat",
+            "minecraft:large_biomes": "Large Biomes",
+            "minecraft:amplified": "Amplified"
+        }
+    },
+    {
+        "DisplayName": "World Seed",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Seed for generating a new world (level-seed in server.properties). Leave empty for a random seed. Only affects worlds that don't exist yet.",
+        "Keywords": "seed,world,level",
+        "FieldName": "level-seed",
+        "InputType": "text",
+        "ParamFieldName": "level-seed",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "View Distance",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "How far players can see, in chunks (view-distance in server.properties).",
+        "Keywords": "view,distance,chunks,render",
+        "FieldName": "view-distance",
+        "InputType": "number",
+        "MinValue": "3",
+        "MaxValue": "32",
+        "ParamFieldName": "view-distance",
+        "DefaultValue": "10",
+        "Suffix": "chunks",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Simulation Distance",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "How far from players the world runs, in chunks (simulation-distance in server.properties). 32 can be too much for the server thread; the default is fine.",
+        "Keywords": "simulation,distance,chunks,tick",
+        "FieldName": "simulation-distance",
+        "InputType": "number",
+        "MinValue": "3",
+        "MaxValue": "32",
+        "ParamFieldName": "simulation-distance",
+        "DefaultValue": "10",
+        "Suffix": "chunks",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Usage Heartbeat",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Diagnostics:monitor_heart:6",
+        "Description": "Calcite counts active servers by sending one small anonymous HTTPS POST to calcitemc.com (a random ID only - no OS, player, world or address info) 3 minutes after startup and once per hour after that. Uncheck to write heartbeat=false to calcite.properties.",
+        "Keywords": "heartbeat,telemetry,usage,anonymous",
+        "FieldName": "heartbeat",
+        "InputType": "checkbox",
+        "ParamFieldName": "heartbeat",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Parallel Regions",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Miscellaneous:tune:3",
+        "Description": "Spreads natural spawning, random ticks, rain and snow over several threads in dimensions where players are far apart (about 30 chunks or more), and only matters with 3 or more processors. Auto decides by processor count; the log says Parallel regions: on or off at startup.",
+        "Keywords": "parallel,regions,threads,multithreading,performance",
+        "FieldName": "parallel-regions",
+        "InputType": "enum",
+        "ParamFieldName": "parallel-regions",
+        "DefaultValue": "auto",
+        "EnumValues": {
+            "auto": "Auto (default)",
+            "true": "On",
+            "false": "Off"
+        }
+    },
+    {
+        "DisplayName": "Login Throttle",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Miscellaneous:tune:3",
+        "Description": "Milliseconds between login attempts from one address (login-throttle in calcite.properties). 0 means no limit, as in vanilla. 4000 suits a public server.",
+        "Keywords": "login,throttle,rate limit,brute force",
+        "FieldName": "login-throttle",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "login-throttle",
+        "DefaultValue": "0",
+        "Suffix": "ms",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Pending Connections per Address",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Miscellaneous:tune:3",
+        "Description": "How many connections one address may hold open before its players have joined, status pings included (pending-connections-per-address in calcite.properties). 0 means no limit, as in vanilla. Loopback and private network addresses are never limited.",
+        "Keywords": "connections,limit,per address,pending",
+        "FieldName": "pending-connections-per-address",
+        "InputType": "number",
+        "MinValue": "0",
+        "ParamFieldName": "pending-connections-per-address",
+        "DefaultValue": "32",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Update Channel",
+        "Category": "Updates",
+        "Subcategory": "Server Updates:build:-1",
+        "Description": "Which Calcite build AMP downloads when the instance updates. Stable releases come out on Saturdays; nightlies are built each night from main and kept 30 days. Legacy builds are for processors without AVX2 (x86-64-v2, e.g. pre-Haswell Intel or pre-Excavator AMD): the standard builds need AVX2 (x86-64-v3) and stop at once on older CPUs. On Linux, grep -c avx2 /proc/cpuinfo prints 0 without AVX2.",
+        "Keywords": "update,channel,stable,nightly,legacy,avx2,build",
+        "FieldName": "build_channel",
+        "InputType": "enum",
+        "ParamFieldName": "build_channel",
+        "DefaultValue": "stable",
+        "EnumValues": {
+            "stable": "Stable release (recommended)",
+            "stable-legacy": "Stable release - Legacy CPU (no AVX2)",
+            "nightly": "Nightly build (newest features)",
+            "nightly-legacy": "Nightly build - Legacy CPU (no AVX2)"
+        }
+    }
+]
