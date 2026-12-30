@@ -1,0 +1,42 @@
+// OPEN//77 server configuration for AMP.
+// AMP sets the fields it manages (ports, name, player limit and the rest of the AMP settings)
+// at startup through OP77_CONFIG__ environment variables, which take priority over this file.
+// Fields AMP does not manage can be edited here. Restart the server after editing.
+{
+  "schemaVersion": 1,
+  "identity": {
+    "name": "OPEN//77 Server",
+    "description": "An OPEN//77 server hosted with AMP",
+    "locale": "en-US",
+    "tags": ["freeroam"],
+    "visibility": "public"
+  },
+  "network": {
+    "port": 11778,
+    "publicEndpoint": null,
+    "maximumPlayers": 32
+  },
+  "simulation": {
+    "tickRate": 30,
+    "snapshotRate": 20,
+    "expectedGameBuild": 25000,
+    "helloTimeoutSeconds": 10
+  },
+  "resources": {
+    "enabled": true,
+    "root": "resources",
+    "autoStart": true,
+    "download": {
+      "enabled": true,
+      "listenUrl": "http://0.0.0.0:11779/",
+      "cacheDirectory": ".open77/resource-cache",
+      "signingKeyFile": ".open77/resource-signing-key.json"
+    }
+  },
+  "masterServer": {
+    "enabled": true,
+    "url": "https://master.open2077.net/",
+    "identityFile": ".open77/master-identity.json",
+    "licenseKey": null
+  }
+}
