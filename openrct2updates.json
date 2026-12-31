@@ -25,7 +25,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd openrct2/server && ReleaseVersion={{ReleaseVersion}} && [[ -z \\\"$ReleaseVersion\\\" ]] && { wget -qO OpenRCT2.AppImage $(wget -qO- https://api.github.com/repos/OpenRCT2/OpenRCT2/releases/latest | grep browser_download_url | cut -d\\\\\\\" -f4 | grep linux-x86_64.AppImage) && echo \\\"Latest OpenRCT2 downloaded\\\"; } || { wget -qO OpenRCT2.AppImage $(wget -qO- https://api.github.com/repos/OpenRCT2/OpenRCT2/releases/tags/v$ReleaseVersion | grep browser_download_url | cut -d\\\\\\\" -f4 | grep linux-x86_64.AppImage) && echo \\\"OpenRCT2 v$ReleaseVersion downloaded\\\"; }\"",
+        "UpdateSourceArgs": "-c \"cd openrct2/server && ReleaseVersion={{ReleaseVersion}} && [[ -z \\\"$ReleaseVersion\\\" ]] && { wget -qO OpenRCT2.AppImage $(wget -qO- https://api.github.com/repos/OpenRCT2/OpenRCT2/releases/latest | jq -r '.assets[]?.browser_download_url' | grep linux-x86_64.AppImage) && echo \\\"Latest OpenRCT2 downloaded\\\"; } || { wget -qO OpenRCT2.AppImage $(wget -qO- https://api.github.com/repos/OpenRCT2/OpenRCT2/releases/tags/v$ReleaseVersion | jq -r '.assets[]?.browser_download_url' | grep linux-x86_64.AppImage) && echo \\\"OpenRCT2 v$ReleaseVersion downloaded\\\"; }\"",
         "SkipOnFailure": false
     },
     {
