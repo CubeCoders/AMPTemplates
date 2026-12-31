@@ -77,7 +77,7 @@
         "UpdateSourceArch": "x86_64",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd {{$FullBaseDir}}server || exit 1; StratumVersion={{StratumVersion}}; if [[ -z \\\"$StratumVersion\\\" ]]; then Release=latest; Label=latest; else Release=tags/v$StratumVersion; Label=v$StratumVersion; fi; Url=$(wget -qO- https://api.github.com/repos/StratumServer/Stratum/releases/$Release | grep browser_download_url | cut -d\\\\\\\" -f4 | grep -- -linux-x64.zip); if [[ -z \\\"$Url\\\" ]]; then echo \\\"No Stratum $Label linux-x64 release asset found\\\"; exit 1; fi; wget -qO stratum.zip \\\"$Url\\\" && unzip -qo stratum.zip && rm -f stratum.zip && chmod +x StratumServer && echo \\\"Stratum $Label downloaded\\\"\"",
+        "UpdateSourceArgs": "-c \"cd {{$FullBaseDir}}server || exit 1; StratumVersion={{StratumVersion}}; if [[ -z \\\"$StratumVersion\\\" ]]; then Release=latest; Label=latest; else Release=tags/v$StratumVersion; Label=v$StratumVersion; fi; Url=$(wget -qO- https://api.github.com/repos/StratumServer/Stratum/releases/$Release | jq -r '.assets[]?.browser_download_url' | grep -- -linux-x64.zip); if [[ -z \\\"$Url\\\" ]]; then echo \\\"No Stratum $Label linux-x64 release asset found\\\"; exit 1; fi; wget -qO stratum.zip \\\"$Url\\\" && unzip -qo stratum.zip && rm -f stratum.zip && chmod +x StratumServer && echo \\\"Stratum $Label downloaded\\\"\"",
         "SkipOnFailure": false,
         "UpdateSourceConditionSetting": "ServerExecutable",
         "UpdateSourceConditionValue": "StratumServer"
@@ -88,7 +88,7 @@
         "UpdateSourceArch": "aarch64",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd {{$FullBaseDir}}server || exit 1; StratumVersion={{StratumVersion}}; if [[ -z \\\"$StratumVersion\\\" ]]; then Release=latest; Label=latest; else Release=tags/v$StratumVersion; Label=v$StratumVersion; fi; Url=$(wget -qO- https://api.github.com/repos/StratumServer/Stratum/releases/$Release | grep browser_download_url | cut -d\\\\\\\" -f4 | grep -- -linux-arm64.zip); if [[ -z \\\"$Url\\\" ]]; then echo \\\"No Stratum $Label linux-arm64 release asset found\\\"; exit 1; fi; wget -qO stratum.zip \\\"$Url\\\" && unzip -qo stratum.zip && rm -f stratum.zip && chmod +x StratumServer && echo \\\"Stratum $Label downloaded\\\"\"",
+        "UpdateSourceArgs": "-c \"cd {{$FullBaseDir}}server || exit 1; StratumVersion={{StratumVersion}}; if [[ -z \\\"$StratumVersion\\\" ]]; then Release=latest; Label=latest; else Release=tags/v$StratumVersion; Label=v$StratumVersion; fi; Url=$(wget -qO- https://api.github.com/repos/StratumServer/Stratum/releases/$Release | jq -r '.assets[]?.browser_download_url' | grep -- -linux-arm64.zip); if [[ -z \\\"$Url\\\" ]]; then echo \\\"No Stratum $Label linux-arm64 release asset found\\\"; exit 1; fi; wget -qO stratum.zip \\\"$Url\\\" && unzip -qo stratum.zip && rm -f stratum.zip && chmod +x StratumServer && echo \\\"Stratum $Label downloaded\\\"\"",
         "SkipOnFailure": false,
         "UpdateSourceConditionSetting": "ServerExecutable",
         "UpdateSourceConditionValue": "StratumServer"

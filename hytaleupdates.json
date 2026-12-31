@@ -137,7 +137,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd hytale/Server/mods && wget -qO nitrado-performance-saver.jar $(wget -qO- https://api.github.com/repos/nitrado/hytale-plugin-performance-saver/releases/latest | grep browser_download_url | cut -d\\\\\\\" -f4 | grep -E \\\"nitrado-performance-saver.*\\.jar\\\") && echo \\\"Latest Nitrado Performance Saver plugin downloaded\\\"\"",
+        "UpdateSourceArgs": "-c \"cd hytale/Server/mods && wget -qO nitrado-performance-saver.jar $(wget -qO- https://api.github.com/repos/nitrado/hytale-plugin-performance-saver/releases/latest | jq -r '.assets[]?.browser_download_url' | grep -E \\\"nitrado-performance-saver.*\\.jar\\\") && echo \\\"Latest Nitrado Performance Saver plugin downloaded\\\"\"",
         "UpdateSourceConditionSetting": "performance-saver-install",
         "UpdateSourceConditionValue": "true",
         "SkipOnFailure": true
