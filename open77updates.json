@@ -1,0 +1,62 @@
+[
+  {
+    "UpdateStageName": "OPEN//77 Server Download",
+    "UpdateSourcePlatform": "Windows",
+    "UpdateSource": "FetchURLFromJQ",
+    "UpdateSourceData": "https://cdn.open77.dev/server/latest.json",
+    "UpdateSourceArgs": "$['builds']['windows-x64']['url']",
+    "UpdateSourceTarget": "{{$FullBaseDir}}",
+    "UnzipUpdateSource": true,
+    "OverwriteExistingFiles": true,
+    "DeleteAfterExtract": true,
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "OPEN//77 Server Download",
+    "UpdateSourcePlatform": "Linux",
+    "UpdateSource": "FetchURLFromJQ",
+    "UpdateSourceData": "https://cdn.open77.dev/server/latest.json",
+    "UpdateSourceArgs": "$['builds']['linux-x64']['url']",
+    "UpdateSourceTarget": "{{$FullBaseDir}}",
+    "UnzipUpdateSource": true,
+    "OverwriteExistingFiles": true,
+    "DeleteAfterExtract": true,
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Default Config Download",
+    "UpdateSourcePlatform": "All",
+    "UpdateSource": "FetchURL",
+    "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/open77server.jsonc",
+    "UpdateSourceTarget": "{{$FullBaseDir}}",
+    "UpdateSourceArgs": "server.jsonc",
+    "OverwriteExistingFiles": false,
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Release Info Download",
+    "UpdateSourcePlatform": "All",
+    "UpdateSource": "FetchURL",
+    "UpdateSourceData": "https://cdn.open77.dev/server/latest.json",
+    "UpdateSourceTarget": "{{$FullBaseDir}}",
+    "UpdateSourceArgs": "latest.json",
+    "OverwriteExistingFiles": true,
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Expected Game Build Update",
+    "UpdateSourcePlatform": "Windows",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "powershell.exe",
+    "UpdateSourceArgs": "-NoProfile -Command \"Set-Location -Path '{{$FullBaseDir}}'; $b = [int](Get-Content -Raw 'latest.json' | ConvertFrom-Json).gameBuild; if ($b -gt 0) { $c = [IO.File]::ReadAllText((Join-Path (Get-Location) 'server.jsonc')); $c = $c -replace '(\\\"expectedGameBuild\\\"\\s*:\\s*)\\d+', ('${1}' + $b); [IO.File]::WriteAllText((Join-Path (Get-Location) 'server.jsonc'), $c) }\"",
+    "SkipOnFailure": false
+  },
+  {
+    "UpdateStageName": "Permissions And Expected Game Build Update",
+    "UpdateSourcePlatform": "Linux",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "/bin/bash",
+    "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && chmod +x Open77.Server start.sh 2>/dev/null; b=$(grep -o '\\\"gameBuild\\\": *[0-9]*' latest.json | grep -o '[0-9]*$'); [ -n \\\"$b\\\" ] && sed -i -E 's/(\\\"expectedGameBuild\\\"[[:space:]]*:[[:space:]]*)[0-9]+/\\1'\\\"$b\\\"'/' server.jsonc; exit 0\"",
+    "SkipOnFailure": false
+  }
+]
