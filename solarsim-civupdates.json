@@ -1,0 +1,44 @@
+[
+    {
+        "UpdateStageName": "Download SolarSim Civ Windows Server",
+        "UpdateStageDescription": "Download the latest native Windows dedicated server",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSourceData": "https://solarsim.fun/cdn/server/latest/SolarSimServer.exe",
+        "UpdateSourceArgs": "SolarSimServer.exe",
+        "UpdateSourceTarget": "serverfiles",
+        "OverwriteExistingFiles": true
+    },
+    {
+        "UpdateStageName": "Download SolarSim Civ Linux Server",
+        "UpdateStageDescription": "Download the latest dedicated server JAR",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSourceData": "https://solarsim.fun/cdn/server/latest/SolarSimServer.jar",
+        "UpdateSourceArgs": "SolarSimServer.jar",
+        "UpdateSourceTarget": "serverfiles",
+        "OverwriteExistingFiles": true
+    },
+    {
+        "UpdateStageName": "Download AMP Settings Template",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/solarsim-civsettings.yml",
+        "UpdateSourceArgs": "AMP_settings.yml",
+        "UpdateSourceTarget": "{{$FullRootDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Java Download",
+        "UpdateStageDescription": "Install Eclipse Temurin 21 inside the instance, or update it",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd solarsim-civ/serverfiles || exit 1; if [[ -x java/bin/java ]]; then InstalledVersion=$(java/bin/java --version | grep -o 'Temurin-[^ ]*' | head -n1 | sed 's/^Temurin-//'); else InstalledVersion=''; fi; Release=$(wget -qO- https://api.github.com/repos/adoptium/temurin21-binaries/releases/latest); LatestVersionBuild=$(echo \\\"$Release\\\" | jq -r '.tag_name // empty' 2>/dev/null | sed 's/^jdk-//'); Url=$(echo \\\"$Release\\\" | jq -r '.assets[] | select(.name | startswith(\\\"OpenJDK\\\") and contains(\\\"-jre_x64_linux_hotspot_\\\") and endswith(\\\".tar.gz\\\")) | .browser_download_url' 2>/dev/null | head -n1); if [[ -z \\\"$LatestVersionBuild\\\" || -z \\\"$Url\\\" ]]; then if [[ -n \\\"$InstalledVersion\\\" ]]; then echo \\\"Could not check for Java updates. Keeping installed Eclipse Temurin Java $InstalledVersion\\\"; exit 0; fi; echo 'Could not get the Eclipse Temurin Java download from GitHub. Aborting'; exit 1; fi; if [[ \\\"$InstalledVersion\\\" == \\\"$LatestVersionBuild\\\" ]]; then echo \\\"Eclipse Temurin Java $LatestVersionBuild already installed. Skipping\\\"; exit 0; fi; rm -f java.tar.gz; wget -qO java.tar.gz \\\"$Url\\\" || { echo 'Java download from GitHub failed. Aborting'; exit 1; }; rm -rf java && mkdir -p java && tar -xzf java.tar.gz -C java --strip-components=1 && rm -f java.tar.gz && chmod +x java/bin/java || { echo 'Java archive could not be extracted. Aborting'; exit 1; }; echo \\\"Eclipse Temurin Java $LatestVersionBuild downloaded\\\"\"",
+        "SkipOnFailure": false
+    }
+]
