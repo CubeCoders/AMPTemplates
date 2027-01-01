@@ -1,0 +1,30 @@
+[
+    {
+        "UpdateStageName": "Fluxer Download",
+        "UpdateStageDescription": "Downloads and verifies the latest Fluxer release from the fluxerapp/fluxer GitHub releases",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"set -eo pipefail; cd '{{$FullBaseDir}}'; case $(uname -m) in x86_64) a=amd64;; aarch64) a=arm64;; *) echo Unsupported architecture $(uname -m); exit 1;; esac; v=$(wget -qO- 'https://api.github.com/repos/fluxerapp/fluxer/releases?per_page=50' | grep -oE '\\\"tag_name\\\": *\\\"fluxer-release@[0-9.]+\\\"' | head -n1 | grep -oE '[0-9][0-9.]+'); if [ -z \\\"$v\\\" ]; then echo Could not find the latest Fluxer release; exit 1; fi; if [ \\\"$(cat app/.version 2>/dev/null)\\\" = \\\"$v\\\" ]; then echo Fluxer $v is already installed; exit 0; fi; u=https://github.com/fluxerapp/fluxer/releases/download/fluxer-release%40$v; f=fluxer-$v-linux-$a.tar.zst; rm -rf .download app.new; mkdir -p .download app.new; wget -q -O .download/$f $u/$f; wget -q -O .download/checksums.txt $u/checksums.txt; (cd .download && sha256sum -c --ignore-missing checksums.txt); tar --zstd -xf .download/$f -C app.new; rm -rf app .download; mv app.new app; echo $v > app/.version; echo Installed Fluxer $v\"",
+        "ProcessToolOutput": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Data Directory Creation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}data"
+    },
+    {
+        "UpdateStageName": "Config Directory Creation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}config/certs"
+    },
+    {
+        "UpdateStageName": "Caddy Drop-in Directory Creation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}config/caddy.d/sites"
+    }
+]
