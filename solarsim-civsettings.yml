@@ -1,6 +1,6 @@
 # SolarSim Civ AMP-managed configuration. Change settings in AMP > Configuration.
 # Galaxy generation options apply only to NEW or RESET galaxies.
-# The main listening port is managed by AMP and passed as a positional command-line override.
+# AMP manages the ports. The main one is also passed on the command line.
 server:
   mode: {{server_mode}}
   game_mode: {{game_mode}}
@@ -11,7 +11,7 @@ server:
   password: "{{server_password}}"
   visibility: {{visibility}}
   data_dir: "solarsim-server-data"
-  port: 47620
+  port: {{$MainGamePort}}
   max_players: {{max_players}}
   pause_when_empty: {{pause_when_empty}}
   autosave_seconds: {{autosave_seconds}}
@@ -33,11 +33,14 @@ galaxy:
 map:
   enabled: {{map_enabled}}
   public: {{map_public}}
+  port: {{$GalaxyMapPort}}
 relay:
   public: {{relay_public}}
   connections_per_ip: {{relay_connections_per_ip}}
-  no_browser: {{relay_no_browser}}
+  no_browser: true
   no_upnp: {{relay_no_upnp}}
+  # The web panel only opens on the server itself, and AMP does its job. Off, so instances never share its port.
+  panel_port: off
 mods:
   enabled: {{mods_enabled}}
   push_client_mods: {{mods_push_client_mods}}
