@@ -1,0 +1,61 @@
+[
+    {
+        "UpdateStageName":  "Download Java 21 Installer",
+        "UpdateSourcePlatform":  "Linux",
+        "UpdateSource":  "FetchURL",
+        "UpdateSourceArch":  "x86_64",
+        "UpdateSourceData":  "https://solarsim.fun/cdn/server/amp-java-install.sh",
+        "UpdateSourceArgs":  "amp-java-install.sh",
+        "UpdateSourceTarget":  "serverfiles",
+        "OverwriteExistingFiles":  true
+    },
+    {
+        "UpdateStageName":  "Install Java 21 Runtime",
+        "UpdateStageDescription":  "Install Eclipse Temurin 21 if not already installed",
+        "UpdateSourcePlatform":  "Linux",
+        "UpdateSource":  "Executable",
+        "UpdateSourceArch":  "x86_64",
+        "UpdateSourceData":  "/bin/bash",
+        "UpdateSourceArgs":  "-c \"cd ./solarsim-civ/serverfiles \u0026\u0026 exec /bin/bash ./amp-java-install.sh\""
+    },
+    {
+        "UpdateSourceArch":  "x86_64",
+        "UpdateSource":  "FetchURL",
+        "UpdateSourcePlatform":  "Linux",
+        "UpdateSourceData":  "https://solarsim.fun/cdn/server/amp-server-update.sh",
+        "UpdateSourceArgs":  "amp-server-update.sh",
+        "OverwriteExistingFiles":  true,
+        "SkipOnFailure":  true,
+        "UpdateStageName":  "Download Linux Server Updater",
+        "UpdateSourceTarget":  "serverfiles"
+    },
+    {
+        "UpdateSource":  "Executable",
+        "UpdateStageName":  "Check Linux Server Updates",
+        "UpdateSourcePlatform":  "Linux",
+        "UpdateSourceData":  "/bin/bash",
+        "SkipOnFailure":  true,
+        "UpdateSourceArgs":  "-c \"cd ./solarsim-civ/serverfiles \u0026\u0026 exec /bin/bash ./amp-server-update.sh\"",
+        "UpdateSourceArch":  "x86_64"
+    },
+    {
+        "UpdateSourceArch":  "x86_64",
+        "UpdateSource":  "FetchURL",
+        "UpdateSourcePlatform":  "Windows",
+        "UpdateSourceData":  "https://solarsim.fun/cdn/server/amp-server-update.ps1",
+        "UpdateSourceArgs":  "amp-server-update.ps1",
+        "OverwriteExistingFiles":  true,
+        "SkipOnFailure":  true,
+        "UpdateStageName":  "Download Windows Server Updater",
+        "UpdateSourceTarget":  "serverfiles"
+    },
+    {
+        "UpdateSource":  "Executable",
+        "UpdateStageName":  "Check Windows Server Updates",
+        "UpdateSourcePlatform":  "Windows",
+        "UpdateSourceData":  "powershell.exe",
+        "SkipOnFailure":  true,
+        "UpdateSourceArgs":  "-NoProfile -ExecutionPolicy Bypass -File \"./solarsim-civ/serverfiles/amp-server-update.ps1\"",
+        "UpdateSourceArch":  "x86_64"
+    }
+]
